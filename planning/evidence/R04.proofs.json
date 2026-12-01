@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Evaluated numerical parameters independently in Node; the case register identifies units, tolerances or resolution-aware checks, expected outputs, and distinct failure examples for each case.",
+    "source": "planning/evidence/R04.md"
+  },
+  {
+    "check": 2,
+    "observed": "Specified three-level isolated mesh and timestep studies, matched physical times, an error-contamination check and conditions when reporting order is unsupported.",
+    "source": "planning/evidence/R04.md"
+  },
+  {
+    "check": 3,
+    "observed": "Read NIST's original data dictionary; identified ground truth labels and binary mask, three reconstructions of one specimen, inspection metrics and the limit on physical claims.",
+    "source": "planning/evidence/R04.md"
+  }
+]

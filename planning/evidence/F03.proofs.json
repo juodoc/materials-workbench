@@ -1,0 +1,12 @@
+[
+  {
+    "check": 1,
+    "observed": "Clang-format 19.1.5 dry-run failed on malformed C++ with exit 1 and passed with exit 0 after formatting using the project policy.",
+    "source": "planning/evidence/F03.md"
+  },
+  {
+    "check": 2,
+    "observed": "Clang-tidy 19.1.5 flagged a first-party narrowing conversion, suppressed the same warning in an included vendor header, and passed after the first-party fix. The vendor SHA-256 stayed unchanged.",
+    "source": "planning/evidence/F03.md"
+  }
+]

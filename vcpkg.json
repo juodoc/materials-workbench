@@ -1,0 +1,34 @@
+{
+  "name": "materials-workbench",
+  "version": "0.1.0",
+  "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+  "description": "Nonreactive materials workbench; MFEM is an independently pinned required CMake package.",
+  "dependencies": [
+    "sqlite3",
+    "nlohmann-json"
+  ],
+  "features": {
+    "desktop": {
+      "description": "Qt and VTK scientific desktop",
+      "dependencies": [
+        {
+          "name": "qtbase",
+          "default-features": false,
+          "features": [
+            "gui",
+            "widgets",
+            "opengl"
+          ]
+        },
+        {
+          "name": "vtk",
+          "default-features": false,
+          "features": [
+            "qt",
+            "opengl"
+          ]
+        }
+      ]
+    }
+  }
+}

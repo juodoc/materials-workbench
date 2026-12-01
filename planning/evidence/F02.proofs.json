@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Both MSVC Ninja presets configured and generated, followed by a build of each staged graph.",
+    "source": "planning/evidence/F02.md"
+  },
+  {
+    "check": 2,
+    "observed": "A fresh headless configure with MFEM disabled exited 1 and named the missing required dependency.",
+    "source": "planning/evidence/F02.md"
+  },
+  {
+    "check": 3,
+    "observed": "Generated headless graph contained zero Qt6 or VTK matches and project conditionals restrict their discovery to desktop.",
+    "source": "planning/evidence/F02.md"
+  }
+]

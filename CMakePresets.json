@@ -1,0 +1,78 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "headless",
+      "inherits": "base",
+      "cacheVariables": {
+        "WB_DESKTOP": "OFF"
+      }
+    },
+    {
+      "name": "desktop",
+      "inherits": "base",
+      "cacheVariables": {
+        "WB_DESKTOP": "ON"
+      }
+    },
+    {
+      "name": "package",
+      "inherits": "desktop",
+      "cacheVariables": {
+        "WB_REQUIRE_COMPLETE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "headless",
+      "configurePreset": "headless"
+    },
+    {
+      "name": "desktop",
+      "configurePreset": "desktop"
+    },
+    {
+      "name": "package",
+      "configurePreset": "package"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "headless",
+      "configurePreset": "headless",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "desktop",
+      "configurePreset": "desktop",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "package",
+      "configurePreset": "package",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "check": 1,
+    "observed": "gh repo view returned juodoc/materials-workbench, PRIVATE and main.",
+    "source": "planning/evidence/F01.md"
+  },
+  {
+    "check": 2,
+    "observed": "Compared the local and remote initial SHA 557ce504b77ee8a7a9de545b2afa2ce2f722c097; inspected tracked files and ignore matches.",
+    "source": "planning/evidence/F01.md"
+  }
+]

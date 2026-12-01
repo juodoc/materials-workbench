@@ -1,0 +1,12 @@
+[
+  {
+    "check": 1,
+    "observed": "Used vswhere and tool version probes, compiled and ran a disposable x64 C++20 executable (output 2), checked the actual conda-forge solve, peeled upstream tags and inspected the vcpkg port manifests. R01 records the two version matrices, compatibility and licenses.",
+    "source": "planning/evidence/R01.md"
+  },
+  {
+    "check": 2,
+    "observed": "Specified independent Windows clean-machine packaging, runtime/DLL, Qt/VTK, SQLite and mandatory MFEM checks plus a separate Linux headless build. The evidence lists unverified runtime and redistribution risks for F02 and Z01.",
+    "source": "planning/evidence/R01.md"
+  }
+]

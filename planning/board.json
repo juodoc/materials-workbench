@@ -165,14 +165,37 @@
         "Record versions, upstream references and compatibility evidence.",
         "Identify a clean-machine test and unresolved risks."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Used vswhere and tool version probes, compiled and ran a disposable x64 C++20 executable (output 2), checked the actual conda-forge solve, peeled upstream tags and inspected the vcpkg port manifests. R01 records the two version matrices, compatibility and licenses.",
+          "source": "planning/evidence/R01.md"
+        },
+        {
+          "check": 2,
+          "observed": "Specified independent Windows clean-machine packaging, runtime/DLL, Qt/VTK, SQLite and mandatory MFEM checks plus a separate Linux headless build. The evidence lists unverified runtime and redistribution risks for F02 and Z01.",
+          "source": "planning/evidence/R01.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:23:47.448Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:29:07.970Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:29:08.076Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/R01.proofs.json"
         }
       ]
     },
@@ -244,14 +267,37 @@
         "Document an obtainable source or a specific acquisition gap.",
         "Predeclare independent held-out data and an error criterion before reviewing held-out results."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Obtained the authors' 81,460-byte file containing 12 numeric XML tables, identified the dry clear-water Table 1 and its three independent releases, and matched both DOCX and all nine unviewed video SHA-256 digests against Mendeley V3. Recorded geometry, timing, property gaps and uncertainty qualification.",
+          "source": "planning/evidence/R03.md"
+        },
+        {
+          "check": 2,
+          "observed": "Reserved the entire dry clear-water cohort and its derivatives before viewing measured values. Recorded front definition, three arrival stations, position and time score thresholds, minimum observation coverage, uncertainty limits, pre-fit freeze and inconclusive outcomes.",
+          "source": "planning/evidence/R03.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:23:47.629Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:32:46.305Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:32:46.409Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/R03.proofs.json"
         }
       ]
     },
@@ -270,14 +316,42 @@
         "Specify independent time and space refinement.",
         "Identify the NIST dataset's ground truth and limits."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Evaluated numerical parameters independently in Node; the case register identifies units, tolerances or resolution-aware checks, expected outputs, and distinct failure examples for each case.",
+          "source": "planning/evidence/R04.md"
+        },
+        {
+          "check": 2,
+          "observed": "Specified three-level isolated mesh and timestep studies, matched physical times, an error-contamination check and conditions when reporting order is unsupported.",
+          "source": "planning/evidence/R04.md"
+        },
+        {
+          "check": 3,
+          "observed": "Read NIST's original data dictionary; identified ground truth labels and binary mask, three reconstructions of one specimen, inspection metrics and the limit on physical claims.",
+          "source": "planning/evidence/R04.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:23:47.715Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:28:06.915Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:28:07.050Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/R04.proofs.json"
         }
       ]
     },
@@ -346,14 +420,37 @@
         "Read back the repository identity and PRIVATE visibility.",
         "Verify origin and intended initial tracked files after publishing."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "gh repo view returned juodoc/materials-workbench, PRIVATE and main.",
+          "source": "planning/evidence/F01.md"
+        },
+        {
+          "check": 2,
+          "observed": "Compared the local and remote initial SHA 557ce504b77ee8a7a9de545b2afa2ce2f722c097; inspected tracked files and ignore matches.",
+          "source": "planning/evidence/F01.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:23:47.890Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:28:06.669Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:28:06.804Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/F01.proofs.json"
         }
       ]
     },
@@ -386,8 +483,44 @@
         "Missing MFEM yields a useful configure error.",
         "Headless builds have no Qt/VTK dependency."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Both MSVC Ninja presets configured and generated, followed by a build of each staged graph.",
+          "source": "planning/evidence/F02.md"
+        },
+        {
+          "check": 2,
+          "observed": "A fresh headless configure with MFEM disabled exited 1 and named the missing required dependency.",
+          "source": "planning/evidence/F02.md"
+        },
+        {
+          "check": 3,
+          "observed": "Generated headless graph contained zero Qt6 or VTK matches and project conditionals restrict their discovery to desktop.",
+          "source": "planning/evidence/F02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:29:08.172Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:33:26.975Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:33:27.064Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/F02.proofs.json"
+        }
+      ]
     },
     {
       "id": "F03",
@@ -407,8 +540,39 @@
         "A formatting violation fails and its correction passes.",
         "Demonstrate a diagnostic on a first-party fixture without modifying a dependency."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Clang-format 19.1.5 dry-run failed on malformed C++ with exit 1 and passed with exit 0 after formatting using the project policy.",
+          "source": "planning/evidence/F03.md"
+        },
+        {
+          "check": 2,
+          "observed": "Clang-tidy 19.1.5 flagged a first-party narrowing conversion, suppressed the same warning in an included vendor header, and passed after the first-party fix. The vendor SHA-256 stayed unchanged.",
+          "source": "planning/evidence/F03.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:29:08.275Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:32:46.505Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:32:46.603Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/F03.proofs.json"
+        }
+      ]
     },
     {
       "id": "F04",
@@ -428,8 +592,16 @@
         "A clean run reports both build configurations.",
         "External-data skips are distinguishable from passes."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:33:27.333Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "M01",
@@ -450,8 +622,16 @@
         "Incompatible units are rejected.",
         "Equal step numbers in different runs have distinct evidence keys."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:33:27.151Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "M02",

@@ -1,0 +1,6 @@
+wb_available_sources(runner_sources main.cpp commands.cpp)
+if("main.cpp" IN_LIST runner_sources)
+  add_executable(workbench_runner ${runner_sources})
+  target_link_libraries(workbench_runner PRIVATE wb_session wb_model wb_storage wb_analysis)
+  install(TARGETS workbench_runner RUNTIME DESTINATION bin)
+endif()

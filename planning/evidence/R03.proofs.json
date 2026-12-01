@@ -1,0 +1,12 @@
+[
+  {
+    "check": 1,
+    "observed": "Obtained the authors' 81,460-byte file containing 12 numeric XML tables, identified the dry clear-water Table 1 and its three independent releases, and matched both DOCX and all nine unviewed video SHA-256 digests against Mendeley V3. Recorded geometry, timing, property gaps and uncertainty qualification.",
+    "source": "planning/evidence/R03.md"
+  },
+  {
+    "check": 2,
+    "observed": "Reserved the entire dry clear-water cohort and its derivatives before viewing measured values. Recorded front definition, three arrival stations, position and time score thresholds, minimum observation coverage, uncertainty limits, pre-fit freeze and inconclusive outcomes.",
+    "source": "planning/evidence/R03.md"
+  }
+]

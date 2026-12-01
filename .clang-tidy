@@ -1,0 +1,14 @@
+# Run only on project translation units. This filter narrows emitted header diagnostics.
+Checks: >
+  -*,
+  clang-analyzer-core.*,
+  clang-analyzer-cplusplus.*,
+  clang-analyzer-deadcode.*,
+  bugprone-dangling-handle,
+  bugprone-sizeof-expression,
+  bugprone-use-after-move,
+  bugprone-narrowing-conversions,
+  performance-move-const-arg
+WarningsAsErrors: 'clang-analyzer-*,bugprone-*,performance-move-const-arg'
+HeaderFilterRegex: '(^|.*[/\\])(apps[/\\](runner|workbench)|lib[/\\](model|simulation|analysis|storage|session)|tests)[/\\]'
+SystemHeaders: false
