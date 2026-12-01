@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The 1.234 kg reference differed from the displayed 1.23 kg by 0.004 kg, within the configured 0.01 kg resolution.",
+    "source": "planning/evidence/N06.md"
+  },
+  {
+    "check": 2,
+    "observed": "The 0.50 kg tare produced a zero net display and each reading retained physical and acquired gross separately.",
+    "source": "planning/evidence/N06.md"
+  },
+  {
+    "check": 3,
+    "observed": "2 s acquisition remained visible at 4 s while the physical load changed, and recovery produced a fresh 6 s acquisition.",
+    "source": "planning/evidence/N06.md"
+  }
+]

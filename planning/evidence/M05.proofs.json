@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Release records_test preserved two equal-numbered steps in different runs, their frames, distinct cameras, section, field, limits, plot sources, cursor times and selected sample in a report. A plot referencing the wrong run was rejected.",
+    "source": "planning/evidence/M05.md"
+  },
+  {
+    "check": 2,
+    "observed": "Compile-time checks distinguished snapshot and restart types and schema tags and enforced a const snapshot handle. The runtime test showed source mutation left the accepted field at 0.1, and rejected an empty restart payload and invalid field data.",
+    "source": "planning/evidence/M05.md"
+  },
+  {
+    "check": 3,
+    "observed": "At 8 s a frozen scale retained 1.25 kg from 2 s while physical mass reached 1.75 kg. The unchanged Release fixture exited 0 and the counterfactual expected acquisition of 8 s produced exit 1.",
+    "source": "planning/evidence/M05.md"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Parsed nine named fixtures and independently reproduced sample, tracer decay, shear, sphere, ray and elastic responses. Verified the cavity connectivity controls and predeclared rotation refinement gates.",
+    "source": "planning/evidence/M06.md"
+  },
+  {
+    "check": 2,
+    "observed": "Ranked all 4000 initial cell centers by exact integer arithmetic. All six paired probe readings matched the saved seeded study, and all three probe supports matched one cubic centimetre.",
+    "source": "planning/evidence/M06.md"
+  },
+  {
+    "check": 3,
+    "observed": "Fetched original NIST and Mendeley metadata and verified structure, identity, byte counts, hash syntax and stream roles of six inspection and eleven water reference files. Registered both protocols, units and qualification rules.",
+    "source": "planning/evidence/M06.md"
+  }
+]

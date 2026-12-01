@@ -738,14 +738,42 @@
         "Invalid, zero-total and nonfinite inputs are rejected.",
         "A fork preserves the original."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The optimized executable compared the exact ordered component vectors for 3 kg / 1 kg and 3:1 at 4 kg and checked both independent fraction literals.",
+          "source": "planning/evidence/M03.md"
+        },
+        {
+          "check": 2,
+          "observed": "Verified exception cases for negative, zero-total, NaN, infinity, duplicates, overflow and unrepresentable positive allocations, with legal zero components and large valid ratios covered.",
+          "source": "planning/evidence/M03.md"
+        },
+        {
+          "check": 3,
+          "observed": "Forked the 3 kg / 1 kg root into a 2 kg / 2 kg child. Compared both component records and checked the child's parent link, root identity and absence of a parent on the original.",
+          "source": "planning/evidence/M03.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:38:11.827Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:41:49.673Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:41:49.768Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/M03.proofs.json"
         }
       ]
     },
@@ -769,8 +797,44 @@
         "A paired run diff captures the deliberate change and dependent values.",
         "Camera changes do not affect scientific inputs."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Release tests accepted the 4 L preset and rejected excess volume, mutated fixed catalog, unavailable material, invalid timestep and out-of-vessel placement.",
+          "source": "planning/evidence/M04.md"
+        },
+        {
+          "check": 2,
+          "observed": "Compared all five changed fields with independent expected strings, plus seed/position/settings/build edits. The fixed-total preset kept its volume while its average absorption increased from 17.5 to 25 inverse metres.",
+          "source": "planning/evidence/M04.md"
+        },
+        {
+          "check": 3,
+          "observed": "The compile-time model boundary excludes a camera member; two differently identified copies of the same preset produced identical scientific inputs.",
+          "source": "planning/evidence/M04.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:41:49.858Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:45:26.546Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:45:26.633Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/M04.proofs.json"
+        }
+      ]
     },
     {
       "id": "M05",
@@ -793,14 +857,42 @@
         "Snapshot and restart schemas identify distinct data.",
         "A frozen reading can retain an older acquisition time."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Release records_test preserved two equal-numbered steps in different runs, their frames, distinct cameras, section, field, limits, plot sources, cursor times and selected sample in a report. A plot referencing the wrong run was rejected.",
+          "source": "planning/evidence/M05.md"
+        },
+        {
+          "check": 2,
+          "observed": "Compile-time checks distinguished snapshot and restart types and schema tags and enforced a const snapshot handle. The runtime test showed source mutation left the accepted field at 0.1, and rejected an empty restart payload and invalid field data.",
+          "source": "planning/evidence/M05.md"
+        },
+        {
+          "check": 3,
+          "observed": "At 8 s a frozen scale retained 1.25 kg from 2 s while physical mass reached 1.75 kg. The unchanged Release fixture exited 0 and the counterfactual expected acquisition of 8 s produced exit 1.",
+          "source": "planning/evidence/M05.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:39:00.211Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:43:25.325Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:43:25.413Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/M05.proofs.json"
         }
       ]
     },
@@ -826,8 +918,44 @@
         "Record fixed seeds and expected sample regions for replay.",
         "External references include source, units, role and integrity information."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Parsed nine named fixtures and independently reproduced sample, tracer decay, shear, sphere, ray and elastic responses. Verified the cavity connectivity controls and predeclared rotation refinement gates.",
+          "source": "planning/evidence/M06.md"
+        },
+        {
+          "check": 2,
+          "observed": "Ranked all 4000 initial cell centers by exact integer arithmetic. All six paired probe readings matched the saved seeded study, and all three probe supports matched one cubic centimetre.",
+          "source": "planning/evidence/M06.md"
+        },
+        {
+          "check": 3,
+          "observed": "Fetched original NIST and Mendeley metadata and verified structure, identity, byte counts, hash syntax and stream roles of six inspection and eleven water reference files. Registered both protocols, units and qualification rules.",
+          "source": "planning/evidence/M06.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:45:26.890Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:49:45.965Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:49:46.051Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/M06.proofs.json"
+        }
+      ]
     },
     {
       "id": "D01",
@@ -849,8 +977,44 @@
         "Reject unknown versions before writing.",
         "A failed migration preserves the prior study."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Created a new schema, reopened it, and upgraded a version-1 database while retaining its original run record.",
+          "source": "planning/evidence/D01.md"
+        },
+        {
+          "check": 2,
+          "observed": "A version-99 database was rejected with version and total-change count intact. A mismatched application ID was also refused.",
+          "source": "planning/evidence/D01.md"
+        },
+        {
+          "check": 3,
+          "observed": "An existing reports table forced failure midway through a migration. The version stayed at 1, the original record survived and the newly attempted chunks table was absent.",
+          "source": "planning/evidence/D01.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:43:25.495Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:44:27.575Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:44:27.666Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/D01.proofs.json"
+        }
+      ]
     },
     {
       "id": "D02",
@@ -872,8 +1036,44 @@
         "Missing fields produce contextual errors.",
         "Old fixtures decode with documented defaults."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "A translated grid, 64-bit seed, parent identity, independently placed camera and a sample in cm^-1 survived serialization.",
+          "source": "planning/evidence/D02.md"
+        },
+        {
+          "check": 2,
+          "observed": "Removing the sample units key produced an exception naming both sample and units.",
+          "source": "planning/evidence/D02.md"
+        },
+        {
+          "check": 3,
+          "observed": "The version-one bookmark fixture decoded to the expected elapsed-time bookmark with an empty event name.",
+          "source": "planning/evidence/D02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:45:26.975Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:48:53.416Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:48:53.500Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/D02.proofs.json"
+        }
+      ]
     },
     {
       "id": "D03",
@@ -894,8 +1094,44 @@
         "Reject truncation or checksum failure.",
         "Refuse excessive lengths before allocating."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Round-tripped four binary64 values bit-for-bit including negative zero and the double immediately below one. Verified little-endian representation and an opaque restart envelope.",
+          "source": "planning/evidence/D03.md"
+        },
+        {
+          "check": 2,
+          "observed": "A flipped data bit, truncated checksum and wrong field identity were each rejected.",
+          "source": "planning/evidence/D03.md"
+        },
+        {
+          "check": 3,
+          "observed": "An all-ones declared payload length and overflowing shape were rejected before allocating the decoded field.",
+          "source": "planning/evidence/D03.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:43:25.582Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:44:27.748Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:44:27.833Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/D03.proofs.json"
+        }
+      ]
     },
     {
       "id": "D04",
@@ -919,8 +1155,49 @@
         "A pinned field survives preview eviction.",
         "Readers never see a partially committed step."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "An abort inside the second field write rolled back the entire step and left the first checkpoint readable.",
+          "source": "planning/evidence/D04.md"
+        },
+        {
+          "check": 2,
+          "observed": "Identical run, field and restart retries succeeded. Changing one recorded tracer value for the same key failed and kept the original.",
+          "source": "planning/evidence/D04.md"
+        },
+        {
+          "check": 3,
+          "observed": "A sample pinned the full source step. Eviction retained the sample source and removed another unpinned step.",
+          "source": "planning/evidence/D04.md"
+        },
+        {
+          "check": 4,
+          "observed": "The second connection saw no half-written step during the explicit transaction, and read both index and all fields after a successful save.",
+          "source": "planning/evidence/D04.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:48:53.586Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:52:09.732Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:52:09.827Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/D04.proofs.json"
+        }
+      ]
     },
     {
       "id": "D05",
@@ -941,8 +1218,16 @@
         "Altered checksums or incompatible dimensions fail.",
         "Missing external data reports a reason and never counts as a validation pass."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:52:09.911Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "N01",
@@ -965,8 +1250,16 @@
         "Initial tagged mass matches its declared value.",
         "Saved placement changes the selected spatial region predictably."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:49:46.219Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "N02",
@@ -1034,8 +1327,44 @@
         "An invalid viscosity is rejected.",
         "Article or manual, method choice, and independent numerical results are recorded."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The real transient C++ solver produced signed steady wall tractions −0.239975/+0.240025 Pa and −0.48/+0.48 Pa. Its normalized startup profile error at all interior sites was 0.000256752, and disabling momentum diffusion failed the executable.",
+          "source": "planning/evidence/N04.md"
+        },
+        {
+          "check": 2,
+          "observed": "The Release flow_test rejected zero, negative, infinite and NaN viscosity in both constructors, with eight explicit invalid_argument checks. A bad time step preserved the preceding water state.",
+          "source": "planning/evidence/N04.md"
+        },
+        {
+          "check": 3,
+          "observed": "Primary teaching and research sources, stability limits and assumptions are recorded with an independent Fourier startup test, steady plate oracle, a 0.804276% Ritter relative L1 depth error, an analytical basal drag check and 8.33e-17 m³ volume drift.",
+          "source": "planning/evidence/N04.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:43:25.757Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:49:15.781Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:49:15.873Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N04.proofs.json"
+        }
+      ]
     },
     {
       "id": "N05",
@@ -1082,8 +1411,44 @@
         "Tare and net agree with the physical ledger.",
         "A frozen reading keeps its old timestamp as mass changes and recovers on acquisition."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The 1.234 kg reference differed from the displayed 1.23 kg by 0.004 kg, within the configured 0.01 kg resolution.",
+          "source": "planning/evidence/N06.md"
+        },
+        {
+          "check": 2,
+          "observed": "The 0.50 kg tare produced a zero net display and each reading retained physical and acquired gross separately.",
+          "source": "planning/evidence/N06.md"
+        },
+        {
+          "check": 3,
+          "observed": "2 s acquisition remained visible at 4 s while the physical load changed, and recovery produced a fresh 6 s acquisition.",
+          "source": "planning/evidence/N06.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:44:28.092Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:45:26.720Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:45:26.804Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N06.proofs.json"
+        }
+      ]
     },
     {
       "id": "N07",
@@ -1157,8 +1522,44 @@
         "Verify support reaction sign and displacement units from the extracted result.",
         "Confirm public model headers expose no MFEM types."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The Release headless CTest linked and ran serial MFEM 4.10.0. A 40-element, 297-DOF bar converged after 27 PCG iterations with free residual 4.738e-13 N.",
+          "source": "planning/evidence/E01.md"
+        },
+        {
+          "check": 2,
+          "observed": "Original-matrix reactions were -1.00000000000002 N and +1.00000000000047 N; all nine right-end nodes matched the prescribed 0.0001 m extension to within 3.47e-18 m.",
+          "source": "planning/evidence/E01.md"
+        },
+        {
+          "check": 3,
+          "observed": "Both public include trees had zero MFEM references, and the CMake public consumer compiled without any MFEM include directory.",
+          "source": "planning/evidence/E01.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:43:25.673Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:48:53.246Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:48:53.335Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/E01.proofs.json"
+        }
+      ]
     },
     {
       "id": "E02",
@@ -1178,8 +1579,16 @@
         "End reactions balance and rigid translation gives zero strain.",
         "A singular specimen returns a meaningful diagnostic."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:49:46.135Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "E03",
@@ -1223,8 +1632,16 @@
         "Two equal regions at 0.10 and 0.40 give mean 0.25 and population spread 0.15.",
         "Partial cells are weighted and empty selections return a reason."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:52:09.997Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "L02",
@@ -1270,8 +1687,16 @@
         "Hand-calculated differences and ensemble spread match.",
         "Event alignment retains the real timestamps of both runs."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:49:15.957Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "L04",
@@ -1360,8 +1785,44 @@
         "Older retained snapshots stay valid.",
         "Cancellation wakes a waiting consumer and releases ownership."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Published 200 previews into one mailbox. Weak references to each superseded preview expired and one take returned the latest step.",
+          "source": "planning/evidence/S01.md"
+        },
+        {
+          "check": 2,
+          "observed": "A separately held step zero kept its original identity and tracer while the producer continued publishing.",
+          "source": "planning/evidence/S01.md"
+        },
+        {
+          "check": 3,
+          "observed": "A pending stop-token wait returned an empty handle before its two-second timeout. Close cleared the last mailbox reference and refused new previews.",
+          "source": "planning/evidence/S01.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:43:25.843Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:44:27.919Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:44:28.008Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/S01.proofs.json"
+        }
+      ]
     },
     {
       "id": "S02",
@@ -1512,8 +1973,16 @@
         "A known picked region returns the expected world bounds.",
         "Camera and section operations leave scientific values unchanged."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:48:53.672Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "U03",

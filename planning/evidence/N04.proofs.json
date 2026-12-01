@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The real transient C++ solver produced signed steady wall tractions −0.239975/+0.240025 Pa and −0.48/+0.48 Pa. Its normalized startup profile error at all interior sites was 0.000256752, and disabling momentum diffusion failed the executable.",
+    "source": "planning/evidence/N04.md"
+  },
+  {
+    "check": 2,
+    "observed": "The Release flow_test rejected zero, negative, infinite and NaN viscosity in both constructors, with eight explicit invalid_argument checks. A bad time step preserved the preceding water state.",
+    "source": "planning/evidence/N04.md"
+  },
+  {
+    "check": 3,
+    "observed": "Primary teaching and research sources, stability limits and assumptions are recorded with an independent Fourier startup test, steady plate oracle, a 0.804276% Ritter relative L1 depth error, an analytical basal drag check and 8.33e-17 m³ volume drift.",
+    "source": "planning/evidence/N04.md"
+  }
+]

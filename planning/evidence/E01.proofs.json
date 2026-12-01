@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The Release headless CTest linked and ran serial MFEM 4.10.0. A 40-element, 297-DOF bar converged after 27 PCG iterations with free residual 4.738e-13 N.",
+    "source": "planning/evidence/E01.md"
+  },
+  {
+    "check": 2,
+    "observed": "Original-matrix reactions were -1.00000000000002 N and +1.00000000000047 N; all nine right-end nodes matched the prescribed 0.0001 m extension to within 3.47e-18 m.",
+    "source": "planning/evidence/E01.md"
+  },
+  {
+    "check": 3,
+    "observed": "Both public include trees had zero MFEM references, and the CMake public consumer compiled without any MFEM include directory.",
+    "source": "planning/evidence/E01.md"
+  }
+]

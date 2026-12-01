@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "study_id": "optical-pair-v1",
+  "purpose": "Compare two labeled optical casts with equal densities and equal total charge. Measure where the extra dye appeared under the same placement rule.",
+  "model": "optical_cast",
+  "material_revisions": ["optical-clear-v1", "optical-tag-v1"],
+  "geometry": {"id": "optical-vessel-v1", "shape_xyz": [20,20,10], "origin_m": [0,0,0], "spacing_m": [0.01,0.01,0.01], "axes": [[1,0,0],[0,1,0],[0,0,1]], "index_order": "x fastest", "region_intervals": "half-open in the named local frame"},
+  "solver": {"maximum_step_s": 0.005, "output_interval_s": 0.05, "duration_s": 1, "circulation_period_s": 8},
+  "initial": {"seed": 42, "generator_revision": "fixed-center-v1", "realized_tag_center_fraction": [0.5,0.5,0.5], "placement": "Order occupied cell centers by squared Euclidean distance in normalized vessel coordinates, then ascending x-fastest index for equal distances. Allocate available tag volume in that order, with a fractional last cell when required. Fill the remaining occupied volume with clear medium."},
+  "runs": [
+    {"id": "baseline", "preset": "baseline", "batch_revision_id": "optical-baseline-v1", "parent_revision_id": null, "masses_kg": [3,1], "initial_occupied_volume_m3": 0.004, "mean_tag_fraction": 0.25, "mean_absorption_per_m": 17.5},
+    {"id": "development", "preset": "development", "batch_revision_id": "optical-development-v1", "parent_revision_id": "optical-baseline-v1", "masses_kg": [2,2], "initial_occupied_volume_m3": 0.004, "mean_tag_fraction": 0.5, "mean_absorption_per_m": 25}
+  ],
+  "samples": [
+    {"id": "core", "frame": "optical-vessel-v1", "lower_m": [0.09,0.09,0.04], "upper_m": [0.10,0.10,0.05], "time_s": 0, "occupied_m3": 0.000001, "field": "tag_fraction", "units": "1", "expected_by_run": [1,1]},
+    {"id": "changed-band", "frame": "optical-vessel-v1", "lower_m": [0.05,0.05,0.02], "upper_m": [0.06,0.06,0.03], "time_s": 0, "occupied_m3": 0.000001, "field": "tag_fraction", "units": "1", "expected_by_run": [0,1]},
+    {"id": "far-corner", "frame": "optical-vessel-v1", "lower_m": [0,0,0], "upper_m": [0.01,0.01,0.01], "time_s": 0, "occupied_m3": 0.000001, "field": "tag_fraction", "units": "1", "expected_by_run": [0,0]}
+  ],
+  "replay": {"initial_steps": [{"run_id":"baseline","accepted_step":0},{"run_id":"development","accepted_step":0}], "sample_id": "changed-band", "section_normal": [0,0,1], "section_origin_m": [0,0,0.025], "field": "tag_fraction", "color_limits": [0,1], "plot_x_units":"s", "plot_y_units":"1", "plot_cursor_s": 0, "plot_range_s": [0,1], "camera_position_m": [0.4,-0.4,0.3], "camera_focus_m": [0.1,0.1,0.05], "camera_up": [0,0,1], "expected_observation": "The bounded sample crosses from clear to tagged. Both casts have the same total mass and occupied volume."}
+}

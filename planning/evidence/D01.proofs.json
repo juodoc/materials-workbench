@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Created a new schema, reopened it, and upgraded a version-1 database while retaining its original run record.",
+    "source": "planning/evidence/D01.md"
+  },
+  {
+    "check": 2,
+    "observed": "A version-99 database was rejected with version and total-change count intact. A mismatched application ID was also refused.",
+    "source": "planning/evidence/D01.md"
+  },
+  {
+    "check": 3,
+    "observed": "An existing reports table forced failure midway through a migration. The version stayed at 1, the original record survived and the newly attempted chunks table was absent.",
+    "source": "planning/evidence/D01.md"
+  }
+]

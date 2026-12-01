@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Release tests accepted the 4 L preset and rejected excess volume, mutated fixed catalog, unavailable material, invalid timestep and out-of-vessel placement.",
+    "source": "planning/evidence/M04.md"
+  },
+  {
+    "check": 2,
+    "observed": "Compared all five changed fields with independent expected strings, plus seed/position/settings/build edits. The fixed-total preset kept its volume while its average absorption increased from 17.5 to 25 inverse metres.",
+    "source": "planning/evidence/M04.md"
+  },
+  {
+    "check": 3,
+    "observed": "The compile-time model boundary excludes a camera member; two differently identified copies of the same preset produced identical scientific inputs.",
+    "source": "planning/evidence/M04.md"
+  }
+]

@@ -1,6 +1,6 @@
 # Workbench engineering instructions
 
-This is a private C++20 résumé project for a repeatable nonreactive mixing and casting workbench. The separate mill project has its own scope. The current delivery is a design and implementation board. When the user asks to begin implementation, use the prepared cards and the existing private-repository authorization for the corresponding setup step.
+This is a private C++20 résumé project for a repeatable nonreactive mixing and casting workbench. The separate mill project has its own scope. Implementation is underway under the user's instruction to work through the full board with subagents and keep the board current. Use the recorded design and per-card checks for development, integration and delivery.
 
 Read [the product design](docs/product_design.md), [the architecture](docs/architecture.md), [the role instructions](planning/AGENTS.md), and [the board](docs/development_board.md). `planning/board.json` is the authoritative work register. The Markdown board is generated. The reviewed product and architecture Pages are linked from the board.
 

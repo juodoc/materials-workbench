@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "A translated grid, 64-bit seed, parent identity, independently placed camera and a sample in cm^-1 survived serialization.",
+    "source": "planning/evidence/D02.md"
+  },
+  {
+    "check": 2,
+    "observed": "Removing the sample units key produced an exception naming both sample and units.",
+    "source": "planning/evidence/D02.md"
+  },
+  {
+    "check": 3,
+    "observed": "The version-one bookmark fixture decoded to the expected elapsed-time bookmark with an empty event name.",
+    "source": "planning/evidence/D02.md"
+  }
+]

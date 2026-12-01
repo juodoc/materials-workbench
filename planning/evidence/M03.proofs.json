@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The optimized executable compared the exact ordered component vectors for 3 kg / 1 kg and 3:1 at 4 kg and checked both independent fraction literals.",
+    "source": "planning/evidence/M03.md"
+  },
+  {
+    "check": 2,
+    "observed": "Verified exception cases for negative, zero-total, NaN, infinity, duplicates, overflow and unrepresentable positive allocations, with legal zero components and large valid ratios covered.",
+    "source": "planning/evidence/M03.md"
+  },
+  {
+    "check": 3,
+    "observed": "Forked the 3 kg / 1 kg root into a 2 kg / 2 kg child. Compared both component records and checked the child's parent link, root identity and absence of a parent on the original.",
+    "source": "planning/evidence/M03.md"
+  }
+]

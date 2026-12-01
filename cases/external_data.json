@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "nist-xct-phantom",
+      "kind": "synthetic_inspection_truth",
+      "source": "https://doi.org/10.18434/mds2-2846",
+      "methods": "https://doi.org/10.1115/1.4063170",
+      "metadata_url": "https://data.nist.gov/od/id/mds2-2846",
+      "source_version": "1.3.0",
+      "licence": "https://www.nist.gov/open/license",
+      "units": "voxel counts; lengths in voxels until physical voxel pitch is independently documented",
+      "shape_xyz": [
+        1001,
+        1001,
+        1001
+      ],
+      "units_per_pixel": "one grid index increment",
+      "alignment": "Match TIFF number and native x/y pixel indices; prohibit resampling, flipping and PNG contrast conversions.",
+      "files": [
+        {
+          "id": "truth-labels",
+          "name": "Ground Truth.zip",
+          "role": "specimen_envelope_and_pore_size_truth",
+          "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-2846/Ground%20Truth.zip",
+          "bytes": 4067172,
+          "sha256": "bd873f17a53aac60ada841ccfdd6b64d961c8a7810ec00ea1c9c234fdd1b7ba5"
+        },
+        {
+          "id": "truth-binary",
+          "name": "Ground Truth Binary.zip",
+          "role": "pore_overlap_truth",
+          "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-2846/Ground%20Truth%20Binary.zip",
+          "bytes": 2046118,
+          "sha256": "ef8d05a3acc752e8446f18460ee9738dc44fb63803b8864f1e799a01353ea227"
+        },
+        {
+          "id": "recon-1",
+          "name": "Reconstruction1.zip",
+          "role": "development",
+          "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-2846/Reconstruction1.zip",
+          "bytes": 1434191220,
+          "sha256": "c2a4c5b4f8c226f9d893efae0982f8fc693461716285da49ff1545c7db3cb870"
+        },
+        {
+          "id": "recon-2",
+          "name": "Reconstruction2.zip",
+          "role": "development_noise_check",
+          "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-2846/Reconstruction2.zip",
+          "bytes": 1369188780,
+          "sha256": "c92b0f313902d218dce7044833c642a78902506bec338246331fb7a3c28f20b8"
+        },
+        {
+          "id": "recon-3",
+          "name": "Reconstruction3.zip",
+          "role": "held_out_noise_challenge",
+          "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-2846/Reconstruction3.zip",
+          "bytes": 1326045204,
+          "sha256": "f758945c59c585fd89a4b88119d1053564e2dde35a8e93b51f6c1592ffb6158e"
+        },
+        {
+          "id": "readme",
+          "name": "README.md",
+          "role": "format_definitions_and_licence",
+          "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-2846/README.md",
+          "bytes": 13436,
+          "sha256": "aedeffd823b54858ea02072b8b90f23b45a4a8f420a26375dd3df731d6569d9e"
+        }
+      ],
+      "protocol": {
+        "split": "Reconstructions 1 and 2 are available for development. Reserve reconstruction 3 until the rule, evaluator revision and inputs are hashed. All three share a single specimen.",
+        "rule": "Candidate pore = native uint16 reconstruction intensity strictly below 31500, inside the known nonzero specimen envelope. Fixed global threshold is the midpoint of approximate material/background peaks documented in the native range. Do not use pore labels to choose the threshold.",
+        "connected_neighbors": 6,
+        "truth_pores": "Binary truth value 1. Match components one-to-one by descending intersection-over-union, min IoU 0.10. Break equal scores by ascending minimum linear index of truth then prediction.",
+        "size_groups_diameter_voxels": [
+          [
+            1,
+            5
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            17,
+            29
+          ],
+          [
+            31,
+            41
+          ]
+        ],
+        "metrics": [
+          "signed voxel volume error and relative error",
+          "Dice and IoU of the pore union",
+          "missed truth components and false positives",
+          "detection by true diameter bin"
+        ],
+        "coverage": "Use entire cylinder, all 1001 native slices. A small crop exercises import only.",
+        "pass_limit": "L05 reports measured metrics and threshold behavior, with no pre-existing claim of accuracy. Missing files, unresolved registration or identity cannot count as a benchmark."
+      }
+    },
+    {
+      "id": "shiraz-clear-water-release",
+      "kind": "independent_physical_measurements",
+      "source": "https://doi.org/10.1016/j.dib.2021.107082",
+      "numeric_doi": "https://doi.org/10.17632/nc573y67tp.3",
+      "video_doi": "https://doi.org/10.17632/k74x6vxwxx.3",
+      "source_version": "Mendeley V3",
+      "licence": "CC BY 4.0",
+      "units": "Published survey x and h in cm; reported time in s. SI front trajectory in metres from gate, arrival in seconds from first gate motion.",
+      "geometry": {
+        "channel_length_m": 6,
+        "width_m": 0.3,
+        "wall_height_m": 0.32,
+        "gate_from_start_m": 1.52,
+        "initial_water_depth_m": 0.3,
+        "last_survey_position_m": 5.52
+      },
+      "files": [
+        {
+          "id": "station-depth-tables",
+          "name": "Dataset.docx",
+          "role": "reserved_table_1",
+          "url": "https://data.mendeley.com/public-files/datasets/nc573y67tp/files/10b97bf4-27f1-4ad3-ae32-0296c36b4f80/file_downloaded",
+          "bytes": 81460,
+          "sha256": "8fb811944cae8094104cd45a8022e97c397a3feea1a0f569db0312d7647205c8"
+        },
+        {
+          "id": "assignment-key",
+          "name": "Explanation table of videos.docx",
+          "role": "metadata",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/5d0276a1-38eb-4134-9136-eacd3547abb0/file_downloaded",
+          "bytes": 29770,
+          "sha256": "200a62440be5f7177dab7251e5692d5c390a98d0a409bc1c19daa308d4f24c68"
+        },
+        {
+          "id": "video-1",
+          "name": "Video #1.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/b402c6b6-2658-4959-97b5-ac6c9f2b3e9b/file_downloaded",
+          "bytes": 10425084,
+          "sha256": "5fd3fec84e5f95d408bae264e2b08e9560e1936693ac657fd22b60eeffc3db2c",
+          "release": 1,
+          "camera": 1
+        },
+        {
+          "id": "video-2",
+          "name": "Video #2.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/ce076464-75ed-4b65-9b2b-7cb46d9faf0b/file_downloaded",
+          "bytes": 11173374,
+          "sha256": "ad8401b57b9b7443fe0146a24a098e6e0b27fb5cf68d9ca87e1aa97c0f3d1dd5",
+          "release": 1,
+          "camera": 2
+        },
+        {
+          "id": "video-3",
+          "name": "Video #3.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/3495df07-39c9-4349-a1f2-9095c6c24412/file_downloaded",
+          "bytes": 6280784,
+          "sha256": "6bf3385d4f3d2d01694914a5e6bedda2ed910fc8d1a9ad179ca2d89c98b082c5",
+          "release": 1,
+          "camera": 3
+        },
+        {
+          "id": "video-4",
+          "name": "Video #4.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/4159b144-8e5b-4b9e-9b04-a2fefd7bebe0/file_downloaded",
+          "bytes": 12253194,
+          "sha256": "f5f39a90ced22ca2cafd318da388a05d98327380fbef8729b6ba31c5be1bb8d0",
+          "release": 2,
+          "camera": 1
+        },
+        {
+          "id": "video-5",
+          "name": "Video #5.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/dc9af87c-d1f0-4e69-bc12-9eb275e22813/file_downloaded",
+          "bytes": 12840274,
+          "sha256": "79e725146f11a2d207df21bfa5b2852fbba0c529b69d957801168fda5dd39e21",
+          "release": 2,
+          "camera": 2
+        },
+        {
+          "id": "video-6",
+          "name": "Video #6.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/9146c63e-caef-4237-b1c8-979db5ade5a9/file_downloaded",
+          "bytes": 7058686,
+          "sha256": "b1fbd43d18b6783b5c91d9e73079b874e272bb4278614275fc9a53d40ab08200",
+          "release": 2,
+          "camera": 3
+        },
+        {
+          "id": "video-7",
+          "name": "Video #7.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/ab99206f-7a4e-4ee0-8eb1-a05f7a0265b3/file_downloaded",
+          "bytes": 6373775,
+          "sha256": "4e11886248bd7e5ddec9b3dad0aee8186dc6cf65ef783a3cd8db8ff114923b26",
+          "release": 3,
+          "camera": 1
+        },
+        {
+          "id": "video-8",
+          "name": "Video #8.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/4154e693-989c-46b9-82f6-a1edc21d6fbe/file_downloaded",
+          "bytes": 6826849,
+          "sha256": "09bbbb234bc3ef48b5c4639f1293b0430730f8afa104764f75734e656df34ce7",
+          "release": 3,
+          "camera": 2
+        },
+        {
+          "id": "video-9",
+          "name": "Video #9.mp4",
+          "role": "held_out_release_view",
+          "url": "https://data.mendeley.com/public-files/datasets/k74x6vxwxx/files/16eb0f20-8123-435f-891f-4531aad4f669/file_downloaded",
+          "bytes": 5060194,
+          "sha256": "4dccba8b8199963209486a9df287b2ef737f9cca5df21125a711b8d90c627fab",
+          "release": 3,
+          "camera": 3
+        }
+      ],
+      "protocol": {
+        "split": "Reserve all three dry, clear-water releases, nine corresponding camera clips and derived data, including Table 1. Select on metadata only.",
+        "cutoff": "post-clear gate through first passage beyond the last surveyed station, before any end reflection",
+        "minimum_position_times_per_release": 5,
+        "position_rms_interval_distance_m": 0.03,
+        "position_max_interval_distance_m": 0.06,
+        "maximum_median_position_interval_width_m": 0.06,
+        "arrival_stations_downstream_of_gate_m": [
+          1,
+          2,
+          3
+        ],
+        "maximum_arrival_interval_width_s": 0.06,
+        "arrival_rms_interval_distance_s": 0.04,
+        "arrival_max_interval_distance_s": 0.08,
+        "required": "Every individual release passes position and arrival criteria. Missing gates, timebase, camera uncertainty, trial fluid-property bounds or sufficient coverage may make the result inconclusive.",
+        "research_record": "planning/evidence/R03.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "check": 1,
+    "observed": "An abort inside the second field write rolled back the entire step and left the first checkpoint readable.",
+    "source": "planning/evidence/D04.md"
+  },
+  {
+    "check": 2,
+    "observed": "Identical run, field and restart retries succeeded. Changing one recorded tracer value for the same key failed and kept the original.",
+    "source": "planning/evidence/D04.md"
+  },
+  {
+    "check": 3,
+    "observed": "A sample pinned the full source step. Eviction retained the sample source and removed another unpinned step.",
+    "source": "planning/evidence/D04.md"
+  },
+  {
+    "check": 4,
+    "observed": "The second connection saw no half-written step during the explicit transaction, and read both index and all fields after a successful save.",
+    "source": "planning/evidence/D04.md"
+  }
+]

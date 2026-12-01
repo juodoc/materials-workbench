@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Published 200 previews into one mailbox. Weak references to each superseded preview expired and one take returned the latest step.",
+    "source": "planning/evidence/S01.md"
+  },
+  {
+    "check": 2,
+    "observed": "A separately held step zero kept its original identity and tracer while the producer continued publishing.",
+    "source": "planning/evidence/S01.md"
+  },
+  {
+    "check": 3,
+    "observed": "A pending stop-token wait returned an empty handle before its two-second timeout. Close cleared the last mailbox reference and refused new previews.",
+    "source": "planning/evidence/S01.md"
+  }
+]

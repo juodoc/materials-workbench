@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "component-inventory",
+      "inputs": {"component_mass_kg": [3, 1], "ratio_parts": [3, 1], "target_kg": 4, "density_kg_per_m3": 1000, "transfer_volume_m3": 0.001},
+      "expected": {"total_kg": 4, "fractions": [0.75, 0.25], "volume_m3": 0.004, "homogeneous_transfer_kg": [0.75, 0.25], "retained_kg": [2.25, 0.75]},
+      "acceptance": {"per_component_absolute_kg": 1e-12, "per_component_relative": 1e-10, "apply_to": "vessel + transit + mold + explicit remainder at every committed transfer"}
+    },
+    {
+      "id": "fractional-box-sample",
+      "inputs": {"grid_shape_xyz": [2, 1, 1], "spacing_m": [1, 1, 1], "origin_m": [0, 0, 0], "occupancy": [1, 1], "tag_fractions": [0.1, 0.4], "box_lower_m": [0.75, 0.125, 0.25], "box_upper_m": [1.75, 0.625, 0.75]},
+      "expected": {"intersections_m3": [0.0625, 0.1875], "support_m3": 0.25, "sample_mean": 0.325, "sample_population_variance": 0.016875, "sample_population_sd": 0.1299038105676658, "batch_mean": 0.25, "batch_population_sd": 0.15, "empty_sample_value": null},
+      "acceptance": {"absolute": 1e-12, "empty_sample_requires_reason": true}
+    },
+    {
+      "id": "insulated-cosine-decay",
+      "inputs": {"length_m": 0.1, "initial_mean": 0.5, "initial_amplitude": 0.25, "mode": 1, "velocity_m_per_s": 0, "diffusivity_m2_per_s": [0.001, 0.002], "cells": [16, 32, 64], "space_study_fixed_dt_s": 0.0001, "time_study_cells": 32, "time_study_dt_s": [0.001, 0.0005, 0.00025], "output_interval_s": 0.001},
+      "expected": {"cell_average_at_t": "0.5 + 0.25 exp(-D (pi/L)^2 t) (sin(k x_hi)-sin(k x_lo))/(k (x_hi-x_lo)), k=pi/L", "half_times_s": [0.7023049277268288, 0.3511524638634144], "half_time_ratio": 2, "mean_everywhere_in_time": 0.5},
+      "acceptance": {"fine_relative_half_time_error": 0.01, "mean_absolute_error": 1e-10, "bounds": [0, 1], "time_crossing": "interpolate bracketing modal amplitudes; record bracket width", "refinement": "separate spatial and temporal sequences; report volume-weighted errors and two adjacent ratios when defined"}
+    },
+    {
+      "id": "closed-disk-passive-rotation",
+      "inputs": {"radius_m": 0.05, "depth_m": 0.01, "period_s": 8, "diffusivity_m2_per_s": 0, "radial_cells": 8, "angular_cells": [32, 64, 128], "space_study_fixed_dt_s": 0.03125, "time_study_angular_cells": 128, "time_study_dt_s": [0.03125, 0.015625, 0.0078125], "maximum_angular_courant": 0.5, "initial_field": "0.5 + 0.25 (r/R) cos(theta)", "initial_uniform_control": 0.25, "observed_times_s": [2, 8]},
+      "expected": {"field_at_t": "0.5 + 0.25 (r/R) cos(theta - 2 pi t/T)", "cell_average": "replace r by (2/3)(r_hi^3-r_lo^3)/(r_hi^2-r_lo^2) and cosine by its exact angular-cell average", "domain_mean": 0.5, "exact_amplitude_retained_fraction": 1},
+      "acceptance": {"fine_volume_weighted_mean_abs_errors": [0.005, 0.012], "uniform_absolute_drift": 1e-10, "mean_absolute_drift": 1e-10, "bounds": [0, 1], "report": "quarter-turn and full-turn errors, first harmonic contrast loss and independently refined timestep; use polar cell volumes"}
+    },
+    {
+      "id": "steady-newtonian-plate-shear",
+      "inputs": {"gap_m": 0.01, "top_speed_m_per_s": 0.2, "bottom_speed_m_per_s": 0, "pressure_gradient_pa_per_m": 0, "viscosities_pa_s": [0.012, 0.024], "sample_heights_m": [0.0025, 0.005, 0.0075]},
+      "expected": {"speeds_m_per_s": [0.05, 0.1, 0.15], "shear_magnitudes_pa": [0.24, 0.48], "sum_opposing_wall_tractions_pa": 0},
+      "acceptance": {"fine_relative_shear_error": 0.01, "absolute_profile_error_m_per_s": 0.002, "force_balance_relative_to_wall_shear": 0.01}
+    },
+    {
+      "id": "pure-absorption-rays",
+      "inputs": {"slab_thickness_m": 0.05, "slab_absorption_per_m": 20, "cavity_radius_m": 0.005, "cavity_absorption_per_m": 0, "ray_offsets_m": [0, 0.003, 0.005], "layer_thicknesses_m": [0.02, 0.03], "layer_coefficients_per_m": [10, 40]},
+      "expected": {"uniform_transmission": 0.36787944117144233, "zero_length_transmission": 1, "layered_and_reverse_transmission": 0.2465969639416065, "cavity_chords_m": [0.01, 0.008, 0], "analytic_cavity_transmission": [0.44932896411722156, 0.43171052342907973, 0.36787944117144233]},
+      "acceptance": {"exact_path_absolute": 1e-10, "voxelized_surface": "quote path resolution separately; do not apply analytic-ray tolerance to a stair-stepped sphere"}
+    },
+    {
+      "id": "enclosed-pore-and-exterior-air",
+      "inputs": {"cube_side_mm": 50, "sphere_radius_mm": 5, "grid_spacing_mm": [1, 0.5, 0.25], "center_offsets_in_cells": [[0,0,0],[0.5,0.5,0.5]], "connectivity": 6, "padded_grid_shape": [7,7,7], "solid_indices_inclusive": [1,5], "missing_center": [3,3,3], "open_channel_additional_missing": [[4,3,3],[5,3,3]], "headspace_only": "remove the z=5 layer from an otherwise solid 5x5x5 specimen"},
+      "expected": {"sphere_volume_mm3": 523.5987755982989, "sphere_to_envelope_fraction": 0.0041887902047863905, "voxel_control_cavity_counts": [1,0,0], "closed_control_void_fraction": 0.008},
+      "acceptance": {"analytic_sphere": "at every resolution and shift the analytic volume lies between counts of wholly inside voxels and possibly intersecting voxels multiplied by voxel volume", "control_counts": "exact"}
+    },
+    {
+      "id": "affine-elastic-bar",
+      "inputs": {"length_m": 0.1, "section_sides_m": [0.01, 0.01], "moduli_pa": [10000000, 20000000], "poisson_ratio": 0.3, "x_extension_m": 0.0001, "constraints": "ux=0 and extension on opposite x faces, uy=0 on y=0, uz=0 on z=0, free remaining components and lateral faces"},
+      "expected": {"axial_strain": 0.001, "transverse_strain": -0.0003, "left_reactions_n": [-1,-2], "right_reactions_n": [1,2], "stiffness_n_per_m": [10000,20000], "strain_energies_j": [0.00005,0.0001]},
+      "acceptance": {"absolute_reaction_error_n": 1e-7, "absolute_net_reaction_n": 1e-7, "relative_strain_energy_error": 1e-7, "additional_cases": ["rigid translation with zero strain", "detect floating disconnected body"]}
+    },
+    {
+      "id": "time-and-refinement-controls",
+      "inputs": {"time_s": [0, 0.5, 1], "reference_m": [0, 1, 2], "prediction_m": [1, 2, 3], "refined_errors": [0.04, 0.01, 0.0025], "stagnant_errors": [0.01, 0.01, 0.02], "refinement_factor": 2},
+      "expected": {"signed_error_m": [1,1,1], "rms_error_m": 1, "identity_error_m": 0, "observed_orders": [2,2], "stagnant_status": "nonconvergent"},
+      "acceptance": {"absolute": 1e-12, "zero_error": "report exact-within-precision without taking a logarithm of zero"}
+    }
+  ]
+}

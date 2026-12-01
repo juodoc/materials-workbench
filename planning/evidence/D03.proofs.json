@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Round-tripped four binary64 values bit-for-bit including negative zero and the double immediately below one. Verified little-endian representation and an opaque restart envelope.",
+    "source": "planning/evidence/D03.md"
+  },
+  {
+    "check": 2,
+    "observed": "A flipped data bit, truncated checksum and wrong field identity were each rejected.",
+    "source": "planning/evidence/D03.md"
+  },
+  {
+    "check": 3,
+    "observed": "An all-ones declared payload length and overflowing shape were rejected before allocating the decoded field.",
+    "source": "planning/evidence/D03.md"
+  }
+]

@@ -1,11 +1,15 @@
+#include "wb/model/batch.hpp"
 #include "wb/model/identity.hpp"
+#include "wb/model/run_spec.hpp"
 #include "wb/model/units.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <concepts>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <stdexcept>
 #include <string_view>
@@ -91,11 +95,140 @@ void check_identity(Checks& checks) {
     } catch (const std::invalid_argument&) {
     }
 }
+
+template <class Operation>
+void expect_invalid(Checks& checks, Operation operation, std::string_view label) {
+    try {
+        operation();
+        checks.expect(false, label);
+    } catch (const std::invalid_argument&) {
+    }
+}
+
+void check_batches(Checks& checks) {
+    const MaterialRevisionId a{"a"}, b{"b"};
+    const BatchRevisionId first_id{"first"}, next_id{"next"};
+    const auto kg = [](double value) { return Mass::from_si(value); };
+    const auto first = from_masses(first_id, {{a, kg(3)}, {b, kg(1)}});
+    const auto same = from_ratios(next_id, kg(4), {{a, 3}, {b, 1}});
+    checks.expect(first.components() == same.components() && first.total_mass() == kg(4) &&
+                      first.mass_fraction(0) == 0.75 && first.mass_fraction(1) == 0.25,
+                  "mass and ratio modes preserve the same inventory");
+    const auto edited = fork_batch(first, from_ratios(next_id, kg(4), {{a, 1}, {b, 1}}));
+    checks.expect(!first.parent_id() && edited.parent_id() == first.id() &&
+                      edited.id() == next_id && edited.components()[0].mass == kg(2) &&
+                      first.components()[0].mass == kg(3),
+                  "fork links an independent revision and leaves baseline intact");
+    const auto pure = from_masses(next_id, {{b, kg(0)}, {a, kg(3.141592653589793)}});
+    checks.expect(pure.mass_fraction(0) == 0 && pure.components()[1].mass == kg(3.141592653589793),
+                  "retain zero components, component order and unrounded SI inputs");
+    const double max = std::numeric_limits<double>::max();
+    const double tiny = std::numeric_limits<double>::min();
+    const auto large_ratios = from_ratios(next_id, kg(4), {{a, max}, {b, max}});
+    checks.expect(large_ratios.mass_fraction(0) == 0.5, "large finite ratios scale before summing");
+    const auto distant_ratios = from_ratios(next_id, kg(max), {{a, max}, {b, tiny}});
+    checks.expect(distant_ratios.components()[1].mass == kg(tiny),
+                  "tiny positive component survives a large total and ratio range");
+    for (const double bad : {-1.0, std::numeric_limits<double>::quiet_NaN(),
+                             std::numeric_limits<double>::infinity()}) {
+        expect_invalid(
+            checks, [&] { (void)from_masses(first_id, {{a, kg(1)}, {b, kg(bad)}}); },
+            "invalid component mass");
+        expect_invalid(
+            checks, [&] { (void)from_ratios(first_id, kg(1), {{a, 1}, {b, bad}}); },
+            "invalid component ratio");
+        expect_invalid(
+            checks, [&] { (void)from_ratios(first_id, kg(bad), {{a, 1}}); }, "invalid target mass");
+    }
+    expect_invalid(checks, [&] { (void)from_masses(first_id, {}); }, "missing components");
+    expect_invalid(checks, [&] { (void)from_masses(first_id, {{a, kg(0)}}); }, "zero total mass");
+    expect_invalid(
+        checks, [&] { (void)from_ratios(first_id, kg(0), {{a, 1}}); }, "zero target mass");
+    expect_invalid(
+        checks, [&] { (void)from_ratios(first_id, kg(1), {{a, 0}}); }, "zero total ratio");
+    expect_invalid(
+        checks, [&] { (void)from_masses(first_id, {{a, kg(1)}, {a, kg(2)}}); },
+        "duplicate material identity");
+    expect_invalid(
+        checks, [&] { (void)from_masses(first_id, {{a, kg(max)}, {b, kg(max)}}); },
+        "unrepresentable total mass");
+    const double smallest = std::numeric_limits<double>::denorm_min();
+    expect_invalid(
+        checks, [&] { (void)from_ratios(first_id, kg(smallest), {{a, 1}, {b, 1}}); },
+        "positive component underflows");
+    expect_invalid(
+        checks, [&] { (void)from_ratios(first_id, kg(3 * smallest), {{a, 1}, {b, 1}}); },
+        "rounded subnormal components cannot invent mass");
+    expect_invalid(checks, [&] { (void)fork_batch(first, first); }, "fork identity collision");
+    expect_invalid(
+        checks, [&] { (void)fork_batch(first, edited); }, "fork must start from a fresh revision");
+}
+
+template <class T>
+concept HasCamera = requires(T v) { v.camera; };
+static_assert(!HasCamera<RunSpec>);
+
+void check_runs(Checks& checks) {
+    const auto baseline = make_optical_run(RunId{"left"}, "build-a");
+    const auto alternate = make_optical_run(RunId{"right"}, "build-a", OpticalPreset::development);
+    const auto repeated = make_optical_run(RunId{"play-on-other-display"}, "build-a");
+    checks.expect(diff_runs(baseline, repeated).empty() && baseline.initial.seed == 42 &&
+                      repeated.initial.tag_center_fraction == baseline.initial.tag_center_fraction,
+                  "recreating a preset on another display reproduces its scientific inputs");
+    checks.expect(alternate.batch.parent_id() == baseline.batch.id(), "paired batch provenance");
+    const auto differences = diff_runs(baseline, alternate);
+    auto has = [&](std::string_view field, std::string_view before, std::string_view after,
+                   bool derived) {
+        return std::any_of(differences.begin(), differences.end(), [&](const RunDifference& d) {
+            return d.field == field && d.before == before && d.after == after &&
+                   d.derived == derived;
+        });
+    };
+    checks.expect(
+        differences.size() == 5 && has("batch.optical-clear-v1.mass_kg", "3", "2", false) &&
+            has("batch.optical-tag-v1.mass_kg", "1", "2", false) &&
+            has("derived.optical-clear-v1.mass_fraction", "0.75", "0.5", true) &&
+            has("derived.optical-tag-v1.mass_fraction", "0.25", "0.5", true) &&
+            has("derived.mean_absorption_per_m", "17.5", "25", true),
+        "differences contain every changed input and derived value, with constant volume");
+    auto varying = baseline;
+    varying.initial.seed = (std::uint64_t{1} << 53) + 1;
+    varying.initial.tag_center_fraction[0] = 0.6;
+    varying.solver.maximum_step = Time::from_si(.001);
+    varying.build_fingerprint = "build-b";
+    const auto changes = diff_runs(baseline, varying);
+    checks.expect(changes.size() == 4 && std::any_of(changes.begin(), changes.end(),
+                                                     [](const auto& change) {
+                                                         return change.field == "initial.seed" &&
+                                                                change.after == "9007199254740993";
+                                                     }),
+                  "seed, realized placement, solver settings and build are independent inputs");
+    varying = baseline;
+    varying.geometry.shape[0] = 19;
+    expect_invalid(
+        checks, [&] { validate_run(varying); }, "capacity rejects an overfilled optical vessel");
+    varying = baseline;
+    varying.materials[0].density.value = Density::from_si(900);
+    expect_invalid(checks, [&] { validate_run(varying); }, "incompatible optical model properties");
+    varying = baseline;
+    varying.batch =
+        from_masses(BatchRevisionId{"bad"}, {{MaterialRevisionId{"missing"}, Mass::from_si(1)}});
+    expect_invalid(
+        checks, [&] { validate_run(varying); }, "component refers to missing material revision");
+    varying = baseline;
+    varying.solver.maximum_step = Time::from_si(std::numeric_limits<double>::quiet_NaN());
+    expect_invalid(checks, [&] { validate_run(varying); }, "nonfinite step rejected");
+    varying = baseline;
+    varying.initial.tag_center_fraction[2] = 1.1;
+    expect_invalid(checks, [&] { validate_run(varying); }, "realized position outside vessel");
+}
 } // namespace
 
 int main() {
     Checks checks;
     check_units(checks);
     check_identity(checks);
+    check_batches(checks);
+    check_runs(checks);
     return checks.result();
 }
