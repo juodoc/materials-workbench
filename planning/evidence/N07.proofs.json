@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"A frozen-scale tare failure and negative elapsed time left the same accepted snapshot pointer, field state and key.","source":"planning/evidence/N07.md"},
+  {"check":2,"observed":"Accepted optical scale steps retained separate acquisition/observation clocks during transfer. The water lifecycle published 226 physical front samples, a station crossing, current fields and a live scale stamp at 0.45 s.","source":"planning/evidence/N07.md"},
+  {"check":3,"observed":"The initial immutable shared field block and key remained unchanged after the next optical step developed a different tracer field; final overshoot was clamped and repeat completion retained its original handle.","source":"planning/evidence/N07.md"}
+]

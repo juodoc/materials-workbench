@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The stored baseline retained its original 1 kg tag while the child kept a distinct ID, parent link and 2 kg tagged mass.",
+    "source": "planning/evidence/S03.md"
+  },
+  {
+    "check": 2,
+    "observed": "The saved sample matched after reopening in every field, including time, source, material revisions, unit, coordinates, occupied volume and reading.",
+    "source": "planning/evidence/S03.md"
+  },
+  {
+    "check": 3,
+    "observed": "The 0.074 s cursor snapped to the nearest accepted 0.05 s step and that exact key resolved again from SQLite.",
+    "source": "planning/evidence/S03.md"
+  }
+]

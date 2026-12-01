@@ -1,0 +1,74 @@
+{
+  "figure_sha256": "48ee77250cd17661767538610c5da14d37e3bc4d254973b5813aafdd84068136",
+  "scores": [
+    {
+      "video": 1,
+      "retained_feature_matches": 122,
+      "homography_inliers": 99,
+      "best_correlation_and_frame": [
+        [
+          0.9824,
+          120
+        ],
+        [
+          0.86582,
+          121
+        ],
+        [
+          0.74344,
+          122
+        ],
+        [
+          0.72052,
+          119
+        ]
+      ]
+    },
+    {
+      "video": 4,
+      "retained_feature_matches": 111,
+      "homography_inliers": 86,
+      "best_correlation_and_frame": [
+        [
+          0.64591,
+          171
+        ],
+        [
+          0.64461,
+          170
+        ],
+        [
+          0.64074,
+          169
+        ],
+        [
+          0.62302,
+          168
+        ]
+      ]
+    },
+    {
+      "video": 7,
+      "retained_feature_matches": 32,
+      "homography_inliers": 7,
+      "best_correlation_and_frame": [
+        [
+          0.10946,
+          143
+        ],
+        [
+          0.10942,
+          142
+        ],
+        [
+          0.1094,
+          144
+        ],
+        [
+          0.10938,
+          141
+        ]
+      ]
+    }
+  ]
+}

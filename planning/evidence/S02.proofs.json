@@ -1,0 +1,22 @@
+[
+  {
+    "check": 1,
+    "observed": "Both initial workers acknowledged pause only after their accepted initial step was durably present.",
+    "source": "planning/evidence/S02.md"
+  },
+  {
+    "check": 2,
+    "observed": "The cancelled worker retained its exact accepted step and a loadable continuation image.",
+    "source": "planning/evidence/S02.md"
+  },
+  {
+    "check": 3,
+    "observed": "Freezing the first instrument left the second run's display valid and independent.",
+    "source": "planning/evidence/S02.md"
+  },
+  {
+    "check": 4,
+    "observed": "A SQLite trigger forced a step write to fail. The caller saw failed status with the database error and could reload the sole original checkpoint to finish successfully.",
+    "source": "planning/evidence/S02.md"
+  }
+]

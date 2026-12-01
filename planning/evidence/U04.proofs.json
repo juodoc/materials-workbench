@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"Clicking the aligned plot point at −0.05 s selected the expected scientific steps at 0.15 s and 0.35 s. Restoring the saved bookmark recovered the exact pair, plot and slider.","source":"planning/evidence/U04.md"},
+  {"check":2,"observed":"Changing playback from 1× to 4× preserved the measured solver and render rates and the entire scientific bookmark.","source":"planning/evidence/U04.md"},
+  {"check":3,"observed":"The UI labeled transfer-end origins 0.2 s and 0.4 s. The native camera modification completed and both cameras matched.","source":"planning/evidence/U04.md"}
+]

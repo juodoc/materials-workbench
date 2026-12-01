@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Across 360 seeks, four previews used 98,304 bytes, 356 entries were evicted and the first buffer expired. Process private bytes were identical at the end of all three passes in each run.",
+    "source": "planning/evidence/U03.md"
+  },
+  {
+    "check": 2,
+    "observed": "Changing run, step, field or resolution produced distinct correct previews. Repeating an identical key reused the same buffer.",
+    "source": "planning/evidence/U03.md"
+  },
+  {
+    "check": 3,
+    "observed": "The scene labeled the 2×1×1 preview and 5×3×2 scientific source. A native double-click on the coarse VTK mesh returned the exact fine-cell region, whose binary64 tracer value remained available.",
+    "source": "planning/evidence/U03.md"
+  }
+]

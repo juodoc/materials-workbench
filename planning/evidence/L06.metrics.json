@@ -1,0 +1,261 @@
+{
+  "observable": "pooled connected front and station arrivals",
+  "quantity_units": {
+    "position": "m",
+    "time": "s"
+  },
+  "cohort": "Vosoughi et al., clear water, initially dry, Table 1 depth observations and article Table 2",
+  "scope": "Aggregate comparison only. Raw release-specific calibration is assessed separately.",
+  "physically_validated": false,
+  "primary": {
+    "position_rows": [
+      {
+        "time_s": 0.04,
+        "predicted": 0.124369681137,
+        "lower": 0.15,
+        "upper": 0.25,
+        "residual": -0.02563031886299999
+      },
+      {
+        "time_s": 0.08,
+        "predicted": 0.23029196665,
+        "lower": 0.15,
+        "upper": 0.25,
+        "residual": 0
+      },
+      {
+        "time_s": 0.12,
+        "predicted": 0.336708508025,
+        "lower": 0.35,
+        "upper": 0.9,
+        "residual": -0.013291491974999958
+      },
+      {
+        "time_s": 0.2,
+        "predicted": 0.552307598493,
+        "lower": 0.35,
+        "upper": 0.9,
+        "residual": 0
+      },
+      {
+        "time_s": 0.3,
+        "predicted": 0.825656084713,
+        "lower": 0.9,
+        "upper": 0.95,
+        "residual": -0.07434391528700002
+      },
+      {
+        "time_s": 0.4,
+        "predicted": 1.10032451129,
+        "lower": 0.95,
+        "upper": 1,
+        "residual": 0.10032451128999997
+      },
+      {
+        "time_s": 0.6,
+        "predicted": 1.65189736142,
+        "lower": 1.05,
+        "upper": 1.1,
+        "residual": 0.55189736142
+      },
+      {
+        "time_s": 0.8,
+        "predicted": 2.20554655234,
+        "lower": 1.1,
+        "upper": 2,
+        "residual": 0.20554655233999997
+      },
+      {
+        "time_s": 1,
+        "predicted": 2.75841975117,
+        "lower": 2,
+        "upper": 3,
+        "residual": 0
+      },
+      {
+        "time_s": 1.5,
+        "predicted": 4.13712964014,
+        "lower": 3,
+        "upper": 4,
+        "residual": 0.1371296401400004
+      }
+    ],
+    "station_rows": [
+      {
+        "station_m": 1,
+        "predicted": 0.363527154899,
+        "lower": 0.4,
+        "upper": 0.6,
+        "residual": -0.03647284510100002
+      },
+      {
+        "station_m": 2,
+        "predicted": 0.725706482813,
+        "lower": 0.8,
+        "upper": 1,
+        "residual": -0.07429351718700006
+      },
+      {
+        "station_m": 3,
+        "predicted": 1.08730588718,
+        "lower": 1,
+        "upper": 1.5,
+        "residual": 0
+      }
+    ],
+    "positions": {
+      "count": 10,
+      "rms_interval_distance": 0.19546616669793854,
+      "max_abs_interval_distance": 0.55189736142,
+      "median_interval_width": 0.325
+    },
+    "arrivals": {
+      "count": 3,
+      "rms_interval_distance": 0.0477835227031823,
+      "max_abs_interval_distance": 0.07429351718700006,
+      "median_interval_width": 0.19999999999999996
+    }
+  },
+  "speed_derived_arrivals": [
+    {
+      "station_m": 1,
+      "speed_derived_arrival_s": 0.42372881355932207,
+      "predicted_s": 0.363527154899,
+      "signed_difference_s": -0.060201658660322066
+    },
+    {
+      "station_m": 2,
+      "speed_derived_arrival_s": 0.826954620010935,
+      "predicted_s": 0.725706482813,
+      "signed_difference_s": -0.10124813719793502
+    },
+    {
+      "station_m": 3,
+      "speed_derived_arrival_s": 1.2655511112390052,
+      "predicted_s": 1.08730588718,
+      "signed_difference_s": -0.17824522405900511
+    }
+  ],
+  "sensitivity": {
+    "coarse-5e-05": {
+      "arrival_at_3m_s": 1.11662152032,
+      "position_rms_m": 0.18438789963871974,
+      "arrival_rms_s": 0.045605516616719834
+    },
+    "coarse-0.0001": {
+      "arrival_at_3m_s": 1.11909913487,
+      "position_rms_m": 0.18106120709659276,
+      "arrival_rms_s": 0.04359104345683334
+    },
+    "coarse-0.0002": {
+      "arrival_at_3m_s": 1.12216377533,
+      "position_rms_m": 0.17745581038159677,
+      "arrival_rms_s": 0.0411062309261421
+    },
+    "cold-5e-05": {
+      "arrival_at_3m_s": 1.09000670751,
+      "position_rms_m": 0.19353079859317196,
+      "arrival_rms_s": 0.04704575762052628
+    },
+    "cold-0.0001": {
+      "arrival_at_3m_s": 1.09068885613,
+      "position_rms_m": 0.19248020343614455,
+      "arrival_rms_s": 0.0465214563891088
+    },
+    "cold-0.0002": {
+      "arrival_at_3m_s": 1.09153639807,
+      "position_rms_m": 0.19166007253543704,
+      "arrival_rms_s": 0.04586703908580614
+    },
+    "crosscheck-5e-05": {
+      "arrival_at_3m_s": 1.06887516418,
+      "position_rms_m": 0.21450532049655285,
+      "arrival_rms_s": 0.05612172184274435
+    },
+    "crosscheck-0.0001": {
+      "arrival_at_3m_s": 1.06925461664,
+      "position_rms_m": 0.2140355074356039,
+      "arrival_rms_s": 0.05583185774444932
+    },
+    "crosscheck-0.0002": {
+      "arrival_at_3m_s": 1.06973913423,
+      "position_rms_m": 0.21335990570696178,
+      "arrival_rms_s": 0.055461563970915194
+    },
+    "dt1-5e-05": {
+      "arrival_at_3m_s": 1.08119571464,
+      "position_rms_m": 0.20086008230544172,
+      "arrival_rms_s": 0.049715743751766676
+    },
+    "dt1-0.0001": {
+      "arrival_at_3m_s": 1.08172906152,
+      "position_rms_m": 0.20005217126191877,
+      "arrival_rms_s": 0.04928127812373845
+    },
+    "dt1-0.0002": {
+      "arrival_at_3m_s": 1.08243060267,
+      "position_rms_m": 0.19925291311867915,
+      "arrival_rms_s": 0.04874943822323191
+    },
+    "dt2-5e-05": {
+      "arrival_at_3m_s": 1.08459298589,
+      "position_rms_m": 0.19769262143278366,
+      "arrival_rms_s": 0.04850991537007524
+    },
+    "dt2-0.0001": {
+      "arrival_at_3m_s": 1.08522736112,
+      "position_rms_m": 0.19669846947878625,
+      "arrival_rms_s": 0.04803457396864866
+    },
+    "dt2-0.0002": {
+      "arrival_at_3m_s": 1.08598999085,
+      "position_rms_m": 0.19594245290592732,
+      "arrival_rms_s": 0.047440566028992374
+    },
+    "medium-5e-05": {
+      "arrival_at_3m_s": 1.1051902097,
+      "position_rms_m": 0.1827820060831255,
+      "arrival_rms_s": 0.04297510034717736
+    },
+    "medium-0.0001": {
+      "arrival_at_3m_s": 1.10650262367,
+      "position_rms_m": 0.18161001833703155,
+      "arrival_rms_s": 0.04193541979293718
+    },
+    "medium-0.0002": {
+      "arrival_at_3m_s": 1.10814411492,
+      "position_rms_m": 0.17960023717803225,
+      "arrival_rms_s": 0.04064342612981831
+    },
+    "primary-5e-05": {
+      "arrival_at_3m_s": 1.08662224297,
+      "position_rms_m": 0.1963435062130363,
+      "arrival_rms_s": 0.048315512444998286
+    },
+    "primary-0.0001": {
+      "arrival_at_3m_s": 1.08730588718,
+      "position_rms_m": 0.19546616669793854,
+      "arrival_rms_s": 0.0477835227031823
+    },
+    "primary-0.0002": {
+      "arrival_at_3m_s": 1.08817119077,
+      "position_rms_m": 0.19449492451387965,
+      "arrival_rms_s": 0.04711539727406206
+    },
+    "warm-5e-05": {
+      "arrival_at_3m_s": 1.08358072704,
+      "position_rms_m": 0.19885281077864786,
+      "arrival_rms_s": 0.049456148342138885
+    },
+    "warm-0.0001": {
+      "arrival_at_3m_s": 1.084274302,
+      "position_rms_m": 0.19825772213956083,
+      "arrival_rms_s": 0.04891641441669833
+    },
+    "warm-0.0002": {
+      "arrival_at_3m_s": 1.08515635579,
+      "position_rms_m": 0.19711852291727702,
+      "arrival_rms_s": 0.04823810686031674
+    }
+  }
+}

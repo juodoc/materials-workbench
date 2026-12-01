@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "For fractions 0, 0.25, 0.75 and 1 the recorded component totals closed to 1e-12. The completed two-layer cast retained its time interval and spatial tag order.",
+    "source": "planning/evidence/N03.md"
+  },
+  {
+    "check": 2,
+    "observed": "A one-unit pure mass at densities 1 and 2 produced occupied volumes 1 and 0.5 with identical deposited mass.",
+    "source": "planning/evidence/N03.md"
+  },
+  {
+    "check": 3,
+    "observed": "A partially filled layer had free headspace, while the prescribed enclosed center remained empty under a full top layer. The excluded volume returned 0.75 clear and 0.25 tag units to surplus.",
+    "source": "planning/evidence/N03.md"
+  }
+]

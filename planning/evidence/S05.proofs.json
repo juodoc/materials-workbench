@@ -1,0 +1,5 @@
+[
+ {"check":1,"observed":"Launched separate run/replay processes, compared both full run summaries, reopened the selected observation and 21 saved plot sources. Also created and reopened the fixed water comparison.","source":"planning/evidence/S05.md"},
+ {"check":2,"observed":"The native CMake smoke test verified exit codes 0 success, 2 invalid input, 3 failed scientific verification and 1 corrupt study. The changed oracle genuinely failed a solved physical response.","source":"tests/cli_smoke.cmake"},
+ {"check":3,"observed":"Executed the installed headless Release binary against the real MFEM v4.10.0 backend, solving both 297-DOF cases and recovering 1 N and 2 N reactions.","source":"planning/evidence/S05.installed-bar.json"}
+]

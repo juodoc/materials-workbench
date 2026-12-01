@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"Verified original SHA-256s, sizes, complete native indices, dimensions, TIFF orientation, dtypes and mask/label alignment on all 1001 registered slices.","source":"planning/evidence/L05.md"},
+  {"check":2,"observed":"Measured +2,112,957 voxel error, Dice 0.759816, IoU 0.612664, 356/420 matched and missed counts 60,4,0,0 by frozen size category.","source":"planning/evidence/L05.metrics.json"},
+  {"check":3,"observed":"Evaluated native C++ outputs over all 1,003,003,001 held-out voxels. Input acquisition, registered mask checks and 3D scoring completed successfully.","source":"planning/evidence/L05.md"}
+]

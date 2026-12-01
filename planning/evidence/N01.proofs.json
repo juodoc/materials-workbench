@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"Exact replay comparison of all four field arrays for both presets; every independent probe matched its predeclared value.","source":"planning/evidence/N01.md"},
+  {"check":2,"observed":"Independent integration recovered 3/1 and 2/2 kg for the paired scenes as well as the nonintegral, partially occupied fixture.","source":"planning/evidence/N01.md"},
+  {"check":3,"observed":"Changing the saved normalized placement moved the corner probe from clear to tagged while preserving total tag mass.","source":"planning/evidence/N01.md"}
+]

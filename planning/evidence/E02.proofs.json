@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"The MFEM executable returned right reactions 1.00000000000047 and 2.00000000000092 N, with correctly signed left reactions. Both moduli passed the frozen force and energy limits and independent nodal field comparison.","source":"planning/evidence/E02.md"},
+  {"check":2,"observed":"Net end reactions were below 9e-13 N in both bar cases. A rotated, rigidly translated bar had 8.54e-18 m maximum displacement error, 5.99e-19 J stored energy and both reactions below 2.4e-13 N.","source":"planning/evidence/E02.md"},
+  {"check":3,"observed":"A disconnected floating voxel yielded underconstrained status, no solution and 'Component 2 constrains 0 of 6 rigid-body modes'. A face-connected bridge restored a valid solve with balanced reactions.","source":"planning/evidence/E02.md"}
+]

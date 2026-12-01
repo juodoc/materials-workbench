@@ -1,0 +1,66 @@
+{
+  "dataset": "nist-xct-phantom",
+  "source_version": "1.3.0",
+  "verified_sha256": {
+    "truth-labels": "bd873f17a53aac60ada841ccfdd6b64d961c8a7810ec00ea1c9c234fdd1b7ba5",
+    "truth-binary": "ef8d05a3acc752e8446f18460ee9738dc44fb63803b8864f1e799a01353ea227",
+    "recon-3": "f758945c59c585fd89a4b88119d1053564e2dde35a8e93b51f6c1592ffb6158e"
+  },
+  "threshold_native_uint16": 31500,
+  "full_shape_xyz": [
+    1001,
+    1001,
+    1001
+  ],
+  "processed_voxels": 1003003001,
+  "segmentation_sha256_x_fastest_u8": "1b8586f4b096e5f204434c55bde7654de70e1c50ae7af50f9acd48cf0534aedc",
+  "truth_voxels": 4088340,
+  "predicted_voxels": 6201297,
+  "intersection_voxels": 3909114,
+  "signed_volume_error_voxels": 2112957,
+  "relative_volume_error": 0.5168251662043764,
+  "dice": 0.7598157252777722,
+  "iou": 0.6126635700553074,
+  "truth_objects": 420,
+  "predicted_objects": 2089,
+  "matched": 356,
+  "false_positives": 1733,
+  "by_size": [
+    {
+      "diameter_voxels": [
+        1,
+        5
+      ],
+      "truth": 60,
+      "detected": 0,
+      "missed": 60
+    },
+    {
+      "diameter_voxels": [
+        7,
+        15
+      ],
+      "truth": 100,
+      "detected": 96,
+      "missed": 4
+    },
+    {
+      "diameter_voxels": [
+        17,
+        29
+      ],
+      "truth": 140,
+      "detected": 140,
+      "missed": 0
+    },
+    {
+      "diameter_voxels": [
+        31,
+        41
+      ],
+      "truth": 120,
+      "detected": 120,
+      "missed": 0
+    }
+  ]
+}

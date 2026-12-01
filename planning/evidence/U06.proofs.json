@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The real desktop reference-bar solve reported +1 N and 10,000 N/m. Its reaction matched the independently called headless backend to 10⁻¹⁰ N.",
+    "source": "planning/evidence/U06.md"
+  },
+  {
+    "check": 2,
+    "observed": "At 30× and 95× display magnification, both 183-byte force–extension CSV exports were identical.",
+    "source": "planning/evidence/U06.md"
+  },
+  {
+    "check": 3,
+    "observed": "A detached solid reported underconstrained rigid-body modes and removed the previous curve.",
+    "source": "planning/evidence/U06.md"
+  }
+]

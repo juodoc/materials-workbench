@@ -8,5 +8,5 @@ wb_library(wb_simulation
     src/transfer.cpp
     src/virtual_scale.cpp
   PUBLIC wb_model
-  PRIVATE Threads::Threads
+  PRIVATE Threads::Threads nlohmann_json::nlohmann_json
 )

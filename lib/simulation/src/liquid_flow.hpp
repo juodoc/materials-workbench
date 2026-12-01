@@ -2,7 +2,10 @@
 
 #include <wb/model/units.hpp>
 
+#include <array>
 #include <cstddef>
+#include <optional>
+#include <span>
 #include <vector>
 
 namespace wb::simulation {
@@ -54,5 +57,31 @@ struct FlowStep {
 [[nodiscard]] LiquidFlowState start_release(ReferenceLiquid liquid, std::size_t columns);
 [[nodiscard]] FlowStep advance_flow(LiquidFlowState& state, double maximum_dt_s);
 [[nodiscard]] double measure_volume_m3(const LiquidFlowState& state);
+
+struct FrontObservation {
+    model::Time time;
+    std::optional<model::Length> tank_x, distance_from_gate;
+    bool operator==(const FrontObservation&) const = default;
+};
+struct ArrivalCrossing {
+    model::Length distance_from_gate;
+    model::Time last_before, first_at_or_after, interpolated;
+    bool operator==(const ArrivalCrossing&) const = default;
+};
+struct ReleaseExperiment {
+    static constexpr double front_depth_m = 0.0001;
+    static constexpr std::array<double, 3> station_distances_m{1.0, 2.0, 3.0};
+    LiquidFlowState flow;
+    std::vector<double> concentration;
+    std::vector<FrontObservation> front_history;
+    std::array<std::optional<ArrivalCrossing>, 3> arrivals{};
+};
+[[nodiscard]] FrontObservation
+measure_release_front(const LiquidFlowState& flow,
+                      double depth_threshold_m = ReleaseExperiment::front_depth_m);
+[[nodiscard]] ReleaseExperiment
+start_release_experiment(ReferenceLiquid liquid, std::size_t columns,
+                         std::span<const double> initial_fraction = {});
+double advance_release_experiment(ReleaseExperiment& state, double maximum_dt_s);
 
 } // namespace wb::simulation

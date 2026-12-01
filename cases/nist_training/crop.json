@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dataset_id": "nist-xct-phantom",
+  "source": "https://doi.org/10.18434/mds2-2846",
+  "role": "reader_training",
+  "frame": "nist-native-index-xyz-v1",
+  "shape_xyz": [32,32,1],
+  "origin_index_xyz": [512,96,500],
+  "axis_order": "xyz-x-fastest",
+  "physical_spacing_m": null,
+  "files": [
+    {"id":"binary","name":"training-binary.u8","encoding":"u8","units":"pore_mask","bytes":1024,"sha256":"415f8f414580795f2e484bc412a8f199fece7fb172f236b43ac626926817fe0e","source_slice":"Ground Truth Binary/gt_binary_0500.tif","source_slice_sha256":"fb5adf86dbab4704fc295645df08a2d5d7f2a34d8a5097615b41cd2ceba06b6c"},
+    {"id":"labels","name":"training-labels.u8","encoding":"u8","units":"phase_label","bytes":1024,"sha256":"444cfd8e30425edc45cb008258d50ef68278a8c7e298117ea7ad32c5971ad5c9","source_slice":"Ground Truth/gt_0500.tif","source_slice_sha256":"3d4d9ddf9ff7c34d6a455dec3c2cc408783e2a3d2dc570d7558a304c4698769c"},
+    {"id":"scan","name":"training-scan.u16le","encoding":"u16le","units":"native_intensity","bytes":2048,"sha256":"7faf403f4c095e2b07af36ab3f86144df286662df942b2755ea4540102b36d89","source_slice":"Reconstruction1/recon1_0500.tif","source_slice_sha256":"3dce821f6a44231d8035364548e20f045a127253117fe347a3dae8fcb0d83137"}
+  ]
+}

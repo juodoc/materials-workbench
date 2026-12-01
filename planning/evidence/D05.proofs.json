@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"Parsed typed plate-shear values, all three 32×32 aligned native NIST crop derivatives and asymmetric CSV measurements with provenance.","source":"planning/evidence/D05.md"},
+  {"check":2,"observed":"A one-byte mutation and altered SHA-256 were invalid. Changed origin, equal-count different dimensions and incompatible units were rejected.","source":"planning/evidence/D05.md"},
+  {"check":3,"observed":"Missing external file returned a dedicated missing status and path-specific reason, distinct from ready and invalid.","source":"planning/evidence/D05.md"}
+]

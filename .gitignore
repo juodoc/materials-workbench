@@ -1,6 +1,7 @@
 # Local builds and dependency installations
 /build*/
 /out/
+__pycache__/
 /vcpkg_installed/
 /.vs/
 /CMakeUserPresets.json
@@ -13,6 +14,7 @@
 /downloads/
 /artifacts/
 /testing-output/
+__pycache__/
 # Temporary planning records and machine credentials
 /planning/board.json.lock
 /planning/*.tmp

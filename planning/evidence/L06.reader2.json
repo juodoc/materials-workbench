@@ -1,0 +1,391 @@
+{
+  "coordinate": "zero-based presentation frame; edited presentation seconds only",
+  "clips": [
+    {
+      "id": 1,
+      "release": 1,
+      "camera": 1,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 330,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.5623,
+        0.672,
+        0.6951,
+        0.5216,
+        0.6721,
+        0.7661
+      ]
+    },
+    {
+      "id": 2,
+      "release": 1,
+      "camera": 2,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 330,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.8409,
+        0.059,
+        0.7979,
+        0.8056,
+        0.7678,
+        0.827
+      ]
+    },
+    {
+      "id": 3,
+      "release": 1,
+      "camera": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 330,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.0928,
+        0.7035,
+        0.6902,
+        0.0561,
+        0.6394,
+        0.8187
+      ]
+    },
+    {
+      "id": 4,
+      "release": 2,
+      "camera": 1,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 373,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        1.224,
+        1.172,
+        0.8016,
+        1.1871,
+        1.1968,
+        0.8753
+      ]
+    },
+    {
+      "id": 5,
+      "release": 2,
+      "camera": 2,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 364,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.0605,
+        0.8839,
+        0.8886,
+        0.8646,
+        0.8905,
+        0.9195
+      ]
+    },
+    {
+      "id": 6,
+      "release": 2,
+      "camera": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 363,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.0484,
+        0.793,
+        0.732,
+        0.046,
+        0.6904,
+        0.9569
+      ]
+    },
+    {
+      "id": 7,
+      "release": 3,
+      "camera": 1,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 339,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.3998,
+        0.5396,
+        0.533,
+        0.3256,
+        0.5276,
+        0.7607
+      ]
+    },
+    {
+      "id": 8,
+      "release": 3,
+      "camera": 2,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 340,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.6168,
+        0.6194,
+        0.5918,
+        0.6193,
+        0.0335,
+        0.6025
+      ]
+    },
+    {
+      "id": 9,
+      "release": 3,
+      "camera": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 359,
+      "presentation_fps": "30/1",
+      "video_time_base": "1/30000",
+      "audio_sampling_hz": 48000,
+      "audio_rms_0_to_3s": 0.0,
+      "median_frame_MAD_grouped_by_n_modulo_6_180_to_269": [
+        0.4898,
+        0.042,
+        0.5282,
+        0.4919,
+        0.041,
+        0.5474
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "from": 1,
+      "to": 2,
+      "checks": [
+        {
+          "window_start_pts_s": 3.63,
+          "lag_s": 0.3325,
+          "normalized_peak": 0.2701
+        },
+        {
+          "window_start_pts_s": 4.13,
+          "lag_s": -0.4075,
+          "normalized_peak": 0.1551
+        },
+        {
+          "window_start_pts_s": 4.83,
+          "lag_s": 0.31775,
+          "normalized_peak": 0.1166
+        },
+        {
+          "window_start_pts_s": 6.43,
+          "lag_s": 0.351,
+          "normalized_peak": 0.1133
+        },
+        {
+          "window_start_pts_s": 7.83,
+          "lag_s": 0.348,
+          "normalized_peak": 0.1448
+        }
+      ]
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "checks": [
+        {
+          "window_start_pts_s": 3.63,
+          "lag_s": 0.530375,
+          "normalized_peak": 0.3051
+        },
+        {
+          "window_start_pts_s": 4.13,
+          "lag_s": 0.381875,
+          "normalized_peak": 0.1186
+        },
+        {
+          "window_start_pts_s": 4.83,
+          "lag_s": 0.743625,
+          "normalized_peak": 0.1036
+        },
+        {
+          "window_start_pts_s": 6.43,
+          "lag_s": -0.992125,
+          "normalized_peak": 0.1077
+        },
+        {
+          "window_start_pts_s": 7.83,
+          "lag_s": 0.503625,
+          "normalized_peak": 0.1295
+        }
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "checks": [
+        {
+          "window_start_pts_s": 5.23,
+          "lag_s": -0.38525,
+          "normalized_peak": 0.2677
+        },
+        {
+          "window_start_pts_s": 5.73,
+          "lag_s": -0.273625,
+          "normalized_peak": 0.1338
+        },
+        {
+          "window_start_pts_s": 6.43,
+          "lag_s": 0.639,
+          "normalized_peak": 0.1109
+        },
+        {
+          "window_start_pts_s": 8.03,
+          "lag_s": -0.018125,
+          "normalized_peak": 0.1089
+        },
+        {
+          "window_start_pts_s": 9.43,
+          "lag_s": -0.28875,
+          "normalized_peak": 0.1446
+        }
+      ]
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "checks": [
+        {
+          "window_start_pts_s": 5.23,
+          "lag_s": 0.101875,
+          "normalized_peak": 0.2428
+        },
+        {
+          "window_start_pts_s": 5.73,
+          "lag_s": 0.108375,
+          "normalized_peak": 0.1162
+        },
+        {
+          "window_start_pts_s": 6.43,
+          "lag_s": -0.926,
+          "normalized_peak": 0.1163
+        },
+        {
+          "window_start_pts_s": 8.03,
+          "lag_s": 0.192875,
+          "normalized_peak": 0.1337
+        },
+        {
+          "window_start_pts_s": 9.43,
+          "lag_s": -0.020125,
+          "normalized_peak": 0.1243
+        }
+      ]
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "checks": [
+        {
+          "window_start_pts_s": 4.22,
+          "lag_s": 0.42775,
+          "normalized_peak": 0.3276
+        },
+        {
+          "window_start_pts_s": 4.72,
+          "lag_s": 0.418875,
+          "normalized_peak": 0.2466
+        },
+        {
+          "window_start_pts_s": 5.42,
+          "lag_s": 0.43,
+          "normalized_peak": 0.3203
+        },
+        {
+          "window_start_pts_s": 7.02,
+          "lag_s": 0.718625,
+          "normalized_peak": 0.1181
+        },
+        {
+          "window_start_pts_s": 8.42,
+          "lag_s": 0.42675,
+          "normalized_peak": 0.131
+        }
+      ]
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "checks": [
+        {
+          "window_start_pts_s": 4.22,
+          "lag_s": 0.209875,
+          "normalized_peak": 0.2594
+        },
+        {
+          "window_start_pts_s": 4.72,
+          "lag_s": 0.200625,
+          "normalized_peak": 0.2213
+        },
+        {
+          "window_start_pts_s": 5.42,
+          "lag_s": 0.21225,
+          "normalized_peak": 0.3011
+        },
+        {
+          "window_start_pts_s": 7.02,
+          "lag_s": 0.17775,
+          "normalized_peak": 0.1224
+        },
+        {
+          "window_start_pts_s": 8.42,
+          "lag_s": 0.178875,
+          "normalized_peak": 0.1128
+        }
+      ]
+    }
+  ]
+}

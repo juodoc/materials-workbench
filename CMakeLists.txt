@@ -1,5 +1,15 @@
 cmake_minimum_required(VERSION 3.25)
 project(MaterialsWorkbench VERSION 0.1.0 LANGUAGES C CXX)
+set(WB_BUILD_FINGERPRINT "" CACHE STRING "Source revision recorded in study manifests")
+if(NOT WB_BUILD_FINGERPRINT)
+  execute_process(COMMAND git rev-parse HEAD WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    RESULT_VARIABLE wb_git_status OUTPUT_VARIABLE wb_revision OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+  if(wb_git_status EQUAL 0)
+    set(WB_BUILD_FINGERPRINT "${wb_revision}")
+  else()
+    set(WB_BUILD_FINGERPRINT "source-archive-${PROJECT_VERSION}")
+  endif()
+endif()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,6 +21,7 @@ include(CTest)
 
 find_package(MFEM 4.10 CONFIG REQUIRED)
 find_package(SQLite3 REQUIRED)
+find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 find_package(Threads REQUIRED)
 find_package(nlohmann_json 3.11 CONFIG QUIET)
 if(NOT TARGET nlohmann_json::nlohmann_json)

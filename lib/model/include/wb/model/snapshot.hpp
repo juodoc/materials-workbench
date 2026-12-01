@@ -88,6 +88,27 @@ struct StepDiagnostics {
     bool operator==(const StepDiagnostics&) const = default;
 };
 
+struct ArrivalLayer {
+    std::size_t layer;
+    Time first, last;
+    bool operator==(const ArrivalLayer&) const = default;
+};
+struct WaterFront {
+    Time time;
+    std::optional<Length> distance_from_gate;
+    bool operator==(const WaterFront&) const = default;
+};
+struct StationCrossing {
+    Length distance_from_gate;
+    Time last_before, first_at_or_after, interpolated;
+    bool operator==(const StationCrossing&) const = default;
+};
+struct SceneObservations {
+    std::vector<ArrivalLayer> layers;
+    std::vector<WaterFront> fronts;
+    std::vector<StationCrossing> crossings;
+    bool operator==(const SceneObservations&) const = default;
+};
 struct Snapshot {
     static constexpr std::string_view schema = "wb.snapshot.v1";
     StepKey key;
@@ -99,10 +120,27 @@ struct Snapshot {
     std::optional<ScaleReading> scale{};
     std::vector<ScaleEvent> scale_history{};
     std::optional<BatchRevisionId> batch_revision{};
+    SceneObservations observations{};
 
     void validate() const {
         grid.validate();
         fields.validate(grid.cell_count());
+        for (const auto& layer : observations.layers)
+            if (layer.layer >= grid.shape[2] ||
+                !(layer.first.si_value() >= 0 && layer.first <= layer.last && layer.last <= time))
+                throw std::invalid_argument("Invalid cast layer arrival times");
+        for (const auto& front : observations.fronts)
+            if (!(front.time.si_value() >= 0 && front.time <= time) ||
+                (front.distance_from_gate && !std::isfinite(front.distance_from_gate->si_value())))
+                throw std::invalid_argument("Invalid water-front observation");
+        for (const auto& crossing : observations.crossings)
+            if (!(crossing.distance_from_gate.si_value() > 0 &&
+                  std::isfinite(crossing.distance_from_gate.si_value()) &&
+                  crossing.last_before.si_value() >= 0 &&
+                  crossing.last_before <= crossing.interpolated &&
+                  crossing.interpolated <= crossing.first_at_or_after &&
+                  crossing.first_at_or_after <= time))
+                throw std::invalid_argument("Invalid water station crossing");
         inventory.validate();
         if (!std::isfinite(time.si_value()) || time.si_value() < 0 ||
             !std::isfinite(diagnostics.step_size.si_value()) ||

@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Both VTK mappers produced the expected rotated world bounds, the same 10–40 m^-1 range and identical 256-entry color tables. Two native framebuffers displayed distinct tracer fields.",
+    "source": "planning/evidence/U02.md"
+  },
+  {
+    "check": 2,
+    "observed": "A native Qt double-click through the VTK section at world (0.078,0.230,0.310) m selected baseline step 7, cell (7,5,2), and returned both expected world corners.",
+    "source": "planning/evidence/U02.md"
+  },
+  {
+    "check": 3,
+    "observed": "Paired camera rotation, interactive section depth, native rendering and bookmark restoration preserved both original accepted-step handles and all snapshot values.",
+    "source": "planning/evidence/U02.md"
+  }
+]

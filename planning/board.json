@@ -592,14 +592,42 @@
         "A clean run reports both build configurations.",
         "External-data skips are distinguishable from passes."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Hosted manual run 46586743044 failed Linux with dot=11 expected=12 after eleven passing product tests. Downloaded artifact 15458145351 retained its failing CTest log, status and JUnit; Windows succeeded.",
+          "source": "planning/evidence/F04.md"
+        },
+        {
+          "check": 2,
+          "observed": "Clean hosted push run 46584588311 passed both Windows MSVC 19.44.35230 desktop and Ubuntu Clang 18.1.3 headless. Both downloadable artifacts contained real product and linked-dependency results plus fingerprints.",
+          "source": "planning/evidence/F04.md"
+        },
+        {
+          "check": 3,
+          "observed": "Both platforms and the failing run reported the optional-data control as SKIPPED. The downloaded negative JUnit had separate failure and skipped nodes and the latter explicitly recorded SKIP_RETURN_CODE=77.",
+          "source": "planning/evidence/F04.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:33:27.333Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:01:12.405Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:01:12.497Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/F04.proofs.json"
         }
       ]
     },
@@ -1210,7 +1238,12 @@
       "writes": [
         "lib/storage/include/wb/storage/reference_io.hpp",
         "lib/storage/src/reference_io.cpp",
-        "tests/persistence_test.cpp"
+        "tests/persistence_test.cpp",
+        "cases/nist_training/crop.json",
+        "cases/nist_training/NOTICE.md",
+        "cases/nist_training/training-binary.u8",
+        "cases/nist_training/training-labels.u8",
+        "cases/nist_training/training-scan.u16le"
       ],
       "prompt": "Parse fixtures, masks and measured time series. Check integrity, units, geometry and alignment.",
       "checks": [
@@ -1218,14 +1251,42 @@
         "Altered checksums or incompatible dimensions fail.",
         "Missing external data reports a reason and never counts as a validation pass."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Parsed typed plate-shear values, all three 32×32 aligned native NIST crop derivatives and asymmetric CSV measurements with provenance.",
+          "source": "planning/evidence/D05.md"
+        },
+        {
+          "check": 2,
+          "observed": "A one-byte mutation and altered SHA-256 were invalid. Changed origin, equal-count different dimensions and incompatible units were rejected.",
+          "source": "planning/evidence/D05.md"
+        },
+        {
+          "check": 3,
+          "observed": "Missing external file returned a dedicated missing status and path-specific reason, distinct from ready and invalid.",
+          "source": "planning/evidence/D05.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:52:09.911Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:02:32.821Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:02:32.907Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/D05.proofs.json"
         }
       ]
     },
@@ -1250,14 +1311,42 @@
         "Initial tagged mass matches its declared value.",
         "Saved placement changes the selected spatial region predictably."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Exact replay comparison of all four field arrays for both presets; every independent probe matched its predeclared value.",
+          "source": "planning/evidence/N01.md"
+        },
+        {
+          "check": 2,
+          "observed": "Independent integration recovered 3/1 and 2/2 kg for the paired scenes as well as the nonintegral, partially occupied fixture.",
+          "source": "planning/evidence/N01.md"
+        },
+        {
+          "check": 3,
+          "observed": "Changing the saved normalized placement moved the corner probe from clear to tagged while preserving total tag mass.",
+          "source": "planning/evidence/N01.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:49:46.219Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:53:32.379Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:53:32.466Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N01.proofs.json"
         }
       ]
     },
@@ -1280,8 +1369,44 @@
         "Doubling diffusivity halves the half-decay time in the zero-flow cosine case within measured error.",
         "Independently refine time and space and quantify artificial smoothing."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "A constant 0.25 dye field in the closed circulating reference stayed uniform within 1e-10 and honored the saved maximum step.",
+          "source": "planning/evidence/N02.md"
+        },
+        {
+          "check": 2,
+          "observed": "Measured 0.702411 s and 0.351188 s half-times at 64 cells, ratio 2.00010, both inside the independent 1% bound.",
+          "source": "planning/evidence/N02.md"
+        },
+        {
+          "check": 3,
+          "observed": "Ran three space and three time refinements plus quarter/full circular returns. Measured 7.42% full-turn contrast loss on the preregistered fine case and quantified its timestep dependence.",
+          "source": "planning/evidence/N02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:53:32.722Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:57:36.480Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:57:36.567Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N02.proofs.json"
+        }
+      ]
     },
     {
       "id": "N03",
@@ -1296,7 +1421,7 @@
       "writes": [
         "lib/simulation/src/transfer.cpp",
         "lib/simulation/src/transfer.hpp",
-        "tests/tracer_transfer_test.cpp"
+        "tests/transfer_test.cpp"
       ],
       "prompt": "Track component mass across the closed reference scene, including partial occupancy, collected surplus and the source intervals for each deposited region.",
       "checks": [
@@ -1304,8 +1429,44 @@
         "Doubling single-material density at equal mass halves occupied volume when capacity permits.",
         "An underfill and an enclosed prescribed cavity remain distinguishable."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "For fractions 0, 0.25, 0.75 and 1 the recorded component totals closed to 1e-12. The completed two-layer cast retained its time interval and spatial tag order.",
+          "source": "planning/evidence/N03.md"
+        },
+        {
+          "check": 2,
+          "observed": "A one-unit pure mass at densities 1 and 2 produced occupied volumes 1 and 0.5 with identical deposited mass.",
+          "source": "planning/evidence/N03.md"
+        },
+        {
+          "check": 3,
+          "observed": "A partially filled layer had free headspace, while the prescribed enclosed center remained empty under a full top layer. The excluded volume returned 0.75 clear and 0.25 tag units to surplus.",
+          "source": "planning/evidence/N03.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:55:36.850Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:57:36.650Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:57:36.745Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N03.proofs.json"
+        }
+      ]
     },
     {
       "id": "N04",
@@ -1388,8 +1549,44 @@
         "A constant tracer and liquid volume are preserved within documented tolerances.",
         "Front observations retain physical units and common coordinates."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The executable checked identical initial depth, discharge, tracer, density, temperature, observations and arrivals, differing only in assigned viscosity on the same fixed tank. Computed water fields and marked-station arrival times differed.",
+          "source": "planning/evidence/N05.md"
+        },
+        {
+          "check": 2,
+          "observed": "Both cases conserved 0.1368 m³ water and 0.0342 m³ tagged volume to within 1e-11 m³. A uniform tag of 0.375 stayed uniform to 7.22e-16 absolute across all wet cells.",
+          "source": "planning/evidence/N05.md"
+        },
+        {
+          "check": 3,
+          "observed": "Every accepted front record retained physical time and absolute and gate-relative metres. Three marked locations recorded crossing brackets and interpolated seconds in both cases. A detached island and a no-front fixture verified spatial support and missing data.",
+          "source": "planning/evidence/N05.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:57:36.827Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:04:24.510Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:04:24.598Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N05.proofs.json"
+        }
+      ]
     },
     {
       "id": "N06",
@@ -1473,8 +1670,44 @@
         "Snapshot fields and instrument records bind to the same accepted step or explicit acquisition time.",
         "The caller can retain an older immutable step."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "A frozen-scale tare failure and negative elapsed time left the same accepted snapshot pointer, field state and key.",
+          "source": "planning/evidence/N07.md"
+        },
+        {
+          "check": 2,
+          "observed": "Accepted optical scale steps retained separate acquisition/observation clocks during transfer. The water lifecycle published 226 physical front samples, a station crossing, current fields and a live scale stamp at 0.45 s.",
+          "source": "planning/evidence/N07.md"
+        },
+        {
+          "check": 3,
+          "observed": "The initial immutable shared field block and key remained unchanged after the next optical step developed a different tracer field; final overshoot was clamped and repeat completion retained its original handle.",
+          "source": "planning/evidence/N07.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:04:24.682Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:09:38.190Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:09:38.282Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N07.proofs.json"
+        }
+      ]
     },
     {
       "id": "N08",
@@ -1490,7 +1723,8 @@
         "lib/simulation/src/restart_codec.hpp",
         "lib/simulation/include/wb/simulation/run_stepper.hpp",
         "lib/simulation/src/run_stepper.cpp",
-        "tests/session_test.cpp"
+        "tests/session_test.cpp",
+        "lib/simulation/src/stepper_state.hpp"
       ],
       "prompt": "Encode continuation state, inventory, instrument state, numerical history and random state. Restore only compatible snapshots.",
       "checks": [
@@ -1498,8 +1732,44 @@
         "Restart with a frozen scale preserves the acquisition time.",
         "An incompatible restart refuses to mutate the worker."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Both real optical and clear-water workers reproduced all scientific snapshots and byte-identical CBOR continuation images after restoring at two times and advancing through completion. The restore code decodes stored fields without advancing from time zero.",
+          "source": "planning/evidence/N08.md"
+        },
+        {
+          "check": 2,
+          "observed": "An acquisition frozen at 0.2 s survived a checkpoint at 0.35 s with the separate observation clock, stale status, history, gross reading and true load, on both model lifecycles.",
+          "source": "planning/evidence/N08.md"
+        },
+        {
+          "check": 3,
+          "observed": "Wrong version or key, truncated bytes, changed build, different optical seed and different water viscosity all refused restore; the old snapshot pointer and checkpoint bytes remained identical.",
+          "source": "planning/evidence/N08.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:09:38.370Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:15:20.362Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:15:20.474Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/N08.proofs.json"
+        }
+      ]
     },
     {
       "id": "E01",
@@ -1579,14 +1849,42 @@
         "End reactions balance and rigid translation gives zero strain.",
         "A singular specimen returns a meaningful diagnostic."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The MFEM executable returned right reactions 1.00000000000047 and 2.00000000000092 N, with correctly signed left reactions. Both moduli passed the frozen force and energy limits and independent nodal field comparison.",
+          "source": "planning/evidence/E02.md"
+        },
+        {
+          "check": 2,
+          "observed": "Net end reactions were below 9e-13 N in both bar cases. A rotated, rigidly translated bar had 8.54e-18 m maximum displacement error, 5.99e-19 J stored energy and both reactions below 2.4e-13 N.",
+          "source": "planning/evidence/E02.md"
+        },
+        {
+          "check": 3,
+          "observed": "A disconnected floating voxel yielded underconstrained status, no solution and 'Component 2 constrains 0 of 6 rigid-body modes'. A face-connected bridge restored a valid solve with balanced reactions.",
+          "source": "planning/evidence/E02.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:49:46.135Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:55:54.310Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:55:54.398Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/E02.proofs.json"
         }
       ]
     },
@@ -1609,8 +1907,44 @@
         "Displacement magnification is absent from true numerical values.",
         "Unsupported material data or failed solves are surfaced without producing a normal result."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "An occupancy change reduced axial stiffness from 10000 to 9570.249 N/m while preserving material metadata. A distinct double-modulus revision produced 20000 N/m on the same exact occupancy mask. The recorded curve midpoint matched an independently solved half extension.",
+          "source": "planning/evidence/E03.md"
+        },
+        {
+          "check": 2,
+          "observed": "The C++ test applied 100× magnification only to a local display coordinate. World-space solution displacement and force-curve extension retained the true 0.0001 m.",
+          "source": "planning/evidence/E03.md"
+        },
+        {
+          "check": 3,
+          "observed": "A modulus declared for a liquid returned invalid_input and no solution; a floating component returned underconstrained with no solution. Zero extension returned an absent stiffness quotient.",
+          "source": "planning/evidence/E03.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:55:54.481Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:59:15.686Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:59:15.775Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/E03.proofs.json"
+        }
+      ]
     },
     {
       "id": "L01",
@@ -1632,14 +1966,42 @@
         "Two equal regions at 0.10 and 0.40 give mean 0.25 and population spread 0.15.",
         "Partial cells are weighted and empty selections return a reason."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "A uniform concentration of 0.2 gave identical local and whole-field means.",
+          "source": "planning/evidence/L01.md"
+        },
+        {
+          "check": 2,
+          "observed": "Adjacent equal-volume cells at 0.10 and 0.40 gave mean 0.25 and population deviation 0.15.",
+          "source": "planning/evidence/L01.md"
+        },
+        {
+          "check": 3,
+          "observed": "The cropped box gave 0.25 m³ support, mean 0.325 and spread sqrt(27/1600). Empty occupancy gave no numeric statistic and an explicit reason.",
+          "source": "planning/evidence/L01.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:52:09.997Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:53:32.549Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:53:32.633Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/L01.proofs.json"
         }
       ]
     },
@@ -1663,8 +2025,44 @@
         "Exterior air is excluded and alignment sensitivity is reported.",
         "A slab at one attenuation length transmits about 36.79%, and swapped layers preserve the ray integral."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The six sphere cases bracketed the analytic volume with successively narrower geometric bounds for each alignment.",
+          "source": "planning/evidence/L02.md"
+        },
+        {
+          "check": 2,
+          "observed": "An enclosed single voxel was detected. Opening it to the exterior and removing a top layer each produced zero enclosed cavities. Both half-cell and centered results are recorded.",
+          "source": "planning/evidence/L02.md"
+        },
+        {
+          "check": 3,
+          "observed": "A uniform one-attenuation-length slab gave exp(-1). Swapping absorption layers preserved exp(-1.4) to 1e-12.",
+          "source": "planning/evidence/L02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:53:32.806Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:55:36.680Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:55:36.767Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/L02.proofs.json"
+        }
+      ]
     },
     {
       "id": "L03",
@@ -1687,14 +2085,47 @@
         "Hand-calculated differences and ensemble spread match.",
         "Event alignment retains the real timestamps of both runs."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The executable rejected unrelated frame IDs, a physically shifted grid even with an alias, unlike fields, unlike units and incompatible sample support.",
+          "source": "planning/evidence/L03.md"
+        },
+        {
+          "check": 2,
+          "observed": "Exact, adjacent-interpolated and extrapolated missing observations stayed missing, as did unknown material support and absent speed. A genuine zero remained a valid number.",
+          "source": "planning/evidence/L03.md"
+        },
+        {
+          "check": 3,
+          "observed": "The elapsed signed difference was +1, a field difference was −0.5, and [2, missing, 4, 6] gave mean 4 and n−1 standard deviation 2.",
+          "source": "planning/evidence/L03.md"
+        },
+        {
+          "check": 4,
+          "observed": "Named-event alignment saved real timestamps 0.5 and 1.0 s, the interpolation source keys, aligned time 0.5 s and signed difference +2. Field snapshots retained their original times and keys.",
+          "source": "planning/evidence/L03.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:49:15.957Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:53:56.761Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:53:56.847Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/L03.proofs.json"
         }
       ]
     },
@@ -1710,7 +2141,7 @@
       "writes": [
         "lib/analysis/include/wb/analysis/verification.hpp",
         "lib/analysis/src/verification.cpp",
-        "tests/flow_test.cpp"
+        "tests/verification_test.cpp"
       ],
       "prompt": "Compute errors at matched locations or times and refinement summaries, keeping measurement uncertainty separate from numerical error.",
       "checks": [
@@ -1718,8 +2149,44 @@
         "A known offset gives the expected signed error and units.",
         "A nonconverging sequence is flagged instead of receiving an invented convergence order."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Interpolated the exact affine line at the missing middle timestamp; all discrepancies were zero and source standard uncertainty was preserved.",
+          "source": "planning/evidence/L04.md"
+        },
+        {
+          "check": 2,
+          "observed": "Recovered a +1 m signed and RMS offset, plus independently calculated signed interval residuals in seconds at three stations.",
+          "source": "planning/evidence/L04.md"
+        },
+        {
+          "check": 3,
+          "observed": "Returned orders [2,2] for decreasing errors; stagnation and a precision-limited sequence returned explicit statuses without orders.",
+          "source": "planning/evidence/L04.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:02:45.731Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:05:52.584Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:05:52.674Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/L04.proofs.json"
+        }
+      ]
     },
     {
       "id": "L05",
@@ -1732,7 +2199,11 @@
         "D05"
       ],
       "writes": [
-        "tests/sampling_inspection_test.cpp"
+        "tests/sampling_inspection_test.cpp",
+        "lib/analysis/include/wb/analysis/inspection.hpp",
+        "lib/analysis/src/inspection.cpp",
+        "planning/evidence/tools/nist_pore_benchmark.py",
+        "planning/evidence/L05.metrics.json"
       ],
       "prompt": "Use NIST reference-mask data where available to evaluate an inspection rule frozen before evaluation. Distinguish validation of inspection from validation of defect formation.",
       "checks": [
@@ -1740,8 +2211,44 @@
         "Record volume error, overlap and missed pores by size on designated held-out data.",
         "Missing files block this benchmark claim; a skip cannot complete this card."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Verified original SHA-256s, sizes, complete native indices, dimensions, TIFF orientation, dtypes and mask/label alignment on all 1001 registered slices.",
+          "source": "planning/evidence/L05.md"
+        },
+        {
+          "check": 2,
+          "observed": "Measured +2,112,957 voxel error, Dice 0.759816, IoU 0.612664, 356/420 matched and missed counts 60,4,0,0 by frozen size category.",
+          "source": "planning/evidence/L05.metrics.json"
+        },
+        {
+          "check": 3,
+          "observed": "Evaluated native C++ outputs over all 1,003,003,001 held-out voxels. Input acquisition, registered mask checks and 3D scoring completed successfully.",
+          "source": "planning/evidence/L05.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:05:52.760Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:10:47.687Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:10:47.773Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/L05.proofs.json"
+        }
+      ]
     },
     {
       "id": "L06",
@@ -1755,7 +2262,10 @@
       ],
       "writes": [
         "tests/flow_test.cpp",
-        "cases/validation_format.md"
+        "cases/validation_format.md",
+        "planning/evidence/L06-freeze.md",
+        "planning/evidence/tools/score_water.py",
+        "tests/liquid_holdout.cpp"
       ],
       "prompt": "Use the declared benign physical experiment and held-out observations to evaluate the front trajectory. Preserve data provenance and the limits of the comparison.",
       "checks": [
@@ -1763,8 +2273,44 @@
         "Report front position and arrival time errors against the predeclared criteria.",
         "Record pass/fail with supported range; a synthetic replay cannot substitute for measured validation."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Verified the nine laboratory recordings and numeric table against the publisher’s hashes. Recorded geometry, assumed water-property ranges, gate and camera uncertainty and the independently recovered frame anchor.",
+          "source": "planning/evidence/L06.md"
+        },
+        {
+          "check": 2,
+          "observed": "Scored eight frozen configurations and three front thresholds. Primary aggregate RMS interval residuals were 0.1955 m in position and 0.04778 s in arrival time; retained original bracketing intervals.",
+          "source": "planning/evidence/L06.md"
+        },
+        {
+          "check": 3,
+          "observed": "Recorded failed pooled criteria, inconclusive individual-release qualification and absence of an empirical accuracy range. Both conclusions use real measured observations.",
+          "source": "planning/evidence/L06.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:05:52.851Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:25:41.281Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:25:41.366Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/L06.proofs.json"
+        }
+      ]
     },
     {
       "id": "S01",
@@ -1838,7 +2384,7 @@
       "writes": [
         "lib/session/include/wb/session/run_session.hpp",
         "lib/session/src/run_session.cpp",
-        "tests/session_test.cpp"
+        "tests/worker_lifecycle_test.cpp"
       ],
       "prompt": "Coordinate the shared numerical worker, pause, resume, termination, fault commands and durable checkpoints. Report live and durable times separately.",
       "checks": [
@@ -1847,8 +2393,49 @@
         "Two simultaneous runs cannot consume one another's commands.",
         "Simulated disk failure leaves earlier results readable."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Both initial workers acknowledged pause only after their accepted initial step was durably present.",
+          "source": "planning/evidence/S02.md"
+        },
+        {
+          "check": 2,
+          "observed": "The cancelled worker retained its exact accepted step and a loadable continuation image.",
+          "source": "planning/evidence/S02.md"
+        },
+        {
+          "check": 3,
+          "observed": "Freezing the first instrument left the second run's display valid and independent.",
+          "source": "planning/evidence/S02.md"
+        },
+        {
+          "check": 4,
+          "observed": "A SQLite trigger forced a step write to fail. The caller saw failed status with the database error and could reload the sole original checkpoint to finish successfully.",
+          "source": "planning/evidence/S02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:15:20.559Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:16:50.797Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:16:50.882Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/S02.proofs.json"
+        }
+      ]
     },
     {
       "id": "S03",
@@ -1872,8 +2459,44 @@
         "Sampling a live state restores the original units, coordinates, volume, timestep and material revision after closing the study.",
         "An interpolated display selection snaps to an identified scientific step."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The stored baseline retained its original 1 kg tag while the child kept a distinct ID, parent link and 2 kg tagged mass.",
+          "source": "planning/evidence/S03.md"
+        },
+        {
+          "check": 2,
+          "observed": "The saved sample matched after reopening in every field, including time, source, material revisions, unit, coordinates, occupied volume and reading.",
+          "source": "planning/evidence/S03.md"
+        },
+        {
+          "check": 3,
+          "observed": "The 0.074 s cursor snapped to the nearest accepted 0.05 s step and that exact key resolved again from SQLite.",
+          "source": "planning/evidence/S03.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:16:50.965Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:17:26.750Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:17:26.844Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/S03.proofs.json"
+        }
+      ]
     },
     {
       "id": "S04",
@@ -1898,8 +2521,44 @@
         "Preview eviction does not change pinned evidence.",
         "Failed or interrupted pinning cannot expose a half-saved report."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The restored report matched both source keys, complete bookmarked views, plot cursor and sample. The additional pinned plot step had its original 0.05 s timestamp.",
+          "source": "planning/evidence/S04.md"
+        },
+        {
+          "check": 2,
+          "observed": "After clearing preview handles and reopening the study, distinct full-precision tracer arrays and the bounded sample were still available.",
+          "source": "planning/evidence/S04.md"
+        },
+        {
+          "check": 3,
+          "observed": "A missing plot step triggered an integrity error and the rejected report ID was absent from the committed study.",
+          "source": "planning/evidence/S04.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:17:26.929Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:18:18.805Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:18:18.891Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/S04.proofs.json"
+        }
+      ]
     },
     {
       "id": "S05",
@@ -1922,8 +2581,44 @@
         "Invalid input, failed verification and successful verification have distinguishable statuses.",
         "Run an actual elastic verification from the packaged headless path."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Launched separate run/replay processes, compared both full run summaries, reopened the selected observation and 21 saved plot sources. Also created and reopened the fixed water comparison.",
+          "source": "planning/evidence/S05.md"
+        },
+        {
+          "check": 2,
+          "observed": "The native CMake smoke test verified exit codes 0 success, 2 invalid input, 3 failed scientific verification and 1 corrupt study. The changed oracle genuinely failed a solved physical response.",
+          "source": "tests/cli_smoke.cmake"
+        },
+        {
+          "check": 3,
+          "observed": "Executed the installed headless Release binary against the real MFEM v4.10.0 backend, solving both 297-DOF cases and recovering 1 N and 2 N reactions.",
+          "source": "planning/evidence/S05.installed-bar.json"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:18:18.971Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:33:01.080Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:33:01.164Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/S05.proofs.json"
+        }
+      ]
     },
     {
       "id": "U01",
@@ -1941,7 +2636,7 @@
         "apps/workbench/main_window.hpp",
         "apps/workbench/batch_editor.cpp",
         "apps/workbench/batch_editor.hpp",
-        "tests/desktop_smoke_test.cpp"
+        "tests/desktop_shell_test.cpp"
       ],
       "prompt": "Build the Qt shell, workbench-first layout and mass/ratio editor. Use the model for validation. Integrate the live session when its interface lands.",
       "checks": [
@@ -1949,8 +2644,44 @@
         "Changing an invalid field gives its specific error.",
         "A baseline and fork show the correct changed values."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Changing representations left the stored development values and revision ID unchanged.",
+          "source": "planning/evidence/U01.md"
+        },
+        {
+          "check": 2,
+          "observed": "A nonnumeric clear-medium entry produced its field-specific message and retained the valid model.",
+          "source": "planning/evidence/U01.md"
+        },
+        {
+          "check": 3,
+          "observed": "A valid edit created a child of the prior development batch and preserved the independent baseline.",
+          "source": "planning/evidence/U01.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:55:36.935Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:00:14.312Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:00:14.400Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/U01.proofs.json"
+        }
+      ]
     },
     {
       "id": "U02",
@@ -1973,14 +2704,42 @@
         "A known picked region returns the expected world bounds.",
         "Camera and section operations leave scientific values unchanged."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Both VTK mappers produced the expected rotated world bounds, the same 10–40 m^-1 range and identical 256-entry color tables. Two native framebuffers displayed distinct tracer fields.",
+          "source": "planning/evidence/U02.md"
+        },
+        {
+          "check": 2,
+          "observed": "A native Qt double-click through the VTK section at world (0.078,0.230,0.310) m selected baseline step 7, cell (7,5,2), and returned both expected world corners.",
+          "source": "planning/evidence/U02.md"
+        },
+        {
+          "check": 3,
+          "observed": "Paired camera rotation, interactive section depth, native rendering and bookmark restoration preserved both original accepted-step handles and all snapshot values.",
+          "source": "planning/evidence/U02.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:48:53.672Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:15:43.452Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:15:43.541Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/U02.proofs.json"
         }
       ]
     },
@@ -1997,7 +2756,9 @@
       "writes": [
         "apps/workbench/display_cache.cpp",
         "apps/workbench/display_cache.hpp",
-        "tests/performance_test.cpp"
+        "tests/performance_test.cpp",
+        "apps/workbench/scene_view.hpp",
+        "apps/workbench/scene_view.cpp"
       ],
       "prompt": "Cache preview buffers using run, step, field and resolution keys. Move plain-data preparation off the GUI thread and keep precise values available.",
       "checks": [
@@ -2005,8 +2766,44 @@
         "Distinct runs and resolutions never collide.",
         "The UI identifies coarse previews while scientific probes still read full precision."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Across 360 seeks, four previews used 98,304 bytes, 356 entries were evicted and the first buffer expired. Process private bytes were identical at the end of all three passes in each run.",
+          "source": "planning/evidence/U03.md"
+        },
+        {
+          "check": 2,
+          "observed": "Changing run, step, field or resolution produced distinct correct previews. Repeating an identical key reused the same buffer.",
+          "source": "planning/evidence/U03.md"
+        },
+        {
+          "check": 3,
+          "observed": "The scene labeled the 2×1×1 preview and 5×3×2 scientific source. A native double-click on the coarse VTK mesh returned the exact fine-cell region, whose binary64 tracer value remained available.",
+          "source": "planning/evidence/U03.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:15:43.622Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:24:16.851Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:24:16.937Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/U03.proofs.json"
+        }
+      ]
     },
     {
       "id": "U04",
@@ -2032,8 +2829,44 @@
         "Simulation speed is distinct from frame rate and playback speed.",
         "Different event times are labeled and synchronized camera events do not recurse."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Clicking the aligned plot point at −0.05 s selected the expected scientific steps at 0.15 s and 0.35 s. Restoring the saved bookmark recovered the exact pair, plot and slider.",
+          "source": "planning/evidence/U04.md"
+        },
+        {
+          "check": 2,
+          "observed": "Changing playback from 1× to 4× preserved the measured solver and render rates and the entire scientific bookmark.",
+          "source": "planning/evidence/U04.md"
+        },
+        {
+          "check": 3,
+          "observed": "The UI labeled transfer-end origins 0.2 s and 0.4 s. The native camera modification completed and both cameras matched.",
+          "source": "planning/evidence/U04.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:24:17.019Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:36:41.795Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:36:41.883Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/U04.proofs.json"
+        }
+      ]
     },
     {
       "id": "U05",
@@ -2050,7 +2883,8 @@
       "writes": [
         "apps/workbench/instrument_panel.cpp",
         "apps/workbench/instrument_panel.hpp",
-        "tests/desktop_smoke_test.cpp"
+        "tests/desktop_smoke_test.cpp",
+        "tests/desktop_instrument_test.cpp"
       ],
       "prompt": "Add verified region selection, scale history, fault injection, and optical readouts. Display values, units, timestamps and validity.",
       "checks": [
@@ -2058,8 +2892,44 @@
         "The displayed sample and persisted sample match.",
         "An empty region produces an explicit empty reading."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The stale display read 4 kg at acquisition time 0 s while the physical vessel load fell to 0 kg at 1 s. The Recover button saved a new valid reading.",
+          "source": "planning/evidence/U05.md"
+        },
+        {
+          "check": 2,
+          "observed": "The saved sample retained its selected 1 × 10⁻⁶ m³ region and matched the record reloaded by ID.",
+          "source": "planning/evidence/U05.md"
+        },
+        {
+          "check": 3,
+          "observed": "A real empty cell saved zero occupied volume, absent statistics and an explicit empty-region explanation.",
+          "source": "planning/evidence/U05.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:36:41.974Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:39:07.779Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:39:07.865Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/U05.proofs.json"
+        }
+      ]
     },
     {
       "id": "U06",
@@ -2076,7 +2946,10 @@
         "apps/workbench/instrument_panel.hpp",
         "apps/workbench/scene_view.cpp",
         "apps/workbench/scene_view.hpp",
-        "tests/desktop_smoke_test.cpp"
+        "tests/desktop_smoke_test.cpp",
+        "apps/workbench/elastic_panel.cpp",
+        "apps/workbench/elastic_panel.hpp",
+        "tests/desktop_instrument_test.cpp"
       ],
       "prompt": "Use the real MFEM result in the workbench. Show the force/displacement curve, stress-free rigid motion case and deformation magnification label.",
       "checks": [
@@ -2084,8 +2957,44 @@
         "Display magnification does not affect the curve or export.",
         "Singular constraints yield a readable failure state."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The real desktop reference-bar solve reported +1 N and 10,000 N/m. Its reaction matched the independently called headless backend to 10⁻¹⁰ N.",
+          "source": "planning/evidence/U06.md"
+        },
+        {
+          "check": 2,
+          "observed": "At 30× and 95× display magnification, both 183-byte force–extension CSV exports were identical.",
+          "source": "planning/evidence/U06.md"
+        },
+        {
+          "check": 3,
+          "observed": "A detached solid reported underconstrained rigid-body modes and removed the previous curve.",
+          "source": "planning/evidence/U06.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:39:07.947Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:39:08.030Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:39:08.112Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/U06.proofs.json"
+        }
+      ]
     },
     {
       "id": "U07",
@@ -2103,7 +3012,10 @@
         "apps/workbench/report_panel.hpp",
         "apps/workbench/main_window.cpp",
         "apps/workbench/main_window.hpp",
-        "tests/desktop_smoke_test.cpp"
+        "tests/desktop_smoke_test.cpp",
+        "tests/desktop_report_test.cpp",
+        "lib/storage/src/study_store.cpp",
+        "lib/session/src/study_session.cpp"
       ],
       "prompt": "Save an observation, possible explanation and next check. Restore the originating sections, sample and plot through the native report link.",
       "checks": [
@@ -2111,8 +3023,16 @@
         "A missing pin identifies which evidence cannot load.",
         "The saved numeric values agree with the headless report."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T06:39:08.196Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "Q01",
@@ -2135,8 +3055,16 @@
         "Instrument events are not lost under preview backpressure.",
         "Corrupt evidence remains localized and earlier accepted data stay available."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T06:36:42.066Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "Q02",
@@ -2196,7 +3124,8 @@
         "S05"
       ],
       "writes": [
-        "cases/reference_cases.json"
+        "cases/reference_cases.json",
+        "tests/sampling_inspection_test.cpp"
       ],
       "prompt": "Collect mass, tracer, viscosity, optical, cavity and elasticity evidence from the integrated build. Compare code verification and physical validation within their own stated limits.",
       "checks": [
@@ -2204,8 +3133,16 @@
         "Record solver version, mesh/time settings, units, measured errors and unresolved discrepancies.",
         "Re-run a deliberately perturbed case and detect the mismatch."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T06:33:01.250Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "Z01",

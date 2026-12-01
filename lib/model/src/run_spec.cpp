@@ -40,7 +40,7 @@ std::string number(double value) {
 // Same keys for all valid optical runs, including pure samples with one absent component.
 std::map<std::string, std::string> scientific_fields(const RunSpec& run) {
     std::map<std::string, std::string> values{
-        {"model", "optical_cast"},
+        {"model", run.model == ModelKind::optical_cast ? "optical_cast" : "water_release"},
         {"build_fingerprint", run.build_fingerprint},
         {"geometry.id", run.geometry.id.value()},
         {"solver.maximum_step_s", number(run.solver.maximum_step.si_value())},
@@ -51,6 +51,10 @@ std::map<std::string, std::string> scientific_fields(const RunSpec& run) {
         {"initial.generator_revision", run.initial.generator_revision},
         {"derived.total_mass_kg", number(run.batch.total_mass().si_value())},
         {"derived.occupied_volume_m3", number(occupied_volume(run))}};
+    if (run.reference_viscosity) {
+        values["liquid.viscosity_Pa_s"] = number(run.reference_viscosity->si_value());
+        values["derived.occupied_volume_m3"] = number(1.52 * .3 * .3);
+    }
     for (std::size_t axis = 0; axis < 3; ++axis) {
         const auto suffix = "." + std::to_string(axis);
         values["geometry.shape" + suffix] = std::to_string(run.geometry.shape[axis]);
@@ -103,29 +107,67 @@ RunSpec make_optical_run(RunId id, std::string build_fingerprint, OpticalPreset 
     return result;
 }
 
+RunSpec make_water_run(RunId id, std::string build, Viscosity viscosity, std::size_t columns) {
+    if (columns < 8 || columns > 16384)
+        throw std::invalid_argument("water.columns: supported resolution is 8 to 16384");
+    const auto batch = from_masses(
+        BatchRevisionId{"reference-water-release-v1"},
+        {{MaterialRevisionId{"reference-water-v1"}, Mass::from_si(1.52 * .30 * .30 * 1000.)}});
+    RunSpec run{std::move(id),
+                ModelKind::water_release,
+                batch,
+                {},
+                {GeometryId{"water-channel-v1"},
+                 {columns, 1, 32},
+                 {6. / static_cast<double>(columns), .30, .01}},
+                {Time::from_si(.002), Time::from_si(.025), Time::from_si(2.), Time::from_si(1.)},
+                {0, "water-gate-v1", {0, 0, 0}},
+                std::move(build),
+                viscosity};
+    validate_run(run);
+    return run;
+}
+
 void validate_run(const RunSpec& run) {
-    if (run.model != ModelKind::optical_cast)
+    if (run.model != ModelKind::optical_cast && run.model != ModelKind::water_release)
         throw std::invalid_argument("model: unknown optical model");
     if (run.build_fingerprint.empty())
         throw std::invalid_argument("build_fingerprint: missing revision");
     run.geometry.validate();
-    if (run.materials.size() != 2 || run.materials[0] != optical_medium(false) ||
-        run.materials[1] != optical_medium(true))
-        throw std::invalid_argument(
-            "materials: optical model requires the frozen clear/tag reference revisions");
-    for (const auto& component : run.batch.components())
-        if (component.material_id != run.materials[0].id &&
-            component.material_id != run.materials[1].id)
-            throw std::invalid_argument("batch.material_id: no matching optical catalog revision");
-    const double capacity =
-        run.geometry.cell_volume() * static_cast<double>(run.geometry.cell_count());
-    const double volume = occupied_volume(run);
-    if (!std::isfinite(capacity) || !(volume > 0) || !std::isfinite(volume) ||
-        (volume > capacity &&
-         volume - capacity > 8 * std::numeric_limits<double>::epsilon() * capacity))
-        throw std::invalid_argument(
-            "geometry.capacity: batch volume exceeds the finite vessel capacity");
-
+    if (run.model == ModelKind::water_release) {
+        const auto nx = run.geometry.shape[0];
+        if (!run.reference_viscosity || !std::isfinite(run.reference_viscosity->si_value()) ||
+            run.reference_viscosity->si_value() <= 0 || nx < 8 || nx > 16384 ||
+            run.geometry.shape != CellIndex{nx, 1, 32} ||
+            run.geometry.id != GeometryId{"water-channel-v1"} || run.geometry.origin != Vec3{} ||
+            run.geometry.axes != world_axes ||
+            run.geometry.spacing != Vec3{6. / static_cast<double>(nx), .30, .01} ||
+            !run.materials.empty() || run.batch.components().size() != 1 ||
+            run.batch.components()[0].material_id != MaterialRevisionId{"reference-water-v1"} ||
+            run.batch.total_mass() != Mass::from_si(1.52 * .30 * .30 * 1000.) ||
+            run.initial.generator_revision != "water-gate-v1")
+            throw std::invalid_argument("water: invalid fixed water-channel reference manifest");
+    } else {
+        if (run.reference_viscosity)
+            throw std::invalid_argument("Unexpected water setting in optical run");
+        if (run.materials.size() != 2 || run.materials[0] != optical_medium(false) ||
+            run.materials[1] != optical_medium(true))
+            throw std::invalid_argument(
+                "materials: optical model requires the frozen clear/tag reference revisions");
+        for (const auto& component : run.batch.components())
+            if (component.material_id != run.materials[0].id &&
+                component.material_id != run.materials[1].id)
+                throw std::invalid_argument(
+                    "batch.material_id: no matching optical catalog revision");
+        const double capacity =
+            run.geometry.cell_volume() * static_cast<double>(run.geometry.cell_count());
+        const double volume = occupied_volume(run);
+        if (!std::isfinite(capacity) || !(volume > 0) || !std::isfinite(volume) ||
+            (volume > capacity &&
+             volume - capacity > 8 * std::numeric_limits<double>::epsilon() * capacity))
+            throw std::invalid_argument(
+                "geometry.capacity: batch volume exceeds the finite vessel capacity");
+    }
     for (const auto t : {run.solver.maximum_step, run.solver.duration, run.solver.output_interval,
                          run.solver.circulation_period})
         if (!std::isfinite(t.si_value()) || t.si_value() <= 0)
@@ -144,6 +186,8 @@ void validate_run(const RunSpec& run) {
 std::vector<RunDifference> diff_runs(const RunSpec& left, const RunSpec& right) {
     validate_run(left);
     validate_run(right);
+    if (left.model != right.model)
+        throw std::invalid_argument("Cannot compare different experiment models");
     const auto before = scientific_fields(left);
     const auto after = scientific_fields(right);
     std::vector<RunDifference> differences;

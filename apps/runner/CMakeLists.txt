@@ -1,6 +1,7 @@
 wb_available_sources(runner_sources main.cpp commands.cpp)
 if("main.cpp" IN_LIST runner_sources)
   add_executable(workbench_runner ${runner_sources})
-  target_link_libraries(workbench_runner PRIVATE wb_session wb_model wb_storage wb_analysis)
+  target_link_libraries(workbench_runner PRIVATE wb_session wb_model wb_storage wb_analysis nlohmann_json::nlohmann_json)
+  target_compile_definitions(workbench_runner PRIVATE WB_BUILD_FINGERPRINT="${WB_BUILD_FINGERPRINT}")
   install(TARGETS workbench_runner RUNTIME DESTINATION bin)
 endif()

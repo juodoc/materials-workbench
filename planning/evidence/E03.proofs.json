@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"An occupancy change reduced axial stiffness from 10000 to 9570.249 N/m while preserving material metadata. A distinct double-modulus revision produced 20000 N/m on the same exact occupancy mask. The recorded curve midpoint matched an independently solved half extension.","source":"planning/evidence/E03.md"},
+  {"check":2,"observed":"The C++ test applied 100× magnification only to a local display coordinate. World-space solution displacement and force-curve extension retained the true 0.0001 m.","source":"planning/evidence/E03.md"},
+  {"check":3,"observed":"A modulus declared for a liquid returned invalid_input and no solution; a floating component returned underconstrained with no solution. Zero extension returned an absent stiffness quotient.","source":"planning/evidence/E03.md"}
+]

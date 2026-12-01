@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "A uniform concentration of 0.2 gave identical local and whole-field means.",
+    "source": "planning/evidence/L01.md"
+  },
+  {
+    "check": 2,
+    "observed": "Adjacent equal-volume cells at 0.10 and 0.40 gave mean 0.25 and population deviation 0.15.",
+    "source": "planning/evidence/L01.md"
+  },
+  {
+    "check": 3,
+    "observed": "The cropped box gave 0.25 m³ support, mean 0.325 and spread sqrt(27/1600). Empty occupancy gave no numeric statistic and an explicit reason.",
+    "source": "planning/evidence/L01.md"
+  }
+]

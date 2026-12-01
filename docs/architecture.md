@@ -91,6 +91,8 @@ workbench/
 │       ├── comparison_panel.hpp
 │       ├── display_cache.cpp
 │       ├── display_cache.hpp
+│       ├── elastic_panel.cpp
+│       ├── elastic_panel.hpp
 │       ├── instrument_panel.cpp
 │       ├── instrument_panel.hpp
 │       ├── main_window.cpp
@@ -203,6 +205,13 @@ workbench/
 │   ├── schema_test.cpp
 │   ├── record_codec_test.cpp
 │   ├── field_chunks_test.cpp
+│   ├── desktop_instrument_test.cpp
+│   ├── desktop_report_test.cpp
+│   ├── desktop_shell_test.cpp
+│   ├── transfer_test.cpp
+│   ├── verification_test.cpp
+│   ├── worker_lifecycle_test.cpp
+│   ├── liquid_holdout.cpp
 │   ├── flow_test.cpp
 │   ├── mechanics_test.cpp
 │   ├── performance_test.cpp
@@ -391,6 +400,11 @@ Root `tests/`. Each test file names the behavior it protects. Unit tests cover b
 | `schema_test.cpp` | schema test | Initial creation, historical migration, future formats and rollback. |
 | `record_codec_test.cpp` | record codec test | Manifest and bookmark round trips, missing metadata and incompatible versions. |
 | `field_chunks_test.cpp` | field chunks test | Shape, length, precision, endianness and corruption detection. |
+| `desktop_shell_test.cpp` | Desktop entry point | Checks initial composition and editing without mutating the baseline. |
+| `transfer_test.cpp` | Settled optical reference cast | Checks component closure, partial occupancy, surplus, cavities and source times. |
+| `verification_test.cpp` | Reference uncertainty | Compares predictions to independent data and tests refinement estimates. |
+| `worker_lifecycle_test.cpp` | Worker boundaries | Pauses, cancels, isolates commands across runs and recovers from failed persistence. |
+| `liquid_holdout.cpp` | Clear-water evaluation | Generates the frozen space and time refinement trajectories and station arrival CSVs. |
 | `flow_test.cpp` | Liquid-flow verification | Checks shear response for two viscosities, time and mesh refinement, liquid-volume balance, and reproducibility. Compares held-out front measurements only when an identified dataset is supplied. |
 | `tracer_transfer_test.cpp` | Transport and inventory tests | Checks uniform fields, analytic scalar decay and pure transport, and per-component conservation through interrupted transfer, partial fills, and surplus. |
 | `scale_test.cpp` | Scale acquisition and fault tests | Exercises tare, rounding, reference masses, frozen timestamps and recovery. Verifies that instrument faults leave physical inventory intact. |
@@ -489,3 +503,11 @@ stateDiagram-v2
 5. **Performance and scientific extensions.** Benchmark paired inspection and solver throughput separately on the target machine. Verify the required MFEM backend on analytical specimens and through both packaged entry points. Report accuracy and measured capability with each enabled model.
 
 **Decisions for design review.** This blueprint proposes SQLite for local studies, vcpkg for dependency resolution, and a shared session target for lifecycle and evidence operations. MFEM is the selected elasticity backend. Exact version compatibility, validation data and target-hardware budgets still need verification. These choices can change behind the documented boundaries.
+
+### Native instrument and load-frame integration
+
+| Files | Responsibilities and collaborators |
+|---|---|
+| `elastic_panel.hpp` and `elastic_panel.cpp` | ElasticPanel obtains a selected specimen from StudySession or builds a fixed mechanics reference. A worker invokes MFEM. The panel projects the solved nodal mesh, plots signed reactions, explains singular constraints and exports a full precision CSV independent of display magnification. |
+| `desktop_instrument_test.cpp` | Drives the real instrument and elastic controls against a temporary persisted study. It checks freeze/recovery, region picking, missing values, cast and analytical mechanics, display independence and CSV export. |
+| `desktop_report_test.cpp` | Exercises report authoring, reopening the scientific sources and handling damaged evidence through the desktop controls. |

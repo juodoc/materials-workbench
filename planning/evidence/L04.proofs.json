@@ -1,0 +1,5 @@
+[
+ {"check":1,"observed":"Interpolated the exact affine line at the missing middle timestamp; all discrepancies were zero and source standard uncertainty was preserved.","source":"planning/evidence/L04.md"},
+ {"check":2,"observed":"Recovered a +1 m signed and RMS offset, plus independently calculated signed interval residuals in seconds at three stations.","source":"planning/evidence/L04.md"},
+ {"check":3,"observed":"Returned orders [2,2] for decreasing errors; stagnation and a precision-limited sequence returned explicit statuses without orders.","source":"planning/evidence/L04.md"}
+]

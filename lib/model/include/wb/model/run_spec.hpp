@@ -10,7 +10,7 @@
 
 namespace wb::model {
 
-enum class ModelKind { optical_cast };
+enum class ModelKind { optical_cast, water_release };
 enum class OpticalPreset { baseline, development };
 
 struct SolverSettings {
@@ -35,6 +35,7 @@ struct RunSpec {
     SolverSettings solver;
     InitialPlacement initial;
     std::string build_fingerprint;
+    std::optional<Viscosity> reference_viscosity{}; // Fixed clear-water geometry and temperature.
 };
 
 struct RunDifference {
@@ -46,6 +47,8 @@ struct RunDifference {
 
 [[nodiscard]] RunSpec make_optical_run(RunId id, std::string build_fingerprint,
                                        OpticalPreset preset = OpticalPreset::baseline);
+RunSpec make_water_run(RunId id, std::string build_fingerprint, Viscosity viscosity,
+                       std::size_t columns = 300);
 void validate_run(const RunSpec& run);
 // Compares scientific input and derived quantities. Run and batch identities remain on the
 // manifest.

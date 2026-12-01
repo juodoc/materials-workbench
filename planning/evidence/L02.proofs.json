@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The six sphere cases bracketed the analytic volume with successively narrower geometric bounds for each alignment.",
+    "source": "planning/evidence/L02.md"
+  },
+  {
+    "check": 2,
+    "observed": "An enclosed single voxel was detected. Opening it to the exterior and removing a top layer each produced zero enclosed cavities. Both half-cell and centered results are recorded.",
+    "source": "planning/evidence/L02.md"
+  },
+  {
+    "check": 3,
+    "observed": "A uniform one-attenuation-length slab gave exp(-1). Swapping absorption layers preserved exp(-1.4) to 1e-12.",
+    "source": "planning/evidence/L02.md"
+  }
+]

@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"The executable checked identical initial depth, discharge, tracer, density, temperature, observations and arrivals, differing only in assigned viscosity on the same fixed tank. Computed water fields and marked-station arrival times differed.","source":"planning/evidence/N05.md"},
+  {"check":2,"observed":"Both cases conserved 0.1368 m³ water and 0.0342 m³ tagged volume to within 1e-11 m³. A uniform tag of 0.375 stayed uniform to 7.22e-16 absolute across all wet cells.","source":"planning/evidence/N05.md"},
+  {"check":3,"observed":"Every accepted front record retained physical time and absolute and gate-relative metres. Three marked locations recorded crossing brackets and interpolated seconds in both cases. A detached island and a no-front fixture verified spatial support and missing data.","source":"planning/evidence/N05.md"}
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The stale display read 4 kg at acquisition time 0 s while the physical vessel load fell to 0 kg at 1 s. The Recover button saved a new valid reading.",
+    "source": "planning/evidence/U05.md"
+  },
+  {
+    "check": 2,
+    "observed": "The saved sample retained its selected 1 × 10⁻⁶ m³ region and matched the record reloaded by ID.",
+    "source": "planning/evidence/U05.md"
+  },
+  {
+    "check": 3,
+    "observed": "A real empty cell saved zero occupied volume, absent statistics and an explicit empty-region explanation.",
+    "source": "planning/evidence/U05.md"
+  }
+]

@@ -1,8 +1,9 @@
-wb_available_sources(view_sources batch_editor.cpp comparison_panel.cpp display_cache.cpp
+wb_available_sources(view_sources batch_editor.cpp comparison_panel.cpp display_cache.cpp elastic_panel.cpp
   instrument_panel.cpp main_window.cpp report_panel.cpp scene_view.cpp)
 wb_available_sources(desktop_main main.cpp)
 if(view_sources)
   add_library(workbench_views OBJECT ${view_sources})
+  target_compile_definitions(workbench_views PRIVATE WB_BUILD_FINGERPRINT="${WB_BUILD_FINGERPRINT}")
   set_target_properties(workbench_views PROPERTIES AUTOMOC ON)
   target_include_directories(workbench_views PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
   target_link_libraries(workbench_views PUBLIC wb_session wb_model Qt6::Widgets Qt6::OpenGLWidgets ${VTK_LIBRARIES})

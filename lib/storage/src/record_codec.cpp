@@ -209,34 +209,40 @@ ScaleReading reading_from(const J& j) {
 } // namespace
 std::string encode_record(const RunSpec& r) {
     validate_run(r);
-    return record("run", {{"id", r.id.value()},
-                          {"model", "optical_cast"},
-                          {"build", r.build_fingerprint},
-                          {"grid", grid_json(r.geometry)},
-                          {"materials", array_of(r.materials, material)},
-                          {"batch",
-                           {{"id", r.batch.id().value()},
-                            {"parent", optional_id(r.batch.parent_id())},
-                            {"components", array_of(r.batch.components(),
-                                                    [](const ComponentMass& m) {
-                                                        return J{{"id", m.material_id.value()},
-                                                                 {"mass_kg", m.mass.si_value()}};
-                                                    })}}},
-                          {"solver",
-                           {{"step_s", r.solver.maximum_step.si_value()},
-                            {"output_s", r.solver.output_interval.si_value()},
-                            {"duration_s", r.solver.duration.si_value()},
-                            {"period_s", r.solver.circulation_period.si_value()}}},
-                          {"initial",
-                           {{"seed", r.initial.seed},
-                            {"generator", r.initial.generator_revision},
-                            {"center", r.initial.tag_center_fraction}}}});
+    return record(
+        "run",
+        {{"id", r.id.value()},
+         {"model", r.model == ModelKind::optical_cast ? "optical_cast" : "water_release"},
+         {"water_Pa_s", r.reference_viscosity ? J(r.reference_viscosity->si_value()) : J(nullptr)},
+         {"build", r.build_fingerprint},
+         {"grid", grid_json(r.geometry)},
+         {"materials", array_of(r.materials, material)},
+         {"batch",
+          {{"id", r.batch.id().value()},
+           {"parent", optional_id(r.batch.parent_id())},
+           {"components", array_of(r.batch.components(),
+                                   [](const ComponentMass& m) {
+                                       return J{{"id", m.material_id.value()},
+                                                {"mass_kg", m.mass.si_value()}};
+                                   })}}},
+         {"solver",
+          {{"step_s", r.solver.maximum_step.si_value()},
+           {"output_s", r.solver.output_interval.si_value()},
+           {"duration_s", r.solver.duration.si_value()},
+           {"period_s", r.solver.circulation_period.si_value()}}},
+         {"initial",
+          {{"seed", r.initial.seed},
+           {"generator", r.initial.generator_revision},
+           {"center", r.initial.tag_center_fraction}}}});
 }
 RunSpec decode_run(std::string_view text) {
     return parse(text, "run", [](const J& j, std::uint64_t) {
-        if (j.at("model") != "optical_cast")
+        const bool water = j.at("model") == "water_release";
+        if (!water && j.at("model") != "optical_cast")
             throw std::invalid_argument("Unknown model");
-        const std::vector<MaterialRevision> media{optical_medium(false), optical_medium(true)};
+        std::vector<MaterialRevision> media;
+        if (!water)
+            media = {optical_medium(false), optical_medium(true)};
         if (j.at("materials") != array_of(media, material))
             throw std::invalid_argument(
                 "Unsupported optical catalog revision or property evidence");
@@ -251,7 +257,7 @@ RunSpec decode_run(std::string_view text) {
                                            quantity<Mass>(m, "mass_kg")};
                                    }));
         RunSpec run{RunId{j.at("id").get<std::string>()},
-                    ModelKind::optical_cast,
+                    water ? ModelKind::water_release : ModelKind::optical_cast,
                     std::move(batch),
                     media,
                     grid_from(j.at("grid")),
@@ -260,6 +266,8 @@ RunSpec decode_run(std::string_view text) {
                     {unsigned_value(i.at("seed")), i.at("generator").get<std::string>(),
                      i.at("center").get<Vec3>()},
                     j.at("build").get<std::string>()};
+        if (water)
+            run.reference_viscosity = quantity<Viscosity>(j, "water_Pa_s");
         validate_run(run);
         return run;
     });
@@ -360,6 +368,27 @@ std::string encode_metadata(const Snapshot& s) {
                                                      {"reading", reading_json(e.reading)},
                                                      {"note", e.note}};
                                         })},
+                   {"layers", array_of(s.observations.layers,
+                                       [](const ArrivalLayer& v) {
+                                           return J{{"layer", v.layer},
+                                                    {"first_s", v.first.si_value()},
+                                                    {"last_s", v.last.si_value()}};
+                                       })},
+                   {"fronts", array_of(s.observations.fronts,
+                                       [](const WaterFront& v) {
+                                           return J{
+                                               {"time_s", v.time.si_value()},
+                                               {"gate_m", v.distance_from_gate
+                                                              ? J(v.distance_from_gate->si_value())
+                                                              : J(nullptr)}};
+                                       })},
+                   {"crossings", array_of(s.observations.crossings,
+                                          [](const StationCrossing& v) {
+                                              return J{{"gate_m", v.distance_from_gate.si_value()},
+                                                       {"before_s", v.last_before.si_value()},
+                                                       {"after_s", v.first_at_or_after.si_value()},
+                                                       {"at_s", v.interpolated.si_value()}};
+                                          })},
                    {"velocity", s.fields.velocity.has_value()}});
 }
 Snapshot decode_metadata(std::string_view text) {
@@ -382,6 +411,23 @@ Snapshot decode_metadata(std::string_view text) {
                               reading_from(e.at("reading")), e.at("note").get<std::string>()};
         });
         s.batch_revision = read_id<BatchRevisionId>(j.at("batch"));
+        if (j.contains("layers"))
+            s.observations.layers = list<ArrivalLayer>(j.at("layers"), [](const J& v) {
+                return ArrivalLayer{static_cast<std::size_t>(unsigned_value(v.at("layer"))),
+                                    quantity<Time>(v, "first_s"), quantity<Time>(v, "last_s")};
+            });
+        if (j.contains("fronts"))
+            s.observations.fronts = list<WaterFront>(j.at("fronts"), [](const J& v) {
+                WaterFront front{quantity<Time>(v, "time_s"), {}};
+                if (!v.at("gate_m").is_null())
+                    front.distance_from_gate = quantity<Length>(v, "gate_m");
+                return front;
+            });
+        if (j.contains("crossings"))
+            s.observations.crossings = list<StationCrossing>(j.at("crossings"), [](const J& v) {
+                return StationCrossing{quantity<Length>(v, "gate_m"), quantity<Time>(v, "before_s"),
+                                       quantity<Time>(v, "after_s"), quantity<Time>(v, "at_s")};
+            });
         if (j.at("velocity").get<bool>())
             s.fields.velocity.emplace();
         return s;

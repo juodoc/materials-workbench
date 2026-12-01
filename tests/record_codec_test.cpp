@@ -33,6 +33,13 @@ int main() {
                                    "cm^-1"};
         check(storage::decode_sample(storage::encode_record(sample)) == sample,
               "sample units or coordinates");
+        const auto water = model::make_water_run(model::RunId{"gate"}, "build-abcd",
+                                                 model::Viscosity::from_si(.012));
+        const auto wet = storage::decode_run(storage::encode_record(water));
+        check(wet.model == model::ModelKind::water_release &&
+                  wet.reference_viscosity == water.reference_viscosity &&
+                  model::diff_runs(water, wet).empty(),
+              "water fixture manifest");
         auto broken = storage::encode_record(sample);
         broken.replace(broken.find("\"units\""), 7, "\"oops\"");
         bool contextual = false;

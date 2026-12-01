@@ -52,6 +52,12 @@ class Statement {
         return {reinterpret_cast<const char*>(p),
                 static_cast<std::size_t>(sqlite3_column_bytes(stmt_, col))};
     }
+    double number(int col) const {
+        const auto type = sqlite3_column_type(stmt_, col);
+        if (type != SQLITE_FLOAT && type != SQLITE_INTEGER)
+            throw std::runtime_error("Missing numeric study index");
+        return sqlite3_column_double(stmt_, col);
+    }
     Bytes blob(int col = 0) const {
         const auto n = sqlite3_column_bytes(stmt_, col);
         const auto* p = static_cast<const std::byte*>(sqlite3_column_blob(stmt_, col));
@@ -237,18 +243,27 @@ AcceptedSnapshot StudyStore::load_step(const StepKey& k) const {
     return result;
 }
 std::vector<StepKey> StudyStore::steps(const RunId& id) const {
-    const std::lock_guard lock(impl_->lock);
-    Statement q(impl_->db.get(),
-                "SELECT step FROM steps WHERE run_id=? ORDER BY length(step),step");
-    q.bind(1, id.value());
     std::vector<StepKey> result;
+    for (auto& [key, time] : time_index(id))
+        result.push_back(std::move(key));
+    return result;
+}
+std::vector<std::pair<StepKey, Time>> StudyStore::time_index(const RunId& id) const {
+    const std::lock_guard lock(impl_->lock);
+    Statement q(impl_->db.get(), "SELECT step,json_extract(meta,'$.body.time_s') FROM steps WHERE "
+                                 "run_id=? ORDER BY length(step),step");
+    q.bind(1, id.value());
+    std::vector<std::pair<StepKey, Time>> result;
     while (q.next()) {
         const auto text = q.text();
         std::uint64_t n;
         const auto [end, ec] = std::from_chars(text.data(), text.data() + text.size(), n);
         if (ec != std::errc{} || end != text.data() + text.size() || std::to_string(n) != text)
             throw std::runtime_error("Invalid stored step identity");
-        result.push_back({id, n});
+        const auto time = Time::from_si(q.number(1));
+        if (!std::isfinite(time.si_value()) || time.si_value() < 0)
+            throw std::runtime_error("Invalid index time");
+        result.emplace_back(StepKey{id, n}, time);
     }
     return result;
 }
@@ -336,6 +351,23 @@ void StudyStore::save_report(const DevelopmentReport& r,
         pin.next();
     }
     tx.commit();
+}
+AcceptedSnapshot StudyStore::load_pinned_step(const std::string& report, const StepKey& key) const {
+    const std::lock_guard lock(impl_->lock);
+    auto* db = impl_->db.get();
+    Statement pin(db, "SELECT 1 FROM pins WHERE report_id=? AND run_id=? AND step=?");
+    pin.bind(1, report);
+    pin.bind(2, key.run_id.value());
+    pin.bind(3, std::to_string(key.accepted_step));
+    const auto where = "Report " + report + " / " + key.run_id.value() + " / step " +
+                       std::to_string(key.accepted_step);
+    if (!pin.next())
+        throw std::runtime_error(where + ": missing evidence pin");
+    try {
+        return read_step(db, key);
+    } catch (const std::exception& e) {
+        throw std::runtime_error(where + ": " + e.what());
+    }
 }
 DevelopmentReport StudyStore::load_report(const std::string& id) const {
     const std::lock_guard lock(impl_->lock);

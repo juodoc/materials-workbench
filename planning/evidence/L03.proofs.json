@@ -1,0 +1,6 @@
+[
+  {"check":1,"observed":"The executable rejected unrelated frame IDs, a physically shifted grid even with an alias, unlike fields, unlike units and incompatible sample support.","source":"planning/evidence/L03.md"},
+  {"check":2,"observed":"Exact, adjacent-interpolated and extrapolated missing observations stayed missing, as did unknown material support and absent speed. A genuine zero remained a valid number.","source":"planning/evidence/L03.md"},
+  {"check":3,"observed":"The elapsed signed difference was +1, a field difference was −0.5, and [2, missing, 4, 6] gave mean 4 and n−1 standard deviation 2.","source":"planning/evidence/L03.md"},
+  {"check":4,"observed":"Named-event alignment saved real timestamps 0.5 and 1.0 s, the interpolation source keys, aligned time 0.5 s and signed difference +2. Field snapshots retained their original times and keys.","source":"planning/evidence/L03.md"}
+]

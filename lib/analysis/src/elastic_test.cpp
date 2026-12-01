@@ -193,9 +193,9 @@ ElasticSolution solve(const ElasticTestSpec& spec, const Topology& topology) {
     mfem::CGSolver solver;
     solver.SetPreconditioner(preconditioner);
     solver.SetOperator(system);
-    solver.SetRelTol(1e-13);
+    solver.SetRelTol(ElasticSolution::relative_solver_tolerance);
     solver.SetAbsTol(0.);
-    solver.SetMaxIter(5000);
+    solver.SetMaxIter(ElasticSolution::iteration_limit);
     solver.SetPrintLevel(-1);
     solver.Mult(rhs, displacement);
     if (!solver.GetConverged())
@@ -203,7 +203,19 @@ ElasticSolution solve(const ElasticTestSpec& spec, const Topology& topology) {
 
     // No body force or applied traction. The unconstrained Ku contains the support loads.
     original.Mult(displacement, reactions);
-    ElasticSolution result{};
+    ElasticInputs inputs{grid,
+                         {},
+                         spec.occupancy_threshold,
+                         spec.material.id,
+                         spec.material.young_modulus,
+                         spec.material.poisson_ratio,
+                         spec.left_displacement,
+                         spec.right_displacement,
+                         spec.source_step};
+    inputs.occupied_cells.reserve(spec.occupancy.size());
+    for (double occupancy : spec.occupancy)
+        inputs.occupied_cells.push_back(occupancy >= spec.occupancy_threshold);
+    ElasticSolution result{std::move(inputs), mfem::GetVersionStr()};
     result.degrees_of_freedom = size;
     result.iterations = solver.GetNumIterations();
     result.strain_energy_joules = 0.5 * (displacement * reactions);
@@ -227,6 +239,19 @@ ElasticSolution solve(const ElasticTestSpec& spec, const Topology& topology) {
                 world_displacement[j] += grid.axes[d][j] * displacement[dofs[d]];
         result.nodes.push_back({grid.world(local_point(index, grid)), world_displacement});
     }
+    const model::Length extension = spec.right_displacement - spec.left_displacement;
+    if (extension.si_value() != 0.0)
+        result.axial_stiffness_n_per_m = result.right_reaction.si_value() / extension.si_value();
+    if (!std::isfinite(result.strain_energy_joules) ||
+        !std::isfinite(result.free_residual_newtons) ||
+        !std::isfinite(result.left_reaction.si_value()) ||
+        !std::isfinite(result.right_reaction.si_value()) ||
+        (result.axial_stiffness_n_per_m && !std::isfinite(*result.axial_stiffness_n_per_m)))
+        throw std::runtime_error("Elastic response exceeds the finite result range");
+    for (double fraction : {0.0, 0.5, 1.0})
+        result.reaction_curve.push_back({fraction, extension * fraction,
+                                         result.left_reaction * fraction,
+                                         result.right_reaction * fraction});
     return result;
 }
 } // namespace

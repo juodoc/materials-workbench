@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"Both real optical and clear-water workers reproduced all scientific snapshots and byte-identical CBOR continuation images after restoring at two times and advancing through completion. The restore code decodes stored fields without advancing from time zero.","source":"planning/evidence/N08.md"},
+  {"check":2,"observed":"An acquisition frozen at 0.2 s survived a checkpoint at 0.35 s with the separate observation clock, stale status, history, gross reading and true load, on both model lifecycles.","source":"planning/evidence/N08.md"},
+  {"check":3,"observed":"Wrong version or key, truncated bytes, changed build, different optical seed and different water viscosity all refused restore; the old snapshot pointer and checkpoint bytes remained identical.","source":"planning/evidence/N08.md"}
+]

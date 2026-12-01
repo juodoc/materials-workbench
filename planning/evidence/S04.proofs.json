@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The restored report matched both source keys, complete bookmarked views, plot cursor and sample. The additional pinned plot step had its original 0.05 s timestamp.",
+    "source": "planning/evidence/S04.md"
+  },
+  {
+    "check": 2,
+    "observed": "After clearing preview handles and reopening the study, distinct full-precision tracer arrays and the bounded sample were still available.",
+    "source": "planning/evidence/S04.md"
+  },
+  {
+    "check": 3,
+    "observed": "A missing plot step triggered an integrity error and the rejected report ID was absent from the committed study.",
+    "source": "planning/evidence/S04.md"
+  }
+]

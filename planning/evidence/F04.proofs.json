@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"Hosted manual run 46586743044 failed Linux with dot=11 expected=12 after eleven passing product tests. Downloaded artifact 15458145351 retained its failing CTest log, status and JUnit; Windows succeeded.","source":"planning/evidence/F04.md"},
+  {"check":2,"observed":"Clean hosted push run 46584588311 passed both Windows MSVC 19.44.35230 desktop and Ubuntu Clang 18.1.3 headless. Both downloadable artifacts contained real product and linked-dependency results plus fingerprints.","source":"planning/evidence/F04.md"},
+  {"check":3,"observed":"Both platforms and the failing run reported the optional-data control as SKIPPED. The downloaded negative JUnit had separate failure and skipped nodes and the latter explicitly recorded SKIP_RETURN_CODE=77.","source":"planning/evidence/F04.md"}
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Changing representations left the stored development values and revision ID unchanged.",
+    "source": "planning/evidence/U01.md"
+  },
+  {
+    "check": 2,
+    "observed": "A nonnumeric clear-medium entry produced its field-specific message and retained the valid model.",
+    "source": "planning/evidence/U01.md"
+  },
+  {
+    "check": 3,
+    "observed": "A valid edit created a child of the prior development batch and preserved the independent baseline.",
+    "source": "planning/evidence/U01.md"
+  }
+]

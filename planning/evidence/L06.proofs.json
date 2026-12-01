@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Verified the nine laboratory recordings and numeric table against the publisher’s hashes. Recorded geometry, assumed water-property ranges, gate and camera uncertainty and the independently recovered frame anchor.",
+    "source": "planning/evidence/L06.md"
+  },
+  {
+    "check": 2,
+    "observed": "Scored eight frozen configurations and three front thresholds. Primary aggregate RMS interval residuals were 0.1955 m in position and 0.04778 s in arrival time; retained original bracketing intervals.",
+    "source": "planning/evidence/L06.md"
+  },
+  {
+    "check": 3,
+    "observed": "Recorded failed pooled criteria, inconclusive individual-release qualification and absence of an empirical accuracy range. Both conclusions use real measured observations.",
+    "source": "planning/evidence/L06.md"
+  }
+]

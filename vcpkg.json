@@ -5,6 +5,7 @@
   "description": "Nonreactive materials workbench; MFEM is an independently pinned required CMake package.",
   "dependencies": [
     "sqlite3",
+    "openssl",
     "nlohmann-json"
   ],
   "features": {

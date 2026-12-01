@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"A constant 0.25 dye field in the closed circulating reference stayed uniform within 1e-10 and honored the saved maximum step.","source":"planning/evidence/N02.md"},
+  {"check":2,"observed":"Measured 0.702411 s and 0.351188 s half-times at 64 cells, ratio 2.00010, both inside the independent 1% bound.","source":"planning/evidence/N02.md"},
+  {"check":3,"observed":"Ran three space and three time refinements plus quarter/full circular returns. Measured 7.42% full-turn contrast loss on the preregistered fine case and quantified its timestep dependence.","source":"planning/evidence/N02.md"}
+]

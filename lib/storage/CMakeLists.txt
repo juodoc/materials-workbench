@@ -6,5 +6,5 @@ wb_library(wb_storage
     src/schema.cpp
     src/study_store.cpp
   PUBLIC wb_model
-  PRIVATE SQLite::SQLite3 nlohmann_json::nlohmann_json
+  PRIVATE SQLite::SQLite3 nlohmann_json::nlohmann_json OpenSSL::Crypto
 )

@@ -1,4 +1,5 @@
 #include "liquid_flow.hpp"
+#include "tracer_transport.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -206,5 +207,90 @@ double measure_volume_m3(const LiquidFlowState& state) {
     check_release(state);
     return std::accumulate(state.depth_m.begin(), state.depth_m.end(), 0.0) * state.spacing_m() *
            state.width_m;
+}
+
+FrontObservation measure_release_front(const LiquidFlowState& flow, double threshold) {
+    check_release(flow);
+    if (!positive_finite(threshold) || !std::isfinite(flow.time_s) || flow.time_s < 0.0)
+        throw std::invalid_argument("Front measurement requires a positive depth and valid time");
+    FrontObservation observation{model::Time::from_si(flow.time_s), {}, {}};
+    const double dx = flow.spacing_m();
+    const auto wet =
+        std::ranges::find_if(flow.depth_m, [threshold](double h) { return h >= threshold; });
+    if (wet == flow.depth_m.end())
+        return observation;
+    const auto start = static_cast<std::size_t>(wet - flow.depth_m.begin());
+    if (static_cast<double>(start) * dx >= flow.gate_x_m)
+        return observation; // No currently resolved connection to the original reservoir.
+    std::size_t last = start;
+    while (last + 1 < flow.depth_m.size() && flow.depth_m[last + 1] >= threshold)
+        ++last;
+    double position = flow.length_m;
+    if (last + 1 < flow.depth_m.size()) {
+        const double fraction =
+            (flow.depth_m[last] - threshold) / (flow.depth_m[last] - flow.depth_m[last + 1]);
+        position = (static_cast<double>(last) + 0.5 + fraction) * dx;
+    }
+    observation.tank_x = model::Length::from_si(position);
+    observation.distance_from_gate = model::Length::from_si(position - flow.gate_x_m);
+    return observation;
+}
+
+ReleaseExperiment start_release_experiment(ReferenceLiquid liquid, std::size_t columns,
+                                           std::span<const double> initial_fraction) {
+    auto flow = start_release(liquid, columns);
+    if (!initial_fraction.empty() &&
+        (initial_fraction.size() != columns ||
+         !std::ranges::all_of(initial_fraction, [](double c) { return c >= 0.0 && c <= 1.0; })))
+        throw std::invalid_argument("Initial tracer fraction must match the fixed tank grid");
+    const double dx = flow.spacing_m();
+    std::vector<double> concentration(columns);
+    for (std::size_t i = 0; i < columns; ++i) {
+        if (flow.depth_m[i] == 0)
+            continue;
+        if (!initial_fraction.empty()) {
+            concentration[i] = initial_fraction[i];
+            continue;
+        }
+        const double x = static_cast<double>(i) * dx;
+        const double tagged_width = std::max(0.0, std::min(x + dx, 0.75 * flow.gate_x_m) -
+                                                      std::max(x, 0.50 * flow.gate_x_m));
+        const double wet_width = dx * flow.depth_m[i] / flow.reservoir_depth_m;
+        concentration[i] = std::clamp(tagged_width / wet_width, 0.0, 1.0);
+    }
+    // At the release instant the specified vertical gate is the exact front.
+    FrontObservation initial{{}, model::Length::from_si(flow.gate_x_m), model::Length{}};
+    return {std::move(flow), std::move(concentration), {initial}, {}};
+}
+
+double advance_release_experiment(ReleaseExperiment& state, double maximum_dt_s) {
+    if (state.front_history.empty() ||
+        state.front_history.back().time.si_value() != state.flow.time_s)
+        throw std::invalid_argument("Release observation and solver clocks disagree");
+    auto next = state.flow;
+    const auto step = advance_flow(next, maximum_dt_s);
+    auto tracer = advect_release_tracer(state.flow.depth_m, next.depth_m, state.concentration,
+                                        step.face_discharge_m2_s, step.dt_s / next.spacing_m());
+    const auto front = measure_release_front(next);
+    const auto& previous = state.front_history.back();
+    auto arrivals = state.arrivals;
+    if (previous.distance_from_gate && front.distance_from_gate) {
+        for (std::size_t i = 0; i < arrivals.size(); ++i) {
+            const auto marker = model::Length::from_si(state.station_distances_m[i]);
+            if (!arrivals[i] && *previous.distance_from_gate < marker &&
+                *front.distance_from_gate >= marker) {
+                const double weight = (marker - *previous.distance_from_gate) /
+                                      (*front.distance_from_gate - *previous.distance_from_gate);
+                arrivals[i] =
+                    ArrivalCrossing{marker, previous.time, front.time,
+                                    previous.time + (front.time - previous.time) * weight};
+            }
+        }
+    }
+    state.front_history.push_back(front);
+    state.arrivals = arrivals;
+    state.flow = std::move(next);
+    state.concentration.swap(tracer);
+    return step.dt_s;
 }
 } // namespace wb::simulation
