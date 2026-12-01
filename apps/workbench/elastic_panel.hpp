@@ -13,6 +13,7 @@ class ElasticPanel final : public QWidget {
     ~ElasticPanel() override;
     const analysis::ElasticResult* result() const;
     void export_curve(const QString& path) const;
+    void start_reference_test();
 
   private:
     struct Impl;

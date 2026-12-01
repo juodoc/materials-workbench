@@ -1,0 +1,5 @@
+[
+ {"check":1,"observed":"Fresh sessions recovered at key 10 (0.25 s), cancelled at the save boundary, retried, and matched all 26 complete accepted snapshots of an uninterrupted control. Five straight repetitions passed.","source":"planning/evidence/Q01.md"},
+ {"check":2,"observed":"The display skipped ten published steps while all five explicit commands plus the initial acquisition remained in order. The retained first preview stayed immutable and the second run kept only its own event.","source":"planning/evidence/Q01.md"},
+ {"check":3,"observed":"An isolated flipped CRC byte in the primary key 25 tracer field caused an identified report/run/step checksum error. Earlier primary keys 10 and 24 and the companion's final state still exactly matched.","source":"planning/evidence/Q01.md"}
+]

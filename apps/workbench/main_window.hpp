@@ -6,6 +6,10 @@
 
 class QLabel;
 class QTabWidget;
+class QComboBox;
+namespace wb::model {
+struct RunSpec;
+}
 namespace wb::session {
 class StudySession;
 }
@@ -14,11 +18,13 @@ class BatchEditor;
 class ComparisonPanel;
 class InstrumentPanel;
 class ElasticPanel;
+class ReportPanel;
 class SceneView;
 class MainWindow final : public QMainWindow {
   public:
     explicit MainWindow(QWidget* parent = nullptr);
-    explicit MainWindow(const std::filesystem::path& path, QWidget* parent = nullptr);
+    explicit MainWindow(const std::filesystem::path& path, QWidget* parent = nullptr,
+                        bool start_default = true);
     ~MainWindow() override;
     BatchEditor& editor() const {
         return *editor_;
@@ -43,6 +49,10 @@ class MainWindow final : public QMainWindow {
         return *elasticity_;
     }
     void set_status(QString message);
+    ReportPanel& reports() const {
+        return *reports_;
+    }
+    void show_report_context(const model::RunSpec& baseline, const model::RunSpec& development);
 
   private:
     std::unique_ptr<session::StudySession> study_;
@@ -51,6 +61,8 @@ class MainWindow final : public QMainWindow {
     ComparisonPanel* comparison_;
     InstrumentPanel* instruments_;
     ElasticPanel* elasticity_;
+    ReportPanel* reports_;
+    QComboBox* experiment_;
     QLabel* status_;
     QTabWidget* tools_;
 };

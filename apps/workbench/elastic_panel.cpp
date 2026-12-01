@@ -301,6 +301,14 @@ ElasticPanel::ElasticPanel(session::StudySession& st, SceneView& left, SceneView
     });
 }
 ElasticPanel::~ElasticPanel() = default;
+void ElasticPanel::start_reference_test() {
+    if (!impl_->run->isEnabled())
+        throw std::logic_error("An elastic solve is already in progress.");
+    impl_->fixture->setCurrentIndex(0);
+    impl_->extension->setValue(.1);
+    impl_->modulus->setValue(1);
+    impl_->run->click();
+}
 const ElasticResult* ElasticPanel::result() const {
     return impl_->result ? &*impl_->result : nullptr;
 }

@@ -413,7 +413,8 @@
       ],
       "writes": [
         "README.md",
-        ".gitignore"
+        ".gitignore",
+        "cmake/locks/win-64.explicit.txt"
       ],
       "prompt": "At implementation kickoff create or reuse the correct private repository, verify the remote and preserve existing files. Exclude generated studies and secrets.",
       "checks": [
@@ -584,7 +585,11 @@
         "F03"
       ],
       "writes": [
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        ".github/ci/probes/CMakeLists.txt",
+        ".github/ci/probes/numerical_probe.cpp",
+        ".github/ci/probes/widget_probe.cpp",
+        ".github/ci/run-tests.ps1"
       ],
       "prompt": "Configure Windows and second-compiler builds, headless tests and separately identified desktop tests. Record build fingerprints and numerical logs.",
       "checks": [
@@ -2884,7 +2889,9 @@
         "apps/workbench/instrument_panel.cpp",
         "apps/workbench/instrument_panel.hpp",
         "tests/desktop_smoke_test.cpp",
-        "tests/desktop_instrument_test.cpp"
+        "tests/desktop_instrument_test.cpp",
+        "apps/workbench/inventory_view.cpp",
+        "apps/workbench/inventory_view.hpp"
       ],
       "prompt": "Add verified region selection, scale history, fault injection, and optical readouts. Display values, units, timestamps and validity.",
       "checks": [
@@ -3023,14 +3030,42 @@
         "A missing pin identifies which evidence cannot load.",
         "The saved numeric values agree with the headless report."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "A second workbench process reopened the native-authored report and exported both exact views, the scientific plot and selected sample identically to the original window.",
+          "source": "planning/evidence/U07.md"
+        },
+        {
+          "check": 2,
+          "observed": "Deleting the actual baseline step 0 report pin identified the missing report/run/step in the diagnostic and preserved the previous views and sample. An invalid unrelated unpinned chunk did not prevent reopening the healthy observation.",
+          "source": "planning/evidence/U07.md"
+        },
+        {
+          "check": 3,
+          "observed": "The separate headless replay matched both full view records, plotted series, sample ID, bounds, units, mean of 1 and occupied volume of 0.000001 m³.",
+          "source": "planning/evidence/U07.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T06:39:08.196Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:52:03.352Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:52:03.448Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/U07.proofs.json"
         }
       ]
     },
@@ -3055,14 +3090,42 @@
         "Instrument events are not lost under preview backpressure.",
         "Corrupt evidence remains localized and earlier accepted data stay available."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Fresh sessions recovered at key 10 (0.25 s), cancelled at the save boundary, retried, and matched all 26 complete accepted snapshots of an uninterrupted control. Five straight repetitions passed.",
+          "source": "planning/evidence/Q01.md"
+        },
+        {
+          "check": 2,
+          "observed": "The display skipped ten published steps while all five explicit commands plus the initial acquisition remained in order. The retained first preview stayed immutable and the second run kept only its own event.",
+          "source": "planning/evidence/Q01.md"
+        },
+        {
+          "check": 3,
+          "observed": "An isolated flipped CRC byte in the primary key 25 tracer field caused an identified report/run/step checksum error. Earlier primary keys 10 and 24 and the companion's final state still exactly matched.",
+          "source": "planning/evidence/Q01.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T06:36:42.066Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:45:49.027Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:45:49.108Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/Q01.proofs.json"
         }
       ]
     },
@@ -3078,7 +3141,10 @@
       "writes": [
         "tests/comparison_test.cpp",
         "tests/evidence_replay_test.cpp",
-        "tests/desktop_smoke_test.cpp"
+        "tests/desktop_smoke_test.cpp",
+        "apps/workbench/observation_export.cpp",
+        "apps/workbench/observation_export.hpp",
+        "tests/repeatability.mjs"
       ],
       "prompt": "Run a saved pair twice on a pinned build, then compare controlled variation. Test different camera paths and display rates on the same data.",
       "checks": [
@@ -3086,8 +3152,44 @@
         "Different recorded initial placements remain replayable.",
         "Numeric results agree across GUI and CLI within documented tolerance."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Two independent identical studies reproduced the complete observation and both 21-step plots exactly. A different camera position preserved both plots and the sample; U04 verified playback-rate independence.",
+          "source": "planning/evidence/Q02.md"
+        },
+        {
+          "check": 2,
+          "observed": "Two independent studies reproduced the shifted placement. Its selected sampled fraction was 0 compared with 1 for the original placement.",
+          "source": "planning/evidence/Q02.md"
+        },
+        {
+          "check": 3,
+          "observed": "Five desktop/CLI comparisons checked 935 numerical entries at a 10⁻¹¹ absolute/relative tolerance, plus source identities, units and missing-value states.",
+          "source": "planning/evidence/Q02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T06:52:03.532Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:52:03.615Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:52:03.703Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/Q02.proofs.json"
+        }
+      ]
     },
     {
       "id": "Q03",
@@ -3108,8 +3210,16 @@
         "Record actual outcomes against targets including misses.",
         "Show that an improvement preserves correctness on a reference run."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T06:52:03.788Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "Q04",
@@ -3133,14 +3243,42 @@
         "Record solver version, mesh/time settings, units, measured errors and unresolved discrepancies.",
         "Re-run a deliberately perturbed case and detect the mismatch."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "19/19 integrated tests passed, installed optical and water reports replayed, and both frozen external comparisons were rerun. The NIST metrics were byte-identical and the full published water primary series and 24 sensitivity triplets reproduced exactly. Pooled water accuracy failed and three-release physical qualification remains inconclusive.",
+          "source": "planning/evidence/Q04.md"
+        },
+        {
+          "check": 2,
+          "observed": "The qualification matrix records settings, units, binary and model identity, measured errors, external coverage and unresolved uncertainty for each model, including analytic optical chords and MFEM 4.10.0.",
+          "source": "planning/evidence/Q04.md"
+        },
+        {
+          "check": 3,
+          "observed": "Installed MFEM verified the original 1 N oracle, rejected an altered 3 N expectation with a 1.9999999999995297 N discrepancy and exit 3, and verified the restored original again with identical outputs.",
+          "source": "planning/evidence/Q04.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T06:33:01.250Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T06:41:23.774Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T06:41:23.855Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/Q04.proofs.json"
         }
       ]
     },
@@ -3160,7 +3298,18 @@
         "CMakePresets.json",
         "CMakeLists.txt",
         "vcpkg.json",
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        "packaging/THIRD-PARTY.txt",
+        "packaging/notices.py",
+        "packaging/notices/FTL.TXT",
+        "packaging/notices/GPL-3.0-only.txt",
+        "packaging/notices/JSON-LICENSE.MIT",
+        "packaging/notices/MFEM-LICENSE",
+        "packaging/runtime.py",
+        "packaging/stage.py",
+        "packaging/verify.py",
+        "packaging/windows_probe.py",
+        "packaging/README.md"
       ],
       "prompt": "Package the private desktop and headless builds including the actual MFEM runtime and third-party notices. Exercise a clean installation with no developer paths.",
       "checks": [
@@ -3183,7 +3332,8 @@
       "writes": [
         "README.md",
         "docs/product_design.md",
-        "docs/architecture.md"
+        "docs/architecture.md",
+        "docs/images/optical-comparison.png"
       ],
       "prompt": "Document measured capabilities, limitations and the private release reference. Draft a concise résumé project entry using only demonstrated results.",
       "checks": [

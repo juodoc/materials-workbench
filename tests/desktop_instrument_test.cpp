@@ -10,6 +10,7 @@
 #include <QFile>
 #include <QLabel>
 #include <QPushButton>
+#include <QTableWidget>
 #include <QTemporaryDir>
 #include <QThread>
 #include <iostream>
@@ -66,6 +67,12 @@ void run() {
     auto& view = window.left_view();
     view.apply_snapshot(last);
     panel.refresh();
+    control<QPushButton>(panel, "openInventory")->click();
+    const auto* ledger = control<QTableWidget>(panel, "componentLedger");
+    require(ledger->rowCount() == 2 && ledger->item(0, 1)->text().toDouble() == 0 &&
+                std::abs(ledger->item(0, 3)->text().toDouble() -
+                         last->inventory.components[0].mold.si_value()) < 1e-9,
+            "Equipment ledger diverged from component inventory");
     const auto reading = control<QLabel>(panel, "scaleReading")->text();
     require(reading.contains("Stale") && reading.contains("Physical 0 kg") &&
                 reading.contains("Acquired 0 s") && reading.contains("observed 1 s"),

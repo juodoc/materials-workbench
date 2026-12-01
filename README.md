@@ -1,13 +1,55 @@
 # Materials Workbench
 
-Materials Workbench is a C++20 desktop and command-line project for reproducible, nonreactive materials experiments. The design covers paired scientific views, a reference-liquid viscosity experiment, traceable samples, instrument diagnostics, a required MFEM elasticity backend, and development reports that reopen the recorded evidence.
+Materials Workbench is a C++20 desktop simulator for comparing two nonreactive casting experiments. Change the mass or ratio of two fictional optical media, inspect the cast at an accepted simulation step, and save a local observation with the exact pair of 3D views and plot points behind it. A separate water channel computes a moving free surface. A finite-element load frame solves small-strain elasticity on a reference bar or the occupied cells of a saved cast.
 
-## Development
+## Open the Windows workbench
 
-The [development board](docs/development_board.md) records the current implementation state and evidence. Run `node planning/board.mjs status` for a compact summary or `node planning/board.mjs ready` for eligible work. Run `node --test planning/board.test.mjs` to test the tracker.
+Extract the private Windows x64 archive into a writable folder. Open **bin/workbench.exe**. A first launch starts the optical baseline and development pair. Use **File → New study** to choose a new study location and **File → Open study** to revisit an existing one. The desktop requires a Windows graphics driver that supports the bundled VTK OpenGL renderer.
 
-- [Product and physics design](docs/product_design.md)
-- [Architecture and file reference](docs/architecture.md)
-- [Engineering instructions](AGENTS.md)
+1. In **Composition**, change the component masses or switch to ratios and apply the development revision. A new revision starts paused at step 0. Use **Resume solver** when ready. The two viewports share a camera and section plane. Scrub the timeline or select a plot point to inspect its accepted step.
+2. In **Instruments**, choose a side and double-click a region of the cast. Use **Save region sample** to record its location, occupied volume, material revisions and full-precision reading. Pick another region to compare it with the batch mean. **Equipment inventory** follows each component through the vessel, transfer and mold. To diagnose a frozen reading, select **Development → Freeze** on a newly paused revision, resume the solver, and scrub to the end. Compare the physical mass and acquisition time with the displayed value.
+3. From the latest accepted step, use the scale controls to tare, freeze, check a reference mass and recover. The scale records the time of acquisition separately from the observation time. Leave it frozen through a transfer to compare its reading with the actual model inventory.
+4. In **Elasticity**, run the uniform reference bar, a rigid translation, a detached-component diagnostic or a selected cast. Adjust the display magnification and export the signed force–extension curve as CSV.
+5. In **Report**, write an observation, a possible explanation and the next check. Save the report and reopen its observation to restore the camera, section, colors, physical-time cursors, plot sources and selected sample. A missing source is identified by its report, run and accepted step.
 
-Build, test, and release commands are added as their implementation cards are verified.
+![Saved optical comparison. Two synchronized sections, a sampled observation, and the paired tracer curves.](docs/images/optical-comparison.png)
+
+## Reproduce a paired study from the archive
+
+Run these commands from the extracted folder in PowerShell. A new study needs an unused destination filename.
+
+~~~powershell
+.\bin\workbench_runner.exe run optical.wbstudy .\cases\comparison_study.json
+.\bin\workbench_runner.exe replay optical.wbstudy optical-pair-v1 changed-band
+.\bin\workbench.exe --study optical.wbstudy --report optical-pair-v1 --observation changed-band
+.\bin\workbench_runner.exe water channel.wbstudy
+.\bin\workbench_runner.exe verify .\cases\reference_cases.json affine-elastic-bar
+.\bin\workbench.exe --verify-elastic desktop-reference.json
+~~~
+
+The optical scene contains a 4 kg baseline and a 4 kg development batch. At the fixed 1 cm³ comparison region, initial tagged fraction changes from 0 to 1. Across five independently created studies, the actual GUI and command-line outputs agreed in the full plot, views and sampled evidence. The desktop load frame measured +1 N at the right support of the reference bar for 0.1 mm of imposed extension. [Optical scene](cases/comparison_study.json) · [Independent process comparisons](tests/repeatability.mjs) · [Desktop load frame](planning/evidence/U06.md)
+
+## Interpreting results
+
+- The optical experiment uses prescribed circulation and passive transport. The cast supports occupied-volume, tracer, transmission and cavity measurements. The elastic solver uses explicitly assigned small-strain stiffness and boundary conditions. [Model and assumptions](docs/product_design.md) · [Integrated scientific checks](planning/evidence/Q04.md)
+- The water model has a measured empirical limit. Its nominal front reached 3 m in 1.087 s, versus approximately 1.266 s derived from the study’s reported pooled interval speeds. The model missed the preregistered error limits. Individual-release timing remained inconclusive. [Held-out water comparison](planning/evidence/L06.md)
+- In the NIST synthetic XCT phantom, the fixed pore rule reached Dice 0.760 and missed all 60 pores in the smallest diameter group. That result applies to this reconstruction and threshold. [Full-volume NIST comparison](planning/evidence/L05.md)
+
+## Build and inspect the engineering work
+
+The core and all headless tests build without Qt or VTK. Both applications require the pinned serial, double-precision MFEM backend. The Windows desktop uses Qt Widgets and VTK OpenGL. The CI workflow gives the dependency installation commands and compiler versions. Configure with the dependencies on CMake’s search path and the native DLL/plugin locations available at test time. [Pinned Windows dependencies](cmake/locks/win-64.explicit.txt) · [CI environment and checks](.github/workflows/ci.yml)
+
+~~~sh
+cmake --preset headless
+cmake --build --preset headless
+ctest --preset headless --output-on-failure
+cmake --preset package
+cmake --build --preset package
+ctest --preset package --output-on-failure
+~~~
+
+The design includes the physics assumptions and verification cases. The architecture maps source files to symbols, callers and tests. The board contains the ordered prompts, concurrency constraints, acceptance criteria and per-check evidence. [Product design](docs/product_design.md) · [Architecture and file map](docs/architecture.md) · [Development board](docs/development_board.md)
+
+## Résumé entry
+
+**Materials Workbench — C++20, Qt, VTK, MFEM, SQLite.** Built a desktop simulator for paired materials experiments with synchronized 3D inspection, traceable virtual samples and finite-element elasticity. Implemented checkpoint recovery and report replay, then verified numerical results across the GUI and CLI and measured model error against independent reference data.

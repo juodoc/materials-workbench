@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Two independent identical studies reproduced the complete observation and both 21-step plots exactly. A different camera position preserved both plots and the sample; U04 verified playback-rate independence.",
+    "source": "planning/evidence/Q02.md"
+  },
+  {
+    "check": 2,
+    "observed": "Two independent studies reproduced the shifted placement. Its selected sampled fraction was 0 compared with 1 for the original placement.",
+    "source": "planning/evidence/Q02.md"
+  },
+  {
+    "check": 3,
+    "observed": "Five desktop/CLI comparisons checked 935 numerical entries at a 10⁻¹¹ absolute/relative tolerance, plus source identities, units and missing-value states.",
+    "source": "planning/evidence/Q02.md"
+  }
+]

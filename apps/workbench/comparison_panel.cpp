@@ -36,12 +36,8 @@ using namespace std::chrono_literals;
 QString number(double x) {
     return QString::number(x, 'g', 4);
 }
-struct Reading {
-    StepKey key;
-    double time;
-    std::optional<double> value;
-};
-using Series = std::array<std::vector<Reading>, 2>;
+using Reading = PlotReading;
+using Series = PlotSeries;
 class Plot final : public QWidget {
   public:
     using QWidget::QWidget;
@@ -179,7 +175,8 @@ struct ComparisonPanel::Impl {
     ComparisonPanel* owner;
     StudySession& study;
     std::array<Side, 2> sides;
-    DisplayCache cache;
+    // Retain both branches of thirty steps at 64 cubed with two float fields per preview.
+    DisplayCache cache{128U * 1024 * 1024};
     std::array<AcceptedSnapshot, 2> requested;
     std::array<PreviewFuture, 2> previews;
     std::vector<std::function<void()>> changed;
@@ -403,16 +400,14 @@ struct ComparisonPanel::Impl {
                 continue;
             if (s.manifest->model == ModelKind::optical_cast)
                 s.event = s.manifest->solver.duration.si_value();
-            else if (!s.event) {
-                const auto latest = resolve(i, s.timeline.back().key);
-                if (!latest->observations.crossings.empty())
-                    s.event = latest->observations.crossings.front().interpolated.si_value();
-            }
             auto& data = plot->readings[i];
             const auto n = all ? s.timeline.size() : std::min(s.timeline.size(), data.size() + 4);
             for (auto j = data.size(); j < n; ++j) {
                 const auto& t = s.timeline[j];
-                data.push_back({t.key, t.time.si_value(), ordinate(*resolve(i, t.key), quantity)});
+                auto source = resolve(i, t.key);
+                if (!s.event && !source->observations.crossings.empty())
+                    s.event = source->observations.crossings.front().interpolated.si_value();
+                data.push_back({t.key, t.time.si_value(), ordinate(*source, quantity)});
             }
         }
         update_origins();
@@ -470,7 +465,7 @@ struct ComparisonPanel::Impl {
         plot->cursor = cursor;
         plot->update();
     }
-    void open(const RunSpec& left, const RunSpec& right, bool compute) {
+    void open(const RunSpec& left, const RunSpec& right, bool compute, bool start_paused = false) {
         saved_sample.reset();
         saved_x.reset();
         saved_y.reset();
@@ -517,18 +512,25 @@ struct ComparisonPanel::Impl {
             }
         }
         configure_field();
-        index(false);
         cursor = 0;
         if (compute) {
+            index(false);
             const auto previous = sides[0].scene->snapshot();
             seek(0, true);
             if (previous && previous->grid.id != left.geometry.id)
                 fit(left.geometry);
             for (auto& s : sides)
-                if (s.worker)
-                    s.worker->resume();
+                if (s.worker) {
+                    if (start_paused)
+                        s.worker->pause();
+                    else
+                        s.worker->resume();
+                }
+        } else {
+            for (auto& s : sides)
+                s.timeline = study.timeline(s.manifest->id);
         }
-        playing = compute;
+        playing = compute && !start_paused;
         update_play();
         last_tick = wall.elapsed() / 1000.;
         last_index = last_tick;
@@ -626,8 +628,8 @@ ComparisonPanel::~ComparisonPanel() = default;
 CacheStatistics ComparisonPanel::cache_statistics() const {
     return impl_->cache.statistics();
 }
-void ComparisonPanel::open_pair(const RunSpec& l, const RunSpec& r) {
-    impl_->open(l, r, true);
+void ComparisonPanel::open_pair(const RunSpec& l, const RunSpec& r, bool start_paused) {
+    impl_->open(l, r, true, start_paused);
 }
 void ComparisonPanel::set_playhead(Time aligned) {
     if (!std::isfinite(aligned.si_value()))
@@ -675,14 +677,30 @@ void ComparisonPanel::apply_bookmark(const ViewBookmark& value) {
     if (selected[0]->grid.id != value.left.frame || selected[1]->grid.id != value.right.frame)
         throw std::invalid_argument("Saved view frame does not match its scientific step");
     Series restored;
+    std::array<std::optional<double>, 2> origins;
+    const auto read_event = [&](int i, const AcceptedSnapshot& s) {
+        if (!s->observations.crossings.empty())
+            origins[i] = s->observations.crossings.front().interpolated.si_value();
+    };
+    read_event(0, selected[0]);
+    read_event(1, selected[1]);
     for (int i = 0; i < 2; ++i)
         for (const auto& key : i ? value.plot.right_steps : value.plot.left_steps) {
             auto s = impl_->study.resolve(key);
+            read_event(i, s);
             restored[i].push_back({key, s->time.si_value(), ordinate(*s, value.plot.quantity)});
         }
     const auto l = impl_->study.run(value.left.step.run_id),
                r = impl_->study.run(value.right.step.run_id);
+    if (l.model == ModelKind::optical_cast)
+        origins[0] = l.solver.duration.si_value();
+    if (r.model == ModelKind::optical_cast)
+        origins[1] = r.solver.duration.si_value();
+    if (value.alignment == ClockAlignment::event && (!origins[0] || !origins[1]))
+        throw std::runtime_error("Saved plot or view lacks a recorded event origin");
     impl_->open(l, r, false);
+    for (int i = 0; i < 2; ++i)
+        impl_->sides[i].event = origins[i];
     impl_->saved_sample = value.sample;
     impl_->restored_plot = value.plot;
     impl_->quantity = value.plot.quantity;
@@ -748,6 +766,9 @@ std::shared_ptr<RunSession> ComparisonPanel::resume_for_instrument(const StepKey
             return s.worker;
         }
     throw std::invalid_argument("Selected run is outside this comparison");
+}
+const PlotSeries& ComparisonPanel::plotted_readings() const {
+    return impl_->plot->readings;
 }
 void ComparisonPanel::on_selection(std::function<void()> handler) {
     impl_->changed.push_back(std::move(handler));

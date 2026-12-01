@@ -1,0 +1,16 @@
+Materials Workbench — third-party notices
+
+The Windows desktop uses Qt 6.10.2 under LGPL-3.0. Qt is dynamically linked. The
+replaceable Qt DLLs and platform plugin are under bin/. Qt copyright notices,
+license texts, corresponding source URLs and hashes, build recipe and patches
+are under notices/qt6-main/. Portions of this software are copyright The
+FreeType Project (www.freetype.org). All rights reserved.
+
+The desktop and command-line executables use the statically linked MFEM 4.10
+library and the header-only nlohmann/json 3.12.0 library. The software authors'
+licenses appear in notices/mfem/ and notices/nlohmann_json/. The locked SQLite,
+OpenSSL, VTK and other redistributable runtime providers and their authors'
+notices appear in dependencies.json and notices/. Package source URLs, versions
+and SHA-256 digests appear in dependencies.json and native-sdk.lock. Each file
+in this archive is listed with its SHA-256 digest in manifest.json except the
+manifest itself, whose integrity is covered by the archive's SHA-256 sidecar.

@@ -1,0 +1,4 @@
+# Preserve upstream notice bytes for the release manifest's SHA-256 checks.
+packaging/notices/* -text -diff
+cases/nist_training/*.u8 -text
+cases/nist_training/*.u16le -text

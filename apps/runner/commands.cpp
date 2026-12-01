@@ -216,6 +216,11 @@ int run_study(const Path& path, const Path& fixture, std::ostream& out) {
         v->camera.position = replay.at("camera_position_m").get<Vec3>();
         v->camera.focal_point = replay.at("camera_focus_m").get<Vec3>();
         v->camera.up = replay.at("camera_up").get<Vec3>();
+        const auto& grid = left.geometry;
+        double largest_extent{};
+        for (std::size_t d = 0; d < 3; ++d)
+            largest_extent = std::max(largest_extent, grid.shape[d] * grid.spacing[d]);
+        v->camera.parallel_scale = replay.value("camera_parallel_scale_m", 0.75 * largest_extent);
         v->section = {replay.at("section_origin_m").get<Vec3>(),
                       replay.at("section_normal").get<Vec3>(), true};
         v->color_range = replay.at("color_limits").get<std::array<double, 2>>();
@@ -266,7 +271,22 @@ int run_water(const Path& path, std::ostream& out) {
     j["reference_status"] = "computed_fixed_fixture";
     auto l = session.timeline(RunId{"water-baseline"}),
          r = session.timeline(RunId{"water-viscosity-comparison"});
-    auto evidence = paired_bookmark(*session.resolve(l.back().key), *session.resolve(r.back().key));
+    const auto left = session.resolve(l.back().key), right = session.resolve(r.back().key);
+    auto evidence = paired_bookmark(*left, *right);
+    const auto& grid = left->grid;
+    Vec3 midpoint{};
+    for (std::size_t d = 0; d < 3; ++d)
+        midpoint[d] = .5 * grid.shape[d] * grid.spacing[d];
+    const double length = 2 * midpoint[0];
+    for (auto* view : {&evidence.left, &evidence.right}) {
+        auto& camera = view->camera;
+        camera.focal_point = grid.world(midpoint);
+        camera.position = grid.world(
+            {midpoint[0] + .20 * length, midpoint[1] - 1.5 * length, midpoint[2] + .45 * length});
+        camera.up = grid.axes[2];
+        camera.parallel_scale = .55 * length;
+        camera.clipping_range = {.01 * length, 4 * length};
+    }
     evidence.plot.quantity = "water_front";
     evidence.plot.units = "m";
     evidence.plot.left_steps.clear();

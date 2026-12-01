@@ -54,13 +54,13 @@ void check_sphere_rays(model::Snapshot& s) {
         // Each voxel center is at most half a cell diagonal from any point in its cube.
         const double lower = analytic(radius - half_diagonal);
         const double upper = analytic(radius + half_diagonal);
-        const auto ray = analysis::optical_transmission(
-            s, {-0.01, center[1] + offset, center[2]}, {0.06, center[1] + offset, center[2]});
+        const auto ray = analysis::optical_transmission(s, {-0.01, center[1] + offset, center[2]},
+                                                        {0.06, center[1] + offset, center[2]});
         require(ray.transmission >= lower - 1e-12 && ray.transmission <= upper + 1e-12,
                 "voxel ray outside independent sphere-chord bounds");
         std::cout << "ray n=" << s.grid.shape[0] << " offset_m=" << offset
-                  << " T=" << ray.transmission << " analytic=" << analytic(radius)
-                  << " bounds=[" << lower << "," << upper << "]\n";
+                  << " T=" << ray.transmission << " analytic=" << analytic(radius) << " bounds=["
+                  << lower << "," << upper << "]\n";
     }
 }
 void check_inspection() {

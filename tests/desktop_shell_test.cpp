@@ -3,6 +3,7 @@
 #include <QApplication>
 #include <QLabel>
 #include <QLineEdit>
+#include <QTemporaryDir>
 #include <iostream>
 #include <stdexcept>
 using namespace wb;
@@ -15,7 +16,9 @@ void require(bool ok, const char* m) {
 int main(int argc, char** argv) {
     QApplication app(argc, argv);
     try {
-        ui::MainWindow window;
+        QTemporaryDir dir;
+        require(dir.isValid(), "Temporary editor study unavailable");
+        ui::MainWindow window(std::filesystem::path(dir.filePath("editor.wbstudy").toStdWString()));
         auto& editor = window.editor();
         auto* clear = editor.findChild<QLineEdit*>("clearInput");
         auto* tag = editor.findChild<QLineEdit*>("tagInput");

@@ -1,8 +1,8 @@
 # C++ Workbench Architecture and File Map
 
-**Design for review · November 30, 2026**
+**Implementation reference · November 30, 2026**
 
-A developer should be able to trace a plotted value all the way back to a run, a material revision, and a solver step. The workbench accomplishes this with two C++ applications, five shared libraries, and a study format that can restore an observation after the application closes. The file catalog describes planned source ownership. See the development board for implementation progress and measured results. [Workbench product and physics design](https://chatgpt.com/space/page_065aaa2ecc288191ada97f8d54c7a6d7)
+A developer should be able to trace a plotted value all the way back to a run, a material revision, and a solver step. The workbench accomplishes this with two C++ applications, five shared libraries, and a study format that can restore an observation after the application closes. The file catalog records source ownership. See the development board for implementation progress and measured results. [Workbench product and physics design](https://chatgpt.com/space/page_065aaa2ecc288191ada97f8d54c7a6d7)
 
 ## Architecture overview
 
@@ -68,13 +68,19 @@ Public library headers go in `lib/<module>/include/wb/<module>/`. A caller inclu
 
 Choose file boundaries by responsibility. A new instrument belongs with the code that acquires or interprets its measurement. The scene owns display mapping, the solver owns field values, and storage owns encoding. Split a file when two independently testable responsibilities begin changing for different reasons. New libraries need a distinct dependency or ownership boundary.
 
-## Planned repository tree
+## Repository tree
 
-The root name `workbench/` is illustrative. The leaves below map the planned product, build, and test files. The development board inventories the coordination files and evidence records alongside them. Build outputs, downloaded datasets, dependency sources, and user studies are generated or supplied separately. Open `docs/development_board.md` for the ordered prompt library, stage progress, tests and evidence. The command `node planning/board.mjs ready` computes the eligible cards and a file-disjoint assignment group.
+The root name `workbench/` is illustrative. The leaves below map the product, build, and test files. The development board inventories the coordination files and evidence records alongside them. Build outputs, downloaded datasets, dependency sources, and user studies are generated or supplied separately. Open `docs/development_board.md` for the ordered prompt library, stage progress, tests and evidence. The command `node planning/board.mjs ready` computes the eligible cards and a file-disjoint assignment group.
 
 ```text
 workbench/
 ├── .github/
+│   ├── ci/
+│   │   ├── probes/
+│   │   │   ├── CMakeLists.txt
+│   │   │   ├── numerical_probe.cpp
+│   │   │   └── widget_probe.cpp
+│   │   └── run-tests.ps1
 │   └── workflows/
 │       └── ci.yml
 ├── apps/
@@ -84,9 +90,9 @@ workbench/
 │   │   ├── commands.hpp
 │   │   └── main.cpp
 │   └── workbench/
+│       ├── CMakeLists.txt
 │       ├── batch_editor.cpp
 │       ├── batch_editor.hpp
-│       ├── CMakeLists.txt
 │       ├── comparison_panel.cpp
 │       ├── comparison_panel.hpp
 │       ├── display_cache.cpp
@@ -95,20 +101,36 @@ workbench/
 │       ├── elastic_panel.hpp
 │       ├── instrument_panel.cpp
 │       ├── instrument_panel.hpp
+│       ├── inventory_view.cpp
+│       ├── inventory_view.hpp
+│       ├── main.cpp
 │       ├── main_window.cpp
 │       ├── main_window.hpp
-│       ├── main.cpp
+│       ├── observation_export.cpp
+│       ├── observation_export.hpp
 │       ├── report_panel.cpp
 │       ├── report_panel.hpp
 │       ├── scene_view.cpp
 │       └── scene_view.hpp
 ├── cases/
+│   ├── nist_training/
+│   │   ├── NOTICE.md
+│   │   ├── crop.json
+│   │   ├── training-binary.u8
+│   │   ├── training-labels.u8
+│   │   └── training-scan.u16le
 │   ├── comparison_study.json
 │   ├── external_data.json
 │   ├── reference_cases.json
 │   └── validation_format.md
+├── cmake/
+│   └── locks/
+│       └── win-64.explicit.txt
 ├── docs/
+│   ├── images/
+│   │   └── optical-comparison.png
 │   ├── architecture.md
+│   ├── development_board.md
 │   └── product_design.md
 ├── lib/
 │   ├── analysis/
@@ -171,6 +193,7 @@ workbench/
 │   │   │   ├── restart_codec.cpp
 │   │   │   ├── restart_codec.hpp
 │   │   │   ├── run_stepper.cpp
+│   │   │   ├── stepper_state.hpp
 │   │   │   ├── tracer_transport.cpp
 │   │   │   ├── tracer_transport.hpp
 │   │   │   ├── transfer.cpp
@@ -193,36 +216,51 @@ workbench/
 │       │   ├── schema.hpp
 │       │   └── study_store.cpp
 │       └── CMakeLists.txt
+├── packaging/
+│   ├── notices/
+│   │   ├── FTL.TXT
+│   │   ├── GPL-3.0-only.txt
+│   │   ├── JSON-LICENSE.MIT
+│   │   └── MFEM-LICENSE
+│   ├── README.md
+│   ├── THIRD-PARTY.txt
+│   ├── notices.py
+│   ├── runtime.py
+│   ├── stage.py
+│   ├── verify.py
+│   └── windows_probe.py
 ├── tests/
+│   ├── CMakeLists.txt
 │   ├── batch_test.cpp
 │   ├── cli_smoke.cmake
-│   ├── CMakeLists.txt
 │   ├── comparison_test.cpp
-│   ├── desktop_smoke_test.cpp
-│   ├── evidence_replay_test.cpp
-│   ├── geometry_test.cpp
-│   ├── records_test.cpp
-│   ├── schema_test.cpp
-│   ├── record_codec_test.cpp
-│   ├── field_chunks_test.cpp
 │   ├── desktop_instrument_test.cpp
 │   ├── desktop_report_test.cpp
 │   ├── desktop_shell_test.cpp
-│   ├── transfer_test.cpp
-│   ├── verification_test.cpp
-│   ├── worker_lifecycle_test.cpp
-│   ├── liquid_holdout.cpp
+│   ├── desktop_smoke_test.cpp
+│   ├── evidence_replay_test.cpp
+│   ├── field_chunks_test.cpp
 │   ├── flow_test.cpp
+│   ├── geometry_test.cpp
+│   ├── liquid_holdout.cpp
 │   ├── mechanics_test.cpp
 │   ├── performance_test.cpp
 │   ├── persistence_test.cpp
+│   ├── record_codec_test.cpp
+│   ├── records_test.cpp
+│   ├── repeatability.mjs
 │   ├── sampling_inspection_test.cpp
 │   ├── scale_test.cpp
+│   ├── schema_test.cpp
 │   ├── session_test.cpp
-│   └── tracer_transfer_test.cpp
+│   ├── tracer_transfer_test.cpp
+│   ├── transfer_test.cpp
+│   ├── verification_test.cpp
+│   └── worker_lifecycle_test.cpp
 ├── .clang-format
 ├── .clang-tidy
 ├── .gitignore
+├── AGENTS.md
 ├── CMakeLists.txt
 ├── CMakePresets.json
 ├── README.md
@@ -511,3 +549,21 @@ stateDiagram-v2
 | `elastic_panel.hpp` and `elastic_panel.cpp` | ElasticPanel obtains a selected specimen from StudySession or builds a fixed mechanics reference. A worker invokes MFEM. The panel projects the solved nodal mesh, plots signed reactions, explains singular constraints and exports a full precision CSV independent of display magnification. |
 | `desktop_instrument_test.cpp` | Drives the real instrument and elastic controls against a temporary persisted study. It checks freeze/recovery, region picking, missing values, cast and analytical mechanics, display independence and CSV export. |
 | `desktop_report_test.cpp` | Exercises report authoring, reopening the scientific sources and handling damaged evidence through the desktop controls. |
+
+### Delivery, audit, and evidence files
+
+| Path or files | Contents and consumers |
+|---|---|
+| `apps/workbench/inventory_view.hpp`, `inventory_view.cpp` | InventoryView displays the vessel, in-transfer, mold and remainder mass of each component in a selected accepted snapshot. InstrumentPanel keeps the docked study and the independent equipment view on the same selected step. |
+| `apps/workbench/observation_export.hpp`, `observation_export.cpp` | Serializes the actual camera, section, selected sample and plotted UI series when the desktop is launched with an observation export. The fresh-process test compares them against the separate runner. |
+| `lib/simulation/src/stepper_state.hpp` | Internal state shared by the numerical stepper and its lossless restart codec. It stores immutable accepted-step identity, the model state and scale history. |
+| `tests/repeatability.mjs` | Starts desktop and CLI processes on five independent studies. Exercises repeated inputs, a changed camera and a controlled change of initial placement. |
+| `.github/ci/run-tests.ps1` | Builds the chosen preset, runs CTest with failure and skip classification, and retains JUnit/log artifacts for the private workflow. |
+| `.github/ci/probes/CMakeLists.txt`, `numerical_probe.cpp`, `widget_probe.cpp` | Build and execute isolated MFEM/SQLite numerical and Qt widget checks for early foundation qualification. The full product now has dedicated targets and tests. |
+| `cmake/locks/win-64.explicit.txt` | Exact URLs and digests for the resolved Windows SDK; used for reproducible builds and package provider attribution. |
+| `cases/nist_training/NOTICE.md`, `crop.json`, `training-binary.u8`, `training-labels.u8`, `training-scan.u16le` | Notice and provenance, crop coordinates and voxel encoding, binary support, integer labels and little-endian scan intensities. The reference importer regression uses the small crop, while the full independent volume stays outside Git. |
+| `packaging/stage.py`, `runtime.py`, `notices.py` | Stage assembles the product and fixed cases. Runtime resolves transitive PE imports and records providers and digests. Notices collects the licenses for the selected DLLs and static MFEM/JSON, including Qt build information. |
+| `packaging/verify.py`, `windows_probe.py` | Launch the installed GUI and runner with a restricted search path. Check numerical/replay evidence, module locations and package identity, and write machine-readable results for the clean Windows job. |
+| `packaging/README.md`, `THIRD-PARTY.txt`, `notices/FTL.TXT`, `GPL-3.0-only.txt`, `JSON-LICENSE.MIT`, `MFEM-LICENSE` | Packaging commands, dependency credits and exact source notices included with the private distribution. |
+| `AGENTS.md`, `docs/development_board.md` | Define root coordination and present the generated per-card dependency, prompt and acceptance register. The actual evidence is indexed per check under planning/evidence. |
+| `docs/images/optical-comparison.png` | Actual product capture archived with the quick start. It shows the two cast sections and the selected saved observation. |

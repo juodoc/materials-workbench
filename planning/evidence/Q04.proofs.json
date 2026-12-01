@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"19/19 integrated tests passed, installed optical and water reports replayed, and both frozen external comparisons were rerun. The NIST metrics were byte-identical and the full published water primary series and 24 sensitivity triplets reproduced exactly. Pooled water accuracy failed and three-release physical qualification remains inconclusive.","source":"planning/evidence/Q04.md"},
+  {"check":2,"observed":"The qualification matrix records settings, units, binary and model identity, measured errors, external coverage and unresolved uncertainty for each model, including analytic optical chords and MFEM 4.10.0.","source":"planning/evidence/Q04.md"},
+  {"check":3,"observed":"Installed MFEM verified the original 1 N oracle, rejected an altered 3 N expectation with a 1.9999999999995297 N discrepancy and exit 3, and verified the restored original again with identical outputs.","source":"planning/evidence/Q04.md"}
+]

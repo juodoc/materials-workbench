@@ -1,5 +1,5 @@
 wb_available_sources(view_sources batch_editor.cpp comparison_panel.cpp display_cache.cpp elastic_panel.cpp
-  instrument_panel.cpp main_window.cpp report_panel.cpp scene_view.cpp)
+  instrument_panel.cpp inventory_view.cpp main_window.cpp observation_export.cpp report_panel.cpp scene_view.cpp)
 wb_available_sources(desktop_main main.cpp)
 if(view_sources)
   add_library(workbench_views OBJECT ${view_sources})

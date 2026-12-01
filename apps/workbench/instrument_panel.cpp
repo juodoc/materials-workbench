@@ -1,5 +1,6 @@
 #include "instrument_panel.hpp"
 #include "comparison_panel.hpp"
+#include "inventory_view.hpp"
 #include "scene_view.hpp"
 #include <QComboBox>
 #include <QDoubleSpinBox>
@@ -57,6 +58,7 @@ struct InstrumentPanel::Impl {
     std::array<SceneView*, 2> views;
     QComboBox *side{}, *field{};
     QLabel *scale{}, *sample{}, *optical{}, *feedback{};
+    InventoryView* inventory{};
     QListWidget* history{};
     QDoubleSpinBox* reference{};
     std::array<QSpinBox*, 3> cell{};
@@ -201,6 +203,17 @@ InstrumentPanel::InstrumentPanel(session::StudySession& study, ComparisonPanel& 
     p.side = new QComboBox;
     p.side->setObjectName("instrumentSide");
     p.side->addItems({"Baseline", "Development"});
+    auto* equipment = new QPushButton("Equipment inventory");
+    equipment->setObjectName("openInventory");
+    p.inventory = new InventoryView(this);
+    connect(equipment, &QPushButton::clicked, this, [&p] {
+        if (auto source = p.source()) {
+            p.inventory->display(*source);
+            p.inventory->show();
+            p.inventory->raise();
+        }
+    });
+    layout->addWidget(equipment);
     layout->addWidget(p.side);
     auto* heading = label(layout, "panelTitle");
     heading->setText("Scale diagnostics");
@@ -309,6 +322,8 @@ void InstrumentPanel::refresh() {
         return;
     }
     p.read_scale(*d);
+    if (p.inventory->isVisible())
+        p.inventory->display(*d);
     for (size_t a = 0; a < 3; ++a)
         p.cell[a]->setMaximum(static_cast<int>(d->grid.shape[a] - 1));
 }

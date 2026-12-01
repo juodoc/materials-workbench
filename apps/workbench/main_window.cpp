@@ -3,10 +3,14 @@
 #include "comparison_panel.hpp"
 #include "elastic_panel.hpp"
 #include "instrument_panel.hpp"
+#include "report_panel.hpp"
 #include "scene_view.hpp"
 #include <QComboBox>
 #include <QDir>
+#include <QFileDialog>
 #include <QLabel>
+#include <QMenuBar>
+#include <QSignalBlocker>
 #include <QSplitter>
 #include <QStandardPaths>
 #include <QTabWidget>
@@ -21,9 +25,34 @@ std::filesystem::path default_path() {
 }
 } // namespace
 MainWindow::MainWindow(QWidget* parent) : MainWindow(default_path(), parent) {}
-MainWindow::MainWindow(const std::filesystem::path& path, QWidget* parent)
+MainWindow::MainWindow(const std::filesystem::path& path, QWidget* parent, bool start_default)
     : QMainWindow(parent), study_(std::make_unique<session::StudySession>(path)) {
     setWindowTitle(tr("Materials Workbench"));
+    auto* file = menuBar()->addMenu(tr("&File"));
+    auto* create = file->addAction(tr("&New study…"));
+    auto* existing = file->addAction(tr("&Open study…"));
+    create->setShortcut(QKeySequence::New);
+    existing->setShortcut(QKeySequence::Open);
+    auto choose = [this](bool fresh) {
+        const auto name = fresh ? QFileDialog::getSaveFileName(this, tr("New study"), QString(),
+                                                               tr("Workbench study (*.wbstudy)"))
+                                : QFileDialog::getOpenFileName(this, tr("Open study"), QString(),
+                                                               tr("Workbench study (*.wbstudy)"));
+        if (name.isEmpty())
+            return;
+        try {
+            const std::filesystem::path dest(name.toStdWString());
+            if (fresh && std::filesystem::exists(dest))
+                throw std::invalid_argument("Choose a new file name for the study.");
+            auto* child = new MainWindow(dest);
+            child->setAttribute(Qt::WA_DeleteOnClose);
+            child->show();
+        } catch (const std::exception& e) {
+            set_status(QString::fromUtf8(e.what()));
+        }
+    };
+    connect(create, &QAction::triggered, this, [choose] { choose(true); });
+    connect(existing, &QAction::triggered, this, [choose] { choose(false); });
     resize(1440, 900);
     auto* central = new QWidget(this);
     setCentralWidget(central);
@@ -38,6 +67,7 @@ MainWindow::MainWindow(const std::filesystem::path& path, QWidget* parent)
     title->setObjectName("studyTitle");
     h->addWidget(title);
     auto* experiment = new QComboBox(header);
+    experiment_ = experiment;
     experiment->addItems({"Optical casting", "Water channel"});
     experiment->setObjectName("experimentSelector");
     experiment->setAccessibleName("Experiment");
@@ -94,6 +124,8 @@ MainWindow::MainWindow(const std::filesystem::path& path, QWidget* parent)
     add_panel(tr("Instruments"), instruments_);
     elasticity_ = new ElasticPanel(*study_, *left_, *right_, tools_);
     add_panel(tr("Elasticity"), elasticity_);
+    reports_ = new ReportPanel(*this, tools_);
+    add_panel(tr("Report"), reports_);
     const auto open = [this, experiment](int choice) {
         try {
             if (choice == 0) {
@@ -120,10 +152,38 @@ MainWindow::MainWindow(const std::filesystem::path& path, QWidget* parent)
     };
     QObject::connect(experiment, &QComboBox::currentIndexChanged, this, open);
     editor_->on_applied([this](const model::RunSpec& child) {
-        comparison_->open_pair(editor_->baseline(), child);
-        set_status("Development revision applied");
+        comparison_->open_pair(editor_->baseline(), child, true);
+        set_status("Revision paused at step 0 · inspect instruments or resume solver");
     });
-    open(0);
+    if (start_default) {
+        const auto archive = study_->reports();
+        if (!archive.empty()) {
+            try {
+                const auto saved = study_->report(archive.front());
+                if (!saved.observations.empty()) {
+                    reports_->open_observation(saved.id, saved.observations.front().id);
+                    return;
+                }
+            } catch (const std::exception& e) {
+                set_status(QString::fromUtf8(e.what()));
+                return;
+            }
+        }
+        const auto runs = study_->runs();
+        if (runs.size() >= 2) {
+            const auto first = study_->run(runs.front());
+            for (size_t i = 1; i < runs.size(); ++i) {
+                const auto next = study_->run(runs[i]);
+                if (next.model != first.model)
+                    continue;
+                show_report_context(first, next);
+                tools_->setCurrentWidget(editor_);
+                comparison_->open_pair(first, next);
+                return;
+            }
+        }
+        open(0);
+    }
 }
 MainWindow::~MainWindow() {
     // Destroy child panels, their VTK observers and workers while the session is still alive.
@@ -135,5 +195,26 @@ void MainWindow::add_panel(QString title, QWidget* panel) {
 }
 void MainWindow::set_status(QString message) {
     status_->setText(std::move(message));
+}
+void MainWindow::show_report_context(const model::RunSpec& baseline,
+                                     const model::RunSpec& development) {
+    const bool optical = baseline.model == model::ModelKind::optical_cast;
+    const QSignalBlocker block(experiment_);
+    experiment_->setCurrentIndex(optical ? 0 : 1);
+    if (optical &&
+        (editor_->baseline().id != baseline.id || editor_->development().id != development.id)) {
+        const int index = tools_->indexOf(editor_);
+        auto* replacement = new BatchEditor(baseline, development, tools_);
+        replacement->on_applied([this](const model::RunSpec& child) {
+            comparison_->open_pair(editor_->baseline(), child, true);
+            set_status("Revision paused at step 0 · inspect instruments or resume solver");
+        });
+        tools_->removeTab(index);
+        editor_->deleteLater();
+        editor_ = replacement;
+        tools_->insertTab(index, editor_, tr("Composition"));
+    }
+    editor_->setEnabled(optical);
+    tools_->setCurrentWidget(reports_);
 }
 } // namespace wb::ui

@@ -1,0 +1,5 @@
+[
+  {"check":1,"observed":"A second workbench process reopened the native-authored report and exported both exact views, the scientific plot and selected sample identically to the original window.","source":"planning/evidence/U07.md"},
+  {"check":2,"observed":"Deleting the actual baseline step 0 report pin identified the missing report/run/step in the diagnostic and preserved the previous views and sample. An invalid unrelated unpinned chunk did not prevent reopening the healthy observation.","source":"planning/evidence/U07.md"},
+  {"check":3,"observed":"The separate headless replay matched both full view records, plotted series, sample ID, bounds, units, mean of 1 and occupied volume of 0.000001 m³.","source":"planning/evidence/U07.md"}
+]
