@@ -1,0 +1,13 @@
+run,time_s,step,clear_input_kg,tagged_input_kg,occupied_volume_L,material_in_mold_kg,batch_tag_fraction,region,x_min_cm,x_max_cm,y_min_cm,y_max_cm,z_min_cm,z_max_cm,occupied_sample_cm3,sample_tag_fraction
+baseline,0,0,3,1,4,0,0.25,bottom,9,10,9,10,0,1,1,0
+development,0,0,1.6,2.4,4,0,0.6,bottom,9,10,9,10,0,1,1,1
+baseline,0,0,3,1,4,0,0.25,middle,9,10,9,10,4,5,1,1
+development,0,0,1.6,2.4,4,0,0.6,middle,9,10,9,10,4,5,1,1
+baseline,0,0,3,1,4,0,0.25,top,9,10,9,10,9,10,1,0
+development,0,0,1.6,2.4,4,0,0.6,top,9,10,9,10,9,10,1,1
+baseline,1,20,3,1,4,4,0.25,bottom,9,10,9,10,0,1,1,0.217016153354
+development,1,20,1.6,2.4,4,4,0.6,bottom,9,10,9,10,0,1,1,0.560736504177
+baseline,1,20,3,1,4,4,0.25,middle,9,10,9,10,4,5,1,0.285456985118
+development,1,20,1.6,2.4,4,4,0.6,middle,9,10,9,10,4,5,1,0.641950912228
+baseline,1,20,3,1,4,4,0.25,top,9,10,9,10,9,10,1,0.21268931117
+development,1,20,1.6,2.4,4,4,0.6,top,9,10,9,10,9,10,1,0.555863898461

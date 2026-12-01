@@ -2,11 +2,21 @@
 
 Materials Workbench is a C++20 desktop simulator for comparing two nonreactive casting experiments. Change the mass or ratio of two fictional optical media, inspect the cast at an accepted simulation step, and save a local observation with the exact pair of 3D views and plot points behind it. A separate water channel computes a moving free surface. A finite-element load frame solves small-strain elasticity on a reference bar or the occupied cells of a saved cast.
 
-The private Windows x64 release includes both applications, fixed reference cases, dependency notices and a checksum. [Download v0.1.0](https://github.com/juodoc/materials-workbench/releases/tag/v0.1.0) · [Clean installation results](planning/evidence/Z01.md)
+The Windows x64 release includes both applications, fixed reference cases, dependency notices and a checksum. [Download v0.1.0](https://github.com/juodoc/materials-workbench/releases/tag/v0.1.0) · [Clean installation results](planning/evidence/Z01.md)
+
+## One experiment I ran
+
+**What I changed.** I kept the charge at 4 kg and changed the ratio of clear to tagged optical medium from 3:1 to 2:3. That raised the tagged mass from 1.0 to 2.4 kg. Both runs used the same mold, mixing time and initial placement rule.
+
+**What I expected.** The two virtual media have equal density. I expected both casts to fill 4 L, with the tagged material making up 25% of the baseline cast and 60% of the development cast.
+
+**What I measured.** At the end of the one-second run, both molds held 4.00 kg and both casts occupied 4.00 L. The whole-cast tagged fractions were 25.0% and 60.0%.
+
+**What surprised me.** In the 60% cast, a 1 cm³ sample in the top layer measured **55.6%** tagged material. A sample of the same size from the same horizontal position near mid-height measured **64.2%**. Either sample alone could have made the batch look too lean or too rich. Recording where I sampled let me distinguish local variation from a change in the batch as a whole. [Paired measurements, coordinates and simulation times](planning/evidence/optical-ratio-comparison.csv)
 
 ## Open the Windows workbench
 
-Extract the private Windows x64 archive into a writable folder. Open **bin/workbench.exe**. A first launch starts the optical baseline and development pair. Use **File → New study** to choose a new study location and **File → Open study** to revisit an existing one. The desktop requires a Windows graphics driver that supports the bundled VTK OpenGL renderer.
+Extract the Windows x64 archive into a writable folder. Open **bin/workbench.exe**. A first launch starts the optical baseline and development pair. Use **File → New study** to choose a new study location and **File → Open study** to revisit an existing one. The desktop requires a Windows graphics driver that supports the bundled VTK OpenGL renderer.
 
 1. In **Composition**, change the component masses or switch to ratios and apply the development revision. A new revision starts paused at step 0. Use **Resume solver** when ready. The two viewports share a camera and section plane. Scrub the timeline or select a plot point to inspect its accepted step.
 2. In **Instruments**, choose a side and double-click a region of the cast. Use **Save region sample** to record its location, occupied volume, material revisions and full-precision reading. Pick another region to compare it with the batch mean. **Equipment inventory** follows each component through the vessel, transfer and mold. To diagnose a frozen reading, select **Development → Freeze** on a newly paused revision, resume the solver, and scrub to the end. Compare the physical mass and acquisition time with the displayed value.
