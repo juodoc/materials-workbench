@@ -1,0 +1,198 @@
+{
+  "source_revision": "1e8e37541623c6188e515f4df444066c5e236ea7",
+  "release_zip_sha256": "27362123a34894f3fa1ee269ef823ac044f2429efcc07a2764d1d9dfda532546",
+  "fixture_and_build_sha256": {
+    "performance_test.exe": "f1ced1d45645940315394eb0f7ee000cb1175147186758fe3c0fa68c3262f4df",
+    "before-q03.exe": "7f42688c1630e66f552318781439374a831a47e4668ec55dad7b8ddf10c54abe",
+    "pair-v1.wbstudy": "bb87e09af3f60052e451730a9a59abba3a8e4e573017011e18191bdd35d70bed",
+    "pair-128-v1.wbstudy": "9ede7de1fa718d68558a2209548858379c50548e4e711b57c9448d856f1db8bb",
+    "pair-256.wbstudy": "f3a2407a4a8241bc0ddbc7e7c046a7d88c2f96bc16b5c6f876accd533f9efc5f",
+    "native-sdk.lock": "ae7577c63e90bd75cb3f7e4409e19ffcd25ee63f2c8223b0106a7da8770975d4",
+    "manifest.json": "6805fae057dc01bbc0691101f0934d024d4d0e362bdc8ab02e74437e9bee7870",
+    "comparison_study.json": "2b26f44b112874d50fc57bc46811c34257a1f709b63a1390b43b00a64b75b55b"
+  },
+  "memory": {
+    "instrumented-before": {
+      "peak_working_bytes": 325369856,
+      "private_bytes": 445517824,
+      "dedicated_gpu_bytes": 126758912,
+      "samples": 151
+    },
+    "paired64-1": {
+      "peak_working_bytes": 451072000,
+      "private_bytes": 544432128,
+      "dedicated_gpu_bytes": 126717952,
+      "samples": 151
+    },
+    "paired64-2": {
+      "peak_working_bytes": 389472256,
+      "private_bytes": 498417664,
+      "dedicated_gpu_bytes": 126717952,
+      "samples": 146
+    },
+    "paired64-3": {
+      "peak_working_bytes": 389771264,
+      "private_bytes": 496144384,
+      "dedicated_gpu_bytes": 126717952,
+      "samples": 148
+    },
+    "scale128": {
+      "peak_working_bytes": 1297113088,
+      "private_bytes": 1583124480,
+      "dedicated_gpu_bytes": 131870720,
+      "samples": 55
+    },
+    "scale256": {
+      "peak_working_bytes": 9421287424,
+      "private_bytes": 10787770368,
+      "dedicated_gpu_bytes": 164540416,
+      "samples": 319
+    }
+  },
+  "end_to_end_cli": [
+    {
+      "elapsed_s": 0.4404958999948576,
+      "one_second_pair_per_wall_second": 2.270168689451307,
+      "summaries": [
+        {
+          "accepted_snapshots": 21,
+          "batch_revision": "optical-baseline-v1",
+          "build_fingerprint": "1e8e37541623c6188e515f4df444066c5e236ea7",
+          "inventory": [
+            {
+              "accounted_kg": 2.9999999999999982,
+              "initial_kg": 2.9999999999999987,
+              "material": "optical-clear-v1"
+            },
+            {
+              "accounted_kg": 1.0000000000000016,
+              "initial_kg": 1.0000000000000016,
+              "material": "optical-tag-v1"
+            }
+          ],
+          "model": "optical_cast",
+          "run_id": "baseline",
+          "step": 20,
+          "time_s": 1.0
+        },
+        {
+          "accepted_snapshots": 21,
+          "batch_revision": "optical-development-v1",
+          "build_fingerprint": "1e8e37541623c6188e515f4df444066c5e236ea7",
+          "inventory": [
+            {
+              "accounted_kg": 2.000000000000002,
+              "initial_kg": 2.0000000000000018,
+              "material": "optical-clear-v1"
+            },
+            {
+              "accounted_kg": 2.0000000000000053,
+              "initial_kg": 2.000000000000005,
+              "material": "optical-tag-v1"
+            }
+          ],
+          "model": "optical_cast",
+          "run_id": "development",
+          "step": 20,
+          "time_s": 1.0
+        }
+      ]
+    },
+    {
+      "elapsed_s": 0.38389709999319166,
+      "one_second_pair_per_wall_second": 2.6048646890474942,
+      "summaries": [
+        {
+          "accepted_snapshots": 21,
+          "batch_revision": "optical-baseline-v1",
+          "build_fingerprint": "1e8e37541623c6188e515f4df444066c5e236ea7",
+          "inventory": [
+            {
+              "accounted_kg": 2.9999999999999982,
+              "initial_kg": 2.9999999999999987,
+              "material": "optical-clear-v1"
+            },
+            {
+              "accounted_kg": 1.0000000000000016,
+              "initial_kg": 1.0000000000000016,
+              "material": "optical-tag-v1"
+            }
+          ],
+          "model": "optical_cast",
+          "run_id": "baseline",
+          "step": 20,
+          "time_s": 1.0
+        },
+        {
+          "accepted_snapshots": 21,
+          "batch_revision": "optical-development-v1",
+          "build_fingerprint": "1e8e37541623c6188e515f4df444066c5e236ea7",
+          "inventory": [
+            {
+              "accounted_kg": 2.000000000000002,
+              "initial_kg": 2.0000000000000018,
+              "material": "optical-clear-v1"
+            },
+            {
+              "accounted_kg": 2.0000000000000053,
+              "initial_kg": 2.000000000000005,
+              "material": "optical-tag-v1"
+            }
+          ],
+          "model": "optical_cast",
+          "run_id": "development",
+          "step": 20,
+          "time_s": 1.0
+        }
+      ]
+    },
+    {
+      "elapsed_s": 0.3926681000739336,
+      "one_second_pair_per_wall_second": 2.5466800073948326,
+      "summaries": [
+        {
+          "accepted_snapshots": 21,
+          "batch_revision": "optical-baseline-v1",
+          "build_fingerprint": "1e8e37541623c6188e515f4df444066c5e236ea7",
+          "inventory": [
+            {
+              "accounted_kg": 2.9999999999999982,
+              "initial_kg": 2.9999999999999987,
+              "material": "optical-clear-v1"
+            },
+            {
+              "accounted_kg": 1.0000000000000016,
+              "initial_kg": 1.0000000000000016,
+              "material": "optical-tag-v1"
+            }
+          ],
+          "model": "optical_cast",
+          "run_id": "baseline",
+          "step": 20,
+          "time_s": 1.0
+        },
+        {
+          "accepted_snapshots": 21,
+          "batch_revision": "optical-development-v1",
+          "build_fingerprint": "1e8e37541623c6188e515f4df444066c5e236ea7",
+          "inventory": [
+            {
+              "accounted_kg": 2.000000000000002,
+              "initial_kg": 2.0000000000000018,
+              "material": "optical-clear-v1"
+            },
+            {
+              "accounted_kg": 2.0000000000000053,
+              "initial_kg": 2.000000000000005,
+              "material": "optical-tag-v1"
+            }
+          ],
+          "model": "optical_cast",
+          "run_id": "development",
+          "step": 20,
+          "time_s": 1.0
+        }
+      ]
+    }
+  ]
+}

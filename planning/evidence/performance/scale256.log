@@ -1,0 +1,4 @@
+solver_throughput=61.799 steps=20 scientific_mesh=20x20x10 sim_s=1
+Qt=6.10.2 VTK=9.5.2 GPU=NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2 logical_client=1920x1080 dpr=1 viewport_a=816x694 viewport_b=816x694 swap_interval=1 scientific_and_display_mesh=256^3 measured=vtk_end_plus_glFinish
+paired_orbit count=600 p50_ms=1.7096 p95_ms=3.0109 max_ms=29.2237
+late_at_33ms=0 dropped_requests=0

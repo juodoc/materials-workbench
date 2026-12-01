@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Three 64³ trials measured completed paired frames, early and cache-hit seeks, solver throughput, per-step display lag, process and GPU memory. A separate 256³ orbit reached 9.42 GB peak working set.",
+    "source": "planning/evidence/Q03.md"
+  },
+  {
+    "check": 2,
+    "observed": "All original reference budgets passed in every trial. Worst p95 completed paired frame was 2.1663 ms, cached seek 208.677 ms, and minimum end-to-end packaged pair throughput 2.270×.",
+    "source": "planning/evidence/Q03.md"
+  },
+  {
+    "check": 3,
+    "observed": "At the same 30 paired keys, increasing bounded cache capacity eliminated 60 redundant rebuilds; cold and cached probe digests matched the pre-change measurement.",
+    "source": "planning/evidence/Q03.md"
+  }
+]

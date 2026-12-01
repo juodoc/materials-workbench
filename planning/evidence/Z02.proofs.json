@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "README claims cite the integrated qualification, independent comparisons, cross-process tests and real target-hardware timings. All reviewed local references resolved.",
+    "source": "planning/evidence/Z02.md"
+  },
+  {
+    "check": 2,
+    "observed": "The actual user journey and both executables were exercised from a freshly extracted package. The architecture, thumbnail and 150-path file map were checked against the implementation.",
+    "source": "planning/evidence/Z02.md"
+  },
+  {
+    "check": 3,
+    "observed": "GitHub reports PRIVATE, the tagged release and downloadable archive digest were confirmed, and the résumé entry uses implemented capabilities.",
+    "source": "planning/evidence/Z02.md"
+  }
+]

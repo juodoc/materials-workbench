@@ -1,0 +1,9 @@
+solver_throughput=67.0286 steps=20 scientific_mesh=20x20x10 sim_s=1
+Qt=6.10.2 VTK=9.5.2 GPU=NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2 logical_client=1920x1080 dpr=1 viewport_a=815x715 viewport_b=815x715 swap_interval=1 scientific_and_display_mesh=64^3 measured=vtk_end_plus_glFinish
+paired_orbit count=600 p50_ms=1.2414 p95_ms=1.7362 max_ms=3.8113
+late_at_33ms=0 dropped_requests=0
+seek_first count=30 p50_ms=181.315 p95_ms=214.592 max_ms=219.692
+cache_pass=0 hits=0 builds=60 evictions=30 resident_bytes=67108864 reference_probe_digest=9c9f999abece9740
+seek_repeated count=30 p50_ms=177.67 p95_ms=223.374 max_ms=231.849
+cache_pass=1 hits=0 builds=60 evictions=60 resident_bytes=67108864 reference_probe_digest=9c9f999abece9740
+accepted_to_render count=40 p50_ms=5.358 p95_ms=7.1514 max_ms=9.6891

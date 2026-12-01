@@ -1,0 +1,6 @@
+[
+ {"check":1,"observed":"Both installed executables on a new hosted Windows runner solved the real MFEM 4.10.0 297-DOF bar, giving -1.0000000000000198 and +1.0000000000004703 N. All 152 enumerated modules came from the installation or Windows.","source":"planning/evidence/Z01.md"},
+ {"check":2,"observed":"Fresh hosted GUI and CLI processes reopened the same named paired study, 21 accepted steps per run, the two complete views, plot series and unitless sample mean 1 over 1 cm³.","source":"planning/evidence/Z01.md"},
+ {"check":3,"observed":"Hosted artifact 15460949478 at revision 1e8e37541623c6188e515f4df444066c5e236ea7 matched its SHA-256 sidecar 27362123a34894f3fa1ee269ef823ac044f2429efcc07a2764d1d9dfda532546. Two independent installations verified all 222 declared file hashes, upstream notices, static build references and locked runtime dependencies.","source":"planning/evidence/Z01.md"},
+ {"check":4,"observed":"All three 64³ paired 1080p trials passed the existing 33 ms frame and 250 ms cached-seek thresholds. Worst trial p95 was 2.1663 ms for frame completion and 208.677 ms for cached seeking. Reference solver speed exceeded real time in every trial and cold/cached scientific digests matched.","source":"planning/evidence/Z01.md"}
+]

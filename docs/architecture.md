@@ -553,6 +553,8 @@ stateDiagram-v2
 
 ### Delivery, audit, and evidence files
 
+The package uses `.gitattributes` to preserve upstream license bytes and binary training voxels across checkouts. The performance archive records each paired render and seek, the memory samples, fixture hashes and the package identity. [Performance evidence](../planning/evidence/Q03.md) · [Release identity and installation](../planning/evidence/Z01.md)
+
 | Path or files | Contents and consumers |
 |---|---|
 | `apps/workbench/inventory_view.hpp`, `inventory_view.cpp` | InventoryView displays the vessel, in-transfer, mold and remainder mass of each component in a selected accepted snapshot. InstrumentPanel keeps the docked study and the independent equipment view on the same selected step. |

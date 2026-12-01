@@ -2,6 +2,8 @@
 
 Materials Workbench is a C++20 desktop simulator for comparing two nonreactive casting experiments. Change the mass or ratio of two fictional optical media, inspect the cast at an accepted simulation step, and save a local observation with the exact pair of 3D views and plot points behind it. A separate water channel computes a moving free surface. A finite-element load frame solves small-strain elasticity on a reference bar or the occupied cells of a saved cast.
 
+The private Windows x64 release includes both applications, fixed reference cases, dependency notices and a checksum. [Download v0.1.0](https://github.com/juodoc/materials-workbench/releases/tag/v0.1.0) · [Clean installation results](planning/evidence/Z01.md)
+
 ## Open the Windows workbench
 
 Extract the private Windows x64 archive into a writable folder. Open **bin/workbench.exe**. A first launch starts the optical baseline and development pair. Use **File → New study** to choose a new study location and **File → Open study** to revisit an existing one. The desktop requires a Windows graphics driver that supports the bundled VTK OpenGL renderer.
@@ -34,6 +36,10 @@ The optical scene contains a 4 kg baseline and a 4 kg development batch. At the 
 - The optical experiment uses prescribed circulation and passive transport. The cast supports occupied-volume, tracer, transmission and cavity measurements. The elastic solver uses explicitly assigned small-strain stiffness and boundary conditions. [Model and assumptions](docs/product_design.md) · [Integrated scientific checks](planning/evidence/Q04.md)
 - The water model has a measured empirical limit. Its nominal front reached 3 m in 1.087 s, versus approximately 1.266 s derived from the study’s reported pooled interval speeds. The model missed the preregistered error limits. Individual-release timing remained inconclusive. [Held-out water comparison](planning/evidence/L06.md)
 - In the NIST synthetic XCT phantom, the fixed pore rule reached Dice 0.760 and missed all 60 pores in the smallest diameter group. That result applies to this reconstruction and threshold. [Full-volume NIST comparison](planning/evidence/L05.md)
+
+## Interactive performance
+
+On the RTX 4060 Ti / Ryzen 7 5700X reference desktop, three 64³ trials at 1920 × 1080 measured paired native rendering at 1.60–2.17 ms p95 and cached seeking at 191–209 ms p95. Fresh packaged runs of the 20 × 20 × 10 optical pair, including execution and saving both histories, reached 2.27–2.60 simulated seconds per wall second. The separate fixed-section 256³ display run peaked at 9.42 GB working set. [Protocol, timings and memory](planning/evidence/Q03.md)
 
 ## Build and inspect the engineering work
 

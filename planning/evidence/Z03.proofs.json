@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "All 58 predecessor cards were verified. All 170 prior checks had a numbered observation and an existing nonempty evidence source. The board checker confirmed 150/150 product files, a current generated board and zero blocked cards. The fixed 64³ performance budgets passed, and the published scientific limits remain explicit.",
+    "source": "planning/evidence/Z03.md"
+  },
+  {
+    "check": 2,
+    "observed": "An independent clean-source native study reproduced the frozen scale (4 kg acquired at 0 s versus physical 0 kg at 1 s), saved a 1 cm³ sample with mean 0.37895767033850114, solved the +1 N bar and reopened the same file through the GUI. The before/after JSON was byte-identical. Fresh packaged CLI/GUI processes reproduced that observation and both documented fixture reports. The measured-water rerun matched all nominal rows and 24 sensitivity cases, including the 3 m arrival error of −0.17824522406 s.",
+    "source": "planning/evidence/Z03.md"
+  },
+  {
+    "check": 3,
+    "observed": "Private v0.1.0 targets 1e8e37541623c6188e515f4df444066c5e236ea7. The 60,031,268-byte delivered ZIP SHA-256 was 27362123a34894f3fa1ee269ef823ac044f2429efcc07a2764d1d9dfda532546. All 222 inventory digests matched both fresh extraction and the user-facing unpacked folder, including both executables, fixed cases, runtime files and 63 notices.",
+    "source": "planning/evidence/Z03.md"
+  }
+]
