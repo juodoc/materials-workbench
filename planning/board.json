@@ -1,0 +1,1548 @@
+{
+  "version": 1,
+  "title": "Workbench development board",
+  "promptRoot": "C:\\Users\\aronj\\Documents\\ChatGPT\\Ursa",
+  "productPage": "https://chatgpt.com/space/page_065aaa2ecc288191ada97f8d54c7a6d7",
+  "architecturePage": "https://chatgpt.com/space/page_15b61d90659c8191a780e34396c85897",
+  "stages": {
+    "A": [
+      "Accepted design and planning",
+      "Close against reviewed artifacts and an audited board. The design work here is separate from software implementation."
+    ],
+    "R": [
+      "Research and independent references",
+      "R01–R05 can run together. Integration researches tooling, Numerics studies MFEM, verification researchers can separately qualify physical data and analytical references, and Workbench defines profiling. Each researcher writes their own evidence note."
+    ],
+    "F": [
+      "Repository and build foundation",
+      "F01 can proceed alongside research at implementation kickoff. F02 and F03 can run together after their specific prerequisites. F04 integrates their outputs and owns CI changes."
+    ],
+    "M": [
+      "Model contracts and fixtures",
+      "After units and IDs, spatial/material contracts and batch revisions can proceed on disjoint files. Freeze shared public contracts before dependent modules compile against them."
+    ],
+    "D": [
+      "Storage and input data",
+      "Schema, record codecs and field chunks can be researched in parallel. They share persistence_test.cpp for implementation, so serialize that write or give a read-only reviewer independent corruption fixtures."
+    ],
+    "N": [
+      "Nonreactive experiments and instrumentation",
+      "Initial fields, inventory, virtual scale and the liquid fixture have separate write areas subject to their test paths. The tracer and flow owners agree on the accepted field contract before N05; the stepper integrates them at N07."
+    ],
+    "E": [
+      "Required MFEM elasticity backend",
+      "Run the backend investigation beside independent data research. After E01, a verifier owns the analytical checks. Close E03 only after the reference result and singular-case behavior are understood."
+    ],
+    "L": [
+      "Scientific measurements and validation",
+      "Sampling and optics share their test file and serialize when editing it. Comparison and reference-error work can proceed alongside them. Held-out physical validation waits for actual independent measurements."
+    ],
+    "S": [
+      "Sessions, evidence and command line",
+      "Design the bounded handoff while solver work runs. Resolve persistence and restart contracts before lifecycle integration. UI views may use approved fixtures while session integration proceeds."
+    ],
+    "U": [
+      "3D workbench and instruments",
+      "The viewport, cache, editor and report views can be researched concurrently. A shared desktop test or window file is an exclusive write area. Run the same pinned study against both application entry points."
+    ],
+    "Q": [
+      "System verification and performance",
+      "Reliability tests, target-machine profiling and external-data validation can run on the integrated revision when their files and measurement hardware are available. Keep benchmark runs isolated from competing profilers."
+    ],
+    "Z": [
+      "Packaging and final independent reproduction",
+      "Package after science, reliability and performance evidence exist. Draft the résumé entry from observed outcomes and perform the final clean-workspace audit last."
+    ]
+  },
+  "cards": [
+    {
+      "id": "A01",
+      "title": "Reconcile the product scope",
+      "owner": "Integration",
+      "kind": "design",
+      "depends": [],
+      "writes": [
+        "docs/product_design.md"
+      ],
+      "prompt": "Publish the reviewed product design locally, including the résumé purpose, nonreactive experiments, viscosity and required elasticity.",
+      "checks": [
+        "Compare the local design with the reviewed Page.",
+        "Confirm accepted features and accuracy limits appear together."
+      ],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Compared the reviewed design with the local product document, including approved instrumentation, viscosity and mandatory MFEM.",
+          "source": "planning/evidence/planning-audit.md"
+        },
+        {
+          "check": 2,
+          "observed": "Checked capability scope and the independent-validation plan in docs/product_design.md.",
+          "source": "planning/evidence/planning-audit.md"
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "Reconcile the file architecture",
+      "owner": "Integration",
+      "kind": "design",
+      "depends": [
+        "A01"
+      ],
+      "writes": [
+        "docs/architecture.md"
+      ],
+      "prompt": "Reconcile the 105-file inventory, ownership and dependency diagrams with the required elasticity adapter.",
+      "checks": [
+        "Match each tree leaf to one catalog entry.",
+        "Confirm both product entry points require elasticity."
+      ],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Matched all 105 planned product file leaves to catalog entries and board write paths.",
+          "source": "planning/evidence/planning-audit.md"
+        },
+        {
+          "check": 2,
+          "observed": "Checked the architecture target, adapter, packaging and mechanics-test entries for required MFEM.",
+          "source": "planning/evidence/planning-audit.md"
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "Publish and validate the internal board",
+      "owner": "Integration",
+      "kind": "design",
+      "depends": [
+        "A02"
+      ],
+      "writes": [
+        "AGENTS.md",
+        "planning/AGENTS.md",
+        "planning/board.json",
+        "planning/board.mjs",
+        "planning/board_state.mjs",
+        "planning/board_view.mjs",
+        "planning/board.test.mjs",
+        "docs/development_board.md",
+        "planning/evidence/planning-audit.md"
+      ],
+      "prompt": "Publish dependency-ordered prompts, role boundaries, per-check evidence, and a remaining-work register.",
+      "checks": [
+        "Verify a cycle-free graph with coverage of the planned files.",
+        "Exercise readiness, conflicts, proof requirements and progress on a disposable board."
+      ],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Validated all prerequisites, owners and all 105 product file assignments on the board.",
+          "source": "planning/evidence/planning-audit.md"
+        },
+        {
+          "check": 2,
+          "observed": "Ran the isolated board behavior checks for readiness, collisions, evidence, reopening and progress.",
+          "source": "planning/evidence/planning-audit.md"
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "Research the pinned toolchain",
+      "owner": "Integration",
+      "kind": "research",
+      "depends": [
+        "A03"
+      ],
+      "writes": [],
+      "prompt": "Check compiler, CMake, Qt, VTK and SQLite versions, licensing and Windows packaging against primary documentation. Give the build owner a reproducible candidate matrix.",
+      "checks": [
+        "Record versions, upstream references and compatibility evidence.",
+        "Identify a clean-machine test and unresolved risks."
+      ],
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:23:47.448Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Research MFEM integration and its test oracle",
+      "owner": "Numerics",
+      "kind": "research",
+      "depends": [
+        "A03"
+      ],
+      "writes": [],
+      "prompt": "Review the official MFEM elasticity example, build modes, license and reaction extraction for inert specimens. Hand the build owner a version proposal and hand verification an independent bar reference.",
+      "checks": [
+        "Record primary sources and the dependency profile.",
+        "Derive the 1 N bar reference with units and constraints.",
+        "Specify the expected diagnostic for a singular specimen."
+      ],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Resolved the v4.10 tag to its commit, read the upstream license, package export, CMake defaults and Example 2, and recorded the selected dependency profile.",
+          "source": "planning/evidence/R02.md"
+        },
+        {
+          "check": 2,
+          "observed": "Derived 1 N, 2 N on modulus doubling and 0.00005 J, and independently obtained the signed residual [-1,0,1] N for two axial elements.",
+          "source": "planning/evidence/R02.md"
+        },
+        {
+          "check": 3,
+          "observed": "Specified the disconnected unconstrained component, rigid-mode diagnostic, failure result and restored-constraint positive control.",
+          "source": "planning/evidence/R02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:23:47.542Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:27:19.726Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:27:21.194Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/R02.proofs.json"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Qualify external liquid-flow data",
+      "owner": "Verification",
+      "kind": "research",
+      "depends": [
+        "A03"
+      ],
+      "writes": [],
+      "prompt": "Locate a public or supplied benign liquid-flow dataset. Record geometry, density, viscosity, temperature, length/time calibration, uncertainty and access. Identify observed data gaps explicitly.",
+      "checks": [
+        "Document an obtainable source or a specific acquisition gap.",
+        "Predeclare independent held-out data and an error criterion before reviewing held-out results."
+      ],
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:23:47.629Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Design the numerical oracle register",
+      "owner": "Verification",
+      "kind": "research",
+      "depends": [
+        "A03"
+      ],
+      "writes": [],
+      "prompt": "Define independent oracles for mass, transport, optics, cavities, viscosity and elastic response. Separate arithmetic tolerance, discretization error and measurement uncertainty.",
+      "checks": [
+        "Each case has units, an expected quantity and a failure condition.",
+        "Specify independent time and space refinement.",
+        "Identify the NIST dataset's ground truth and limits."
+      ],
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:23:47.715Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Define target-machine performance measurements",
+      "owner": "Workbench",
+      "kind": "research",
+      "depends": [
+        "A03"
+      ],
+      "writes": [],
+      "prompt": "Choose a reference desktop and define a reproducible paired-view benchmark. Keep estimates and actual measurements distinct.",
+      "checks": [
+        "Record hardware, workload, warmup and sample count.",
+        "Define independent measures for solver speed, frame time, display lag, memory and cold/cached seeks."
+      ],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Recorded observed workstation, paired workload, 100-frame warmup, 600 presented frames over three repetitions, and 30 seek pairs.",
+          "source": "planning/evidence/R05.md"
+        },
+        {
+          "check": 2,
+          "observed": "Specified independent monotonic-time, resource and cache protocols with preliminary targets and recording requirements.",
+          "source": "planning/evidence/R05.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:23:47.800Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:27:22.617Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:27:23.647Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/R05.proofs.json"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "title": "Create and verify the private GitHub repository",
+      "owner": "Integration",
+      "kind": "setup",
+      "depends": [
+        "A03"
+      ],
+      "writes": [
+        "README.md",
+        ".gitignore"
+      ],
+      "prompt": "At implementation kickoff create or reuse the correct private repository, verify the remote and preserve existing files. Exclude generated studies and secrets.",
+      "checks": [
+        "Read back the repository identity and PRIVATE visibility.",
+        "Verify origin and intended initial tracked files after publishing."
+      ],
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:23:47.890Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "Configure the C++ targets and required dependencies",
+      "owner": "Integration",
+      "kind": "build",
+      "depends": [
+        "F01",
+        "R01",
+        "R02"
+      ],
+      "writes": [
+        "CMakeLists.txt",
+        "CMakePresets.json",
+        "vcpkg.json",
+        "lib/model/CMakeLists.txt",
+        "lib/simulation/CMakeLists.txt",
+        "lib/analysis/CMakeLists.txt",
+        "lib/storage/CMakeLists.txt",
+        "lib/session/CMakeLists.txt",
+        "apps/workbench/CMakeLists.txt",
+        "apps/runner/CMakeLists.txt",
+        "tests/CMakeLists.txt"
+      ],
+      "prompt": "Establish explicit targets and pinned headless and desktop presets. Require MFEM in both releases. Add implementation sources as their cards land.",
+      "checks": [
+        "Both presets configure with valid dependencies.",
+        "Missing MFEM yields a useful configure error.",
+        "Headless builds have no Qt/VTK dependency."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "F03",
+      "title": "Set first-party formatting and diagnostics",
+      "owner": "Integration",
+      "kind": "build",
+      "depends": [
+        "R01",
+        "F01"
+      ],
+      "writes": [
+        ".clang-format",
+        ".clang-tidy"
+      ],
+      "prompt": "Add maintainable C++20 formatting and static analysis rules scoped to first-party files.",
+      "checks": [
+        "A formatting violation fails and its correction passes.",
+        "Demonstrate a diagnostic on a first-party fixture without modifying a dependency."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "F04",
+      "title": "Set up CI and verification artifacts",
+      "owner": "Integration",
+      "kind": "build",
+      "depends": [
+        "F02",
+        "F03"
+      ],
+      "writes": [
+        ".github/workflows/ci.yml"
+      ],
+      "prompt": "Configure Windows and second-compiler builds, headless tests and separately identified desktop tests. Record build fingerprints and numerical logs.",
+      "checks": [
+        "A failing test fails the job with a retrievable log.",
+        "A clean run reports both build configurations.",
+        "External-data skips are distinguishable from passes."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "M01",
+      "title": "Implement units and identities",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "F02"
+      ],
+      "writes": [
+        "lib/model/include/wb/model/units.hpp",
+        "lib/model/include/wb/model/identity.hpp",
+        "tests/batch_test.cpp"
+      ],
+      "prompt": "Create typed physical quantities, explicit unit conversion, and durable run, step, sample and revision identities.",
+      "checks": [
+        "SI round trips preserve the quantity.",
+        "Incompatible units are rejected.",
+        "Equal step numbers in different runs have distinct evidence keys."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "M02",
+      "title": "Implement material and spatial records",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M01"
+      ],
+      "writes": [
+        "lib/model/include/wb/model/material.hpp",
+        "lib/model/include/wb/model/geometry.hpp"
+      ],
+      "prompt": "Define provenance, state, temperature and uncertainty for materials and the mapping between grid cells and world-space regions.",
+      "checks": [
+        "Measured and assigned values keep their distinct origins.",
+        "Center and boundary coordinates round-trip under documented rules.",
+        "All selected material properties retain their units and state."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "M03",
+      "title": "Implement immutable mass and ratio revisions",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M01"
+      ],
+      "writes": [
+        "lib/model/include/wb/model/batch.hpp",
+        "lib/model/src/batch.cpp",
+        "tests/batch_test.cpp"
+      ],
+      "prompt": "Compute batches from masses or ratios without display rounding and preserve parent revision on fork.",
+      "checks": [
+        "3 kg and 1 kg equal a 3-to-1 ratio at 4 kg.",
+        "Invalid, zero-total and nonfinite inputs are rejected.",
+        "A fork preserves the original."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "M04",
+      "title": "Freeze run specifications and compare revisions",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M02",
+        "M03"
+      ],
+      "writes": [
+        "lib/model/include/wb/model/run_spec.hpp",
+        "lib/model/src/run_spec.cpp",
+        "tests/batch_test.cpp"
+      ],
+      "prompt": "Bind each run to its material revisions, geometry, settings, seed and realized initial conditions. Implement field-level differences.",
+      "checks": [
+        "Detect invalid capacity and incompatible model inputs.",
+        "A paired run diff captures the deliberate change and dependent values.",
+        "Camera changes do not affect scientific inputs."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "M05",
+      "title": "Define snapshots, readings, references and bookmarks",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M02"
+      ],
+      "writes": [
+        "lib/model/include/wb/model/snapshot.hpp",
+        "lib/model/include/wb/model/instruments.hpp",
+        "lib/model/include/wb/model/study.hpp",
+        "lib/model/include/wb/model/reference_case.hpp"
+      ],
+      "prompt": "Define immutable accepted data, restart envelopes, acquisition times and full-resolution sample evidence keyed to both source steps.",
+      "checks": [
+        "A bookmark includes both views, plots, frames, camera and chosen sample.",
+        "Snapshot and restart schemas identify distinct data.",
+        "A frozen reading can retain an older acquisition time."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "M06",
+      "title": "Publish analytical and paired-study fixtures",
+      "owner": "Verification",
+      "kind": "build",
+      "depends": [
+        "M04",
+        "M05",
+        "R04"
+      ],
+      "writes": [
+        "cases/reference_cases.json",
+        "cases/comparison_study.json",
+        "cases/validation_format.md",
+        "cases/external_data.json"
+      ],
+      "prompt": "Encode independent fixture inputs, answers, paired scene definitions and the external measurement contract.",
+      "checks": [
+        "Cover mass, tracer, shear, optics, cavity and bar responses.",
+        "Record fixed seeds and expected sample regions for replay.",
+        "External references include source, units, role and integrity information."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "D01",
+      "title": "Implement study schema and migration",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "F02",
+        "M05"
+      ],
+      "writes": [
+        "lib/storage/src/schema.cpp",
+        "lib/storage/src/schema.hpp",
+        "tests/persistence_test.cpp"
+      ],
+      "prompt": "Define transactional schema creation, migration and stable foreign keys for studies and evidence.",
+      "checks": [
+        "Open new and supported old studies.",
+        "Reject unknown versions before writing.",
+        "A failed migration preserves the prior study."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "D02",
+      "title": "Encode manifests and evidence records",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M04",
+        "M05"
+      ],
+      "writes": [
+        "lib/storage/src/record_codec.cpp",
+        "lib/storage/src/record_codec.hpp",
+        "tests/persistence_test.cpp"
+      ],
+      "prompt": "Round-trip small records and paired bookmarks with explicit units, identities and versions.",
+      "checks": [
+        "Round-trip non-default units and coordinates.",
+        "Missing fields produce contextual errors.",
+        "Old fixtures decode with documented defaults."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "D03",
+      "title": "Implement checked binary field chunks",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M05"
+      ],
+      "writes": [
+        "lib/storage/src/field_chunks.cpp",
+        "lib/storage/src/field_chunks.hpp",
+        "tests/persistence_test.cpp"
+      ],
+      "prompt": "Encode full-precision fields and opaque restart payloads with bounds, shapes, types and checksums.",
+      "checks": [
+        "Round-trip a reference field bit-for-bit.",
+        "Reject truncation or checksum failure.",
+        "Refuse excessive lengths before allocating."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "D04",
+      "title": "Commit and retain exact scientific evidence",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "writes": [
+        "lib/storage/include/wb/storage/study_store.hpp",
+        "lib/storage/src/study_store.cpp",
+        "tests/persistence_test.cpp"
+      ],
+      "prompt": "Commit indexes with chunks, serialize writes and implement full-resolution evidence pins in SQLite.",
+      "checks": [
+        "An interrupted save leaves the last complete step readable.",
+        "Identical retries succeed and conflicting retries fail.",
+        "A pinned field survives preview eviction.",
+        "Readers never see a partially committed step."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "D05",
+      "title": "Read reference data and measurement series",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M06"
+      ],
+      "writes": [
+        "lib/storage/include/wb/storage/reference_io.hpp",
+        "lib/storage/src/reference_io.cpp",
+        "tests/persistence_test.cpp"
+      ],
+      "prompt": "Parse fixtures, masks and measured time series. Check integrity, units, geometry and alignment.",
+      "checks": [
+        "Tracked fixtures load with expected metadata.",
+        "Altered checksums or incompatible dimensions fail.",
+        "Missing external data reports a reason and never counts as a validation pass."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N01",
+      "title": "Create deterministic reference fields",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "writes": [
+        "lib/simulation/src/reference_fields.cpp",
+        "lib/simulation/src/reference_fields.hpp",
+        "tests/tracer_transfer_test.cpp"
+      ],
+      "prompt": "Create the prescribed, bounded reference fields and initial tracer fixtures from saved input and geometry.",
+      "checks": [
+        "Rebuilding a fixture twice reproduces the field on the reference build.",
+        "Initial tagged mass matches its declared value.",
+        "Saved placement changes the selected spatial region predictably."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N02",
+      "title": "Verify scalar transport and diffusion",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "N01"
+      ],
+      "writes": [
+        "lib/simulation/src/tracer_transport.cpp",
+        "lib/simulation/src/tracer_transport.hpp",
+        "tests/tracer_transfer_test.cpp"
+      ],
+      "prompt": "Implement the nonreactive scalar update and publish component inventory, bounds and refinement diagnostics.",
+      "checks": [
+        "A uniform field remains uniform.",
+        "Doubling diffusivity halves the half-decay time in the zero-flow cosine case within measured error.",
+        "Independently refine time and space and quantify artificial smoothing."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N03",
+      "title": "Implement transfer inventory and settled fill",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "writes": [
+        "lib/simulation/src/transfer.cpp",
+        "lib/simulation/src/transfer.hpp",
+        "tests/tracer_transfer_test.cpp"
+      ],
+      "prompt": "Track component mass across the closed reference scene, including partial occupancy, collected surplus and the source intervals for each deposited region.",
+      "checks": [
+        "Component-level balances close through partial and complete transfer.",
+        "Doubling single-material density at equal mass halves occupied volume when capacity permits.",
+        "An underfill and an enclosed prescribed cavity remain distinguishable."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N04",
+      "title": "Prototype the Newtonian test-cell solver",
+      "owner": "Numerics",
+      "kind": "spike",
+      "depends": [
+        "R04",
+        "M05"
+      ],
+      "writes": [
+        "lib/simulation/src/liquid_flow.cpp",
+        "lib/simulation/src/liquid_flow.hpp",
+        "tests/flow_test.cpp"
+      ],
+      "prompt": "Prototype the fixed benign single-liquid test cell and a plate-shear benchmark. Document model assumptions, numerical stability limits and quantities returned to the tracer.",
+      "checks": [
+        "With fixed gap and speed, doubling viscosity doubles steady wall shear within predeclared numerical tolerance.",
+        "An invalid viscosity is rejected.",
+        "Article or manual, method choice, and independent numerical results are recorded."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N05",
+      "title": "Connect the free surface and tracer in the test cell",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "N02",
+        "N04"
+      ],
+      "writes": [
+        "lib/simulation/src/liquid_flow.cpp",
+        "lib/simulation/src/liquid_flow.hpp",
+        "lib/simulation/src/tracer_transport.cpp",
+        "lib/simulation/src/tracer_transport.hpp",
+        "tests/flow_test.cpp"
+      ],
+      "prompt": "Use computed velocity to transport the inert tracer. Expose the time history of liquid front and arrival at marked positions. Record geometry and boundary conditions.",
+      "checks": [
+        "Paired cases differ only in assigned viscosity and dependent fields.",
+        "A constant tracer and liquid volume are preserved within documented tolerances.",
+        "Front observations retain physical units and common coordinates."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N06",
+      "title": "Implement virtual scale and fault history",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "M03",
+        "M05"
+      ],
+      "writes": [
+        "lib/simulation/include/wb/simulation/virtual_scale.hpp",
+        "lib/simulation/src/virtual_scale.cpp",
+        "tests/scale_test.cpp"
+      ],
+      "prompt": "Implement tare, gross reading, display rounding and acquisition times. Exercise a frozen reading independently of the known inventory.",
+      "checks": [
+        "A known reference mass reads within the display resolution.",
+        "Tare and net agree with the physical ledger.",
+        "A frozen reading keeps its old timestamp as mass changes and recovers on acquisition."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N07",
+      "title": "Publish complete accepted simulation steps",
+      "owner": "Numerics",
+      "kind": "integrate",
+      "depends": [
+        "N01",
+        "N02",
+        "N03",
+        "N05",
+        "N06"
+      ],
+      "writes": [
+        "lib/simulation/include/wb/simulation/run_stepper.hpp",
+        "lib/simulation/src/run_stepper.cpp",
+        "tests/session_test.cpp"
+      ],
+      "prompt": "Compose the numerical and instrument updates behind one stepper. Publish immutable accepted snapshots and surface errors before committing a bad step.",
+      "checks": [
+        "A rejected step publishes no partial state.",
+        "Snapshot fields and instrument records bind to the same accepted step or explicit acquisition time.",
+        "The caller can retain an older immutable step."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "N08",
+      "title": "Round-trip complete solver restart state",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "N07",
+        "D03"
+      ],
+      "writes": [
+        "lib/simulation/src/restart_codec.cpp",
+        "lib/simulation/src/restart_codec.hpp",
+        "lib/simulation/include/wb/simulation/run_stepper.hpp",
+        "lib/simulation/src/run_stepper.cpp",
+        "tests/session_test.cpp"
+      ],
+      "prompt": "Encode continuation state, inventory, instrument state, numerical history and random state. Restore only compatible snapshots.",
+      "checks": [
+        "Restored and uninterrupted reference runs meet the declared equivalence check.",
+        "Restart with a frozen scale preserves the acquisition time.",
+        "An incompatible restart refuses to mutate the worker."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "E01",
+      "title": "Integrate required MFEM connectivity",
+      "owner": "Numerics",
+      "kind": "spike",
+      "depends": [
+        "F02",
+        "R02",
+        "M05"
+      ],
+      "writes": [
+        "lib/analysis/include/wb/analysis/elastic_test.hpp",
+        "lib/analysis/src/elastic_test.cpp",
+        "tests/mechanics_test.cpp"
+      ],
+      "prompt": "Build the actual MFEM adapter for the virtual solid fixture. Map geometry, units, material parameters, constraints and reactions to the model layer.",
+      "checks": [
+        "Run an actual solver call in a headless test.",
+        "Verify support reaction sign and displacement units from the extracted result.",
+        "Confirm public model headers expose no MFEM types."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "E02",
+      "title": "Verify elastic forces, stiffness and constraints",
+      "owner": "Verification",
+      "kind": "verify",
+      "depends": [
+        "E01",
+        "M06"
+      ],
+      "writes": [
+        "tests/mechanics_test.cpp"
+      ],
+      "prompt": "Independently test the MFEM implementation using uniform, rigid-motion and under-constrained fixtures. Report observed errors and tolerances.",
+      "checks": [
+        "The reference bar produces 1 N and doubled modulus yields 2 N within predeclared error.",
+        "End reactions balance and rigid translation gives zero strain.",
+        "A singular specimen returns a meaningful diagnostic."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "E03",
+      "title": "Expose elastic specimens and numerical diagnostics",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "E02"
+      ],
+      "writes": [
+        "lib/analysis/include/wb/analysis/elastic_test.hpp",
+        "lib/analysis/src/elastic_test.cpp",
+        "tests/mechanics_test.cpp"
+      ],
+      "prompt": "Return solved displacement, reaction series and convergence diagnostics for the inert virtual solid. Distinguish stiffness from strength in the result metadata.",
+      "checks": [
+        "A known benign geometry change is distinguishable from a material change in its metadata.",
+        "Displacement magnification is absent from true numerical values.",
+        "Unsupported material data or failed solves are surfaced without producing a normal result."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "L01",
+      "title": "Implement bounded sampling and batch statistics",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "M05",
+        "M06"
+      ],
+      "writes": [
+        "lib/analysis/include/wb/analysis/sampling.hpp",
+        "lib/analysis/src/sampling.cpp",
+        "tests/sampling_inspection_test.cpp"
+      ],
+      "prompt": "Query immutable fields at a bounded world-space region. Record occupied support, units, revision, time, reading and whole-batch statistics.",
+      "checks": [
+        "Uniform regions agree with the batch mean.",
+        "Two equal regions at 0.10 and 0.40 give mean 0.25 and population spread 0.15.",
+        "Partial cells are weighted and empty selections return a reason."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "L02",
+      "title": "Measure cast cavities and optical transmission",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "M05",
+        "M06"
+      ],
+      "writes": [
+        "lib/analysis/include/wb/analysis/inspection.hpp",
+        "lib/analysis/src/inspection.cpp",
+        "tests/sampling_inspection_test.cpp"
+      ],
+      "prompt": "Measure enclosed cavities and absorption along a selected ray. Retain source mask, spacing and coordinates.",
+      "checks": [
+        "Recover the known sphere fraction under grid refinement.",
+        "Exterior air is excluded and alignment sensitivity is reported.",
+        "A slab at one attenuation length transmits about 36.79%, and swapped layers preserve the ray integral."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "L03",
+      "title": "Compare fields and summarize repeated runs",
+      "owner": "Numerics",
+      "kind": "build",
+      "depends": [
+        "M04",
+        "M05"
+      ],
+      "writes": [
+        "lib/analysis/include/wb/analysis/comparison.hpp",
+        "lib/analysis/src/comparison.cpp",
+        "tests/comparison_test.cpp"
+      ],
+      "prompt": "Implement valid comparison supports, time/event alignment, signed differences and repeat statistics for paired experiments.",
+      "checks": [
+        "Reject incompatible units or unregistered frames.",
+        "A missing value stays missing.",
+        "Hand-calculated differences and ensemble spread match.",
+        "Event alignment retains the real timestamps of both runs."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "L04",
+      "title": "Compare computed results with independent references",
+      "owner": "Verification",
+      "kind": "build",
+      "depends": [
+        "M06",
+        "D05"
+      ],
+      "writes": [
+        "lib/analysis/include/wb/analysis/verification.hpp",
+        "lib/analysis/src/verification.cpp",
+        "tests/flow_test.cpp"
+      ],
+      "prompt": "Compute errors at matched locations or times and refinement summaries, keeping measurement uncertainty separate from numerical error.",
+      "checks": [
+        "A manufactured exact series yields zero discrepancy.",
+        "A known offset gives the expected signed error and units.",
+        "A nonconverging sequence is flagged instead of receiving an invented convergence order."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "L05",
+      "title": "Benchmark cavity inspection against reference masks",
+      "owner": "Verification",
+      "kind": "verify",
+      "depends": [
+        "L02",
+        "L04",
+        "D05"
+      ],
+      "writes": [
+        "tests/sampling_inspection_test.cpp"
+      ],
+      "prompt": "Use NIST reference-mask data where available to evaluate an inspection rule frozen before evaluation. Distinguish validation of inspection from validation of defect formation.",
+      "checks": [
+        "Verify input file identity and alignment.",
+        "Record volume error, overlap and missed pores by size on designated held-out data.",
+        "Missing files block this benchmark claim; a skip cannot complete this card."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "L06",
+      "title": "Compare the liquid front with held-out observations",
+      "owner": "Verification",
+      "kind": "verify",
+      "depends": [
+        "R03",
+        "N05",
+        "L04"
+      ],
+      "writes": [
+        "tests/flow_test.cpp",
+        "cases/validation_format.md"
+      ],
+      "prompt": "Use the declared benign physical experiment and held-out observations to evaluate the front trajectory. Preserve data provenance and the limits of the comparison.",
+      "checks": [
+        "Use independent data with documented physical conditions and uncertainty.",
+        "Report front position and arrival time errors against the predeclared criteria.",
+        "Record pass/fail with supported range; a synthetic replay cannot substitute for measured validation."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "S01",
+      "title": "Bound the worker-to-view handoff",
+      "owner": "Core",
+      "kind": "build",
+      "depends": [
+        "M05"
+      ],
+      "writes": [
+        "lib/session/src/snapshot_mailbox.cpp",
+        "lib/session/src/snapshot_mailbox.hpp",
+        "tests/session_test.cpp"
+      ],
+      "prompt": "Build the bounded immutable preview mailbox. Keep scientific checkpoints and instrument events on a lossless path.",
+      "checks": [
+        "A slow consumer cannot grow the preview queue without bound.",
+        "Older retained snapshots stay valid.",
+        "Cancellation wakes a waiting consumer and releases ownership."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "S02",
+      "title": "Implement run lifecycle and cancellation",
+      "owner": "Core",
+      "kind": "integrate",
+      "depends": [
+        "N07",
+        "N08",
+        "S01",
+        "D04"
+      ],
+      "writes": [
+        "lib/session/include/wb/session/run_session.hpp",
+        "lib/session/src/run_session.cpp",
+        "tests/session_test.cpp"
+      ],
+      "prompt": "Coordinate the shared numerical worker, pause, resume, termination, fault commands and durable checkpoints. Report live and durable times separately.",
+      "checks": [
+        "A pause is acknowledged at an accepted boundary.",
+        "Cancellation retains the last complete durable step.",
+        "Two simultaneous runs cannot consume one another's commands.",
+        "Simulated disk failure leaves earlier results readable."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "S03",
+      "title": "Implement paired studies and traceable samples",
+      "owner": "Core",
+      "kind": "integrate",
+      "depends": [
+        "S02",
+        "L01",
+        "L03",
+        "D04"
+      ],
+      "writes": [
+        "lib/session/include/wb/session/study_session.hpp",
+        "lib/session/src/study_session.cpp",
+        "tests/evidence_replay_test.cpp"
+      ],
+      "prompt": "Fork a baseline, resolve the exact accepted step, capture a sample and pin its source fields transactionally.",
+      "checks": [
+        "An immutable baseline survives a development fork.",
+        "Sampling a live state restores the original units, coordinates, volume, timestep and material revision after closing the study.",
+        "An interpolated display selection snaps to an identified scientific step."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "S04",
+      "title": "Persist reports and restore scientific evidence",
+      "owner": "Core",
+      "kind": "integrate",
+      "depends": [
+        "S03",
+        "L02",
+        "E03"
+      ],
+      "writes": [
+        "lib/session/include/wb/session/study_session.hpp",
+        "lib/session/src/study_session.cpp",
+        "lib/storage/include/wb/storage/study_store.hpp",
+        "lib/storage/src/study_store.cpp",
+        "tests/evidence_replay_test.cpp"
+      ],
+      "prompt": "Create the reopenable report record, including evidence from both views, instrument traces, plots and an elastic result. Handle unavailable data explicitly.",
+      "checks": [
+        "Reopen an observation with the same field values, IDs, clip planes, camera and cursor.",
+        "Preview eviction does not change pinned evidence.",
+        "Failed or interrupted pinning cannot expose a half-saved report."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "S05",
+      "title": "Implement headless run, replay and verify entry points",
+      "owner": "Integration",
+      "kind": "integrate",
+      "depends": [
+        "S04",
+        "L04"
+      ],
+      "writes": [
+        "apps/runner/main.cpp",
+        "apps/runner/commands.cpp",
+        "apps/runner/commands.hpp",
+        "tests/cli_smoke.cmake"
+      ],
+      "prompt": "Wire the real runner to shared session, reference import and numerical checks. Emit named run IDs, summaries and usable exit statuses.",
+      "checks": [
+        "Run, save and replay a paired case from the process entry point.",
+        "Invalid input, failed verification and successful verification have distinguishable statuses.",
+        "Run an actual elastic verification from the packaged headless path."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "U01",
+      "title": "Build desktop shell and batch composition",
+      "owner": "Workbench",
+      "kind": "build",
+      "depends": [
+        "F02",
+        "M04",
+        "M05"
+      ],
+      "writes": [
+        "apps/workbench/main.cpp",
+        "apps/workbench/main_window.cpp",
+        "apps/workbench/main_window.hpp",
+        "apps/workbench/batch_editor.cpp",
+        "apps/workbench/batch_editor.hpp",
+        "tests/desktop_smoke_test.cpp"
+      ],
+      "prompt": "Build the Qt shell, workbench-first layout and mass/ratio editor. Use the model for validation. Integrate the live session when its interface lands.",
+      "checks": [
+        "The editor preserves stored values when switching representations.",
+        "Changing an invalid field gives its specific error.",
+        "A baseline and fork show the correct changed values."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "U02",
+      "title": "Build paired scientific viewports",
+      "owner": "Workbench",
+      "kind": "build",
+      "depends": [
+        "F02",
+        "M02",
+        "M05"
+      ],
+      "writes": [
+        "apps/workbench/scene_view.cpp",
+        "apps/workbench/scene_view.hpp",
+        "tests/desktop_smoke_test.cpp"
+      ],
+      "prompt": "Render structured fields in VTK. Implement section planes, bounded pick regions, synchronized cameras, common colors and displayed units.",
+      "checks": [
+        "Two views share world coordinates and color scale.",
+        "A known picked region returns the expected world bounds.",
+        "Camera and section operations leave scientific values unchanged."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "U03",
+      "title": "Bound display memory and preview resolution",
+      "owner": "Workbench",
+      "kind": "build",
+      "depends": [
+        "U02",
+        "S01",
+        "R05"
+      ],
+      "writes": [
+        "apps/workbench/display_cache.cpp",
+        "apps/workbench/display_cache.hpp",
+        "tests/performance_test.cpp"
+      ],
+      "prompt": "Cache preview buffers using run, step, field and resolution keys. Move plain-data preparation off the GUI thread and keep precise values available.",
+      "checks": [
+        "Memory stabilizes under repeated seeks and eviction.",
+        "Distinct runs and resolutions never collide.",
+        "The UI identifies coarse previews while scientific probes still read full precision."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "U04",
+      "title": "Connect live time, plots and replay",
+      "owner": "Workbench",
+      "kind": "integrate",
+      "depends": [
+        "U01",
+        "U02",
+        "U03",
+        "S03"
+      ],
+      "writes": [
+        "apps/workbench/comparison_panel.cpp",
+        "apps/workbench/comparison_panel.hpp",
+        "apps/workbench/main_window.cpp",
+        "apps/workbench/main_window.hpp",
+        "tests/desktop_smoke_test.cpp"
+      ],
+      "prompt": "Connect shared playheads, event alignment, live/durable time, source resolution and plot-to-view selection.",
+      "checks": [
+        "Clicking a plot restores the correct pair of scientific steps.",
+        "Simulation speed is distinct from frame rate and playback speed.",
+        "Different event times are labeled and synchronized camera events do not recurse."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "U05",
+      "title": "Wire instrument and sample controls",
+      "owner": "Workbench",
+      "kind": "integrate",
+      "depends": [
+        "U02",
+        "U04",
+        "S03",
+        "L02",
+        "N06"
+      ],
+      "writes": [
+        "apps/workbench/instrument_panel.cpp",
+        "apps/workbench/instrument_panel.hpp",
+        "tests/desktop_smoke_test.cpp"
+      ],
+      "prompt": "Add verified region selection, scale history, fault injection, and optical readouts. Display values, units, timestamps and validity.",
+      "checks": [
+        "A frozen scale retains its acquisition time while inventory changes.",
+        "The displayed sample and persisted sample match.",
+        "An empty region produces an explicit empty reading."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "U06",
+      "title": "Wire the virtual elastic load frame",
+      "owner": "Workbench",
+      "kind": "integrate",
+      "depends": [
+        "E03",
+        "S04",
+        "U05"
+      ],
+      "writes": [
+        "apps/workbench/instrument_panel.cpp",
+        "apps/workbench/instrument_panel.hpp",
+        "apps/workbench/scene_view.cpp",
+        "apps/workbench/scene_view.hpp",
+        "tests/desktop_smoke_test.cpp"
+      ],
+      "prompt": "Use the real MFEM result in the workbench. Show the force/displacement curve, stress-free rigid motion case and deformation magnification label.",
+      "checks": [
+        "The desktop reference bar reports the same force as the headless calculation.",
+        "Display magnification does not affect the curve or export.",
+        "Singular constraints yield a readable failure state."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "U07",
+      "title": "Implement report authoring and evidence navigation",
+      "owner": "Workbench",
+      "kind": "integrate",
+      "depends": [
+        "U04",
+        "U05",
+        "U06",
+        "S04"
+      ],
+      "writes": [
+        "apps/workbench/report_panel.cpp",
+        "apps/workbench/report_panel.hpp",
+        "apps/workbench/main_window.cpp",
+        "apps/workbench/main_window.hpp",
+        "tests/desktop_smoke_test.cpp"
+      ],
+      "prompt": "Save an observation, possible explanation and next check. Restore the originating sections, sample and plot through the native report link.",
+      "checks": [
+        "Reopen the observation in a fresh application process and compare both views and the selected sample.",
+        "A missing pin identifies which evidence cannot load.",
+        "The saved numeric values agree with the headless report."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "Q01",
+      "title": "Exercise recovery and concurrent use across layers",
+      "owner": "Verification",
+      "kind": "verify",
+      "depends": [
+        "S04",
+        "S05",
+        "U04"
+      ],
+      "writes": [
+        "tests/session_test.cpp",
+        "tests/persistence_test.cpp",
+        "tests/evidence_replay_test.cpp"
+      ],
+      "prompt": "Test two runs, cancellation at a save boundary, slow display, storage failure, retry and compatible restart via public entry points.",
+      "checks": [
+        "Verify integrity and scientific equivalence after restart.",
+        "Instrument events are not lost under preview backpressure.",
+        "Corrupt evidence remains localized and earlier accepted data stay available."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "Q02",
+      "title": "Verify repeatability and renderer independence",
+      "owner": "Verification",
+      "kind": "verify",
+      "depends": [
+        "S05",
+        "U07"
+      ],
+      "writes": [
+        "tests/comparison_test.cpp",
+        "tests/evidence_replay_test.cpp",
+        "tests/desktop_smoke_test.cpp"
+      ],
+      "prompt": "Run a saved pair twice on a pinned build, then compare controlled variation. Test different camera paths and display rates on the same data.",
+      "checks": [
+        "Repeated reference results match the agreed deterministic or tolerance contract.",
+        "Different recorded initial placements remain replayable.",
+        "Numeric results agree across GUI and CLI within documented tolerance."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "Q03",
+      "title": "Measure compute speed, memory and interaction latency",
+      "owner": "Workbench",
+      "kind": "verify",
+      "depends": [
+        "U07",
+        "R05",
+        "S05"
+      ],
+      "writes": [
+        "tests/performance_test.cpp"
+      ],
+      "prompt": "Measure the paired display and solver separately on the documented target hardware. Profile the limiting path and retain comparable before/after data.",
+      "checks": [
+        "Report p95 frame time, cold and cached seek, solver speed, display lag and peak memory.",
+        "Record actual outcomes against targets including misses.",
+        "Show that an improvement preserves correctness on a reference run."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "Q04",
+      "title": "Run the complete scientific verification matrix",
+      "owner": "Verification",
+      "kind": "verify",
+      "depends": [
+        "N08",
+        "E03",
+        "L05",
+        "L06",
+        "S05"
+      ],
+      "writes": [
+        "cases/reference_cases.json"
+      ],
+      "prompt": "Collect mass, tracer, viscosity, optical, cavity and elasticity evidence from the integrated build. Compare code verification and physical validation within their own stated limits.",
+      "checks": [
+        "Require real pass evidence for every mandatory model and both independent-data cards.",
+        "Record solver version, mesh/time settings, units, measured errors and unresolved discrepancies.",
+        "Re-run a deliberately perturbed case and detect the mismatch."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "Z01",
+      "title": "Package and smoke-test a clean installation",
+      "owner": "Integration",
+      "kind": "release",
+      "depends": [
+        "F04",
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04"
+      ],
+      "writes": [
+        "CMakePresets.json",
+        "CMakeLists.txt",
+        "vcpkg.json",
+        ".github/workflows/ci.yml"
+      ],
+      "prompt": "Package the private desktop and headless builds including the actual MFEM runtime and third-party notices. Exercise a clean installation with no developer paths.",
+      "checks": [
+        "Both entry points run their elasticity reference on a clean environment.",
+        "A saved paired study reopens after install and scientific values persist.",
+        "CI artifact identity, dependency versions and notices match the built release.",
+        "All agreed release budgets pass or documented revisions have been accepted before claiming the revised limits."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "Z02",
+      "title": "Finalize evidence and the résumé entry",
+      "owner": "Integration",
+      "kind": "release",
+      "depends": [
+        "Z01"
+      ],
+      "writes": [
+        "README.md",
+        "docs/product_design.md",
+        "docs/architecture.md"
+      ],
+      "prompt": "Document measured capabilities, limitations and the private release reference. Draft a concise résumé project entry using only demonstrated results.",
+      "checks": [
+        "Every published numerical or performance statement points to test evidence and scope.",
+        "The architecture and quick-start match the actual release.",
+        "The résumé text describes implemented work; project visibility stays private."
+      ],
+      "state": "queued",
+      "evidence": []
+    },
+    {
+      "id": "Z03",
+      "title": "Audit final delivery and close the board",
+      "owner": "Verification",
+      "kind": "audit",
+      "depends": [
+        "Z02"
+      ],
+      "writes": [],
+      "prompt": "From a clean workspace follow the documented startup, run, sample, fault, elastic test and evidence-reopen workflows. Reconcile every card and remaining claim with evidence.",
+      "checks": [
+        "All mandatory cards and checks have accepted evidence and no open release blockers.",
+        "Independently reproduce one complete GUI/CLI paired study and a physical-validation result from the retained data.",
+        "Record release revision and a final inventory of delivered artifacts."
+      ],
+      "state": "queued",
+      "evidence": []
+    }
+  ]
+}

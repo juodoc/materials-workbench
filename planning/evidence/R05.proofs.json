@@ -1,0 +1,12 @@
+[
+  {
+    "check": 1,
+    "observed": "Recorded observed workstation, paired workload, 100-frame warmup, 600 presented frames over three repetitions, and 30 seek pairs.",
+    "source": "planning/evidence/R05.md"
+  },
+  {
+    "check": 2,
+    "observed": "Specified independent monotonic-time, resource and cache protocols with preliminary targets and recording requirements.",
+    "source": "planning/evidence/R05.md"
+  }
+]

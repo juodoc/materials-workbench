@@ -1,0 +1,24 @@
+# Local builds and dependency installations
+/build*/
+/out/
+/vcpkg_installed/
+/.vs/
+/CMakeUserPresets.json
+/compile_commands.json
+# Studies, caches and large local measurement sets
+*.wbstudy
+*.wbstudy-wal
+*.wbstudy-shm
+/data-local/
+/downloads/
+/artifacts/
+/testing-output/
+# Temporary planning records and machine credentials
+/planning/board.json.lock
+/planning/*.tmp
+.env
+.env.*
+*.pem
+*.pfx
+*.user
+*.suo

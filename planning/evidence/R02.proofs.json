@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Resolved the v4.10 tag to its commit, read the upstream license, package export, CMake defaults and Example 2, and recorded the selected dependency profile.",
+    "source": "planning/evidence/R02.md"
+  },
+  {
+    "check": 2,
+    "observed": "Derived 1 N, 2 N on modulus doubling and 0.00005 J, and independently obtained the signed residual [-1,0,1] N for two axial elements.",
+    "source": "planning/evidence/R02.md"
+  },
+  {
+    "check": 3,
+    "observed": "Specified the disconnected unconstrained component, rigid-mode diagnostic, failure result and restored-constraint positive control.",
+    "source": "planning/evidence/R02.md"
+  }
+]
