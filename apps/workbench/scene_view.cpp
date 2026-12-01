@@ -231,6 +231,9 @@ struct SceneView::Impl {
     vtkNew<vtkDataSetMapper> mapper;
     vtkNew<vtkActor> actor, outline;
     vtkNew<vtkPolyDataMapper> outline_mapper;
+    vtkNew<vtkActor> sample_outline;
+    vtkNew<vtkPolyDataMapper> sample_mapper;
+    std::optional<StepKey> sample_source;
     vtkNew<vtkThreshold> occupied;
     vtkNew<vtkCutter> cutter;
     vtkNew<vtkPlane> plane;
@@ -360,6 +363,12 @@ struct SceneView::Impl {
         outline->GetProperty()->SetOpacity(0.45);
         renderer->AddActor(actor);
         renderer->AddActor(outline);
+        sample_outline->SetMapper(sample_mapper);
+        sample_outline->PickableOff();
+        sample_outline->GetProperty()->SetColor(1., 0.48, 0.13);
+        sample_outline->GetProperty()->SetLineWidth(3.);
+        sample_outline->VisibilityOff();
+        renderer->AddActor(sample_outline);
         actor->VisibilityOff();
         outline->VisibilityOff();
         picker->PickFromListOn();
@@ -533,6 +542,7 @@ void SceneView::apply_snapshot(AcceptedSnapshot snapshot, PreviewHandle preview)
         impl_->outline_mapper->SetInputData(grid_edges(snapshot->grid));
     impl_->occupied->SetInputData(image);
     impl_->data = std::move(snapshot);
+    impl_->sample_outline->SetVisibility(impl_->sample_source == impl_->data->key);
     impl_->preview = std::move(preview);
     impl_->resolution->setVisible(static_cast<bool>(impl_->preview));
     const auto shape_name = [](const CellIndex& s) {
@@ -623,6 +633,27 @@ std::optional<SampleRegion> SceneView::region_at(Vec3 world, std::size_t radius)
 }
 void SceneView::on_pick(PickHandler handler) {
     impl_->handler = std::move(handler);
+}
+void SceneView::mark_region(const StepKey& key, const SampleRegion& region) {
+    const auto d = snapshot();
+    if (!d || d->key != key || d->grid.id != region.frame) {
+        clear_region();
+        return;
+    }
+    region.validate();
+    Vec3 extent{};
+    for (size_t a = 0; a < 3; ++a)
+        extent[a] = region.upper[a] - region.lower[a];
+    GridGeometry box{region.frame, {1, 1, 1}, extent, d->grid.world(region.lower), d->grid.axes};
+    impl_->sample_mapper->SetInputData(grid_edges(box));
+    impl_->sample_source = key;
+    impl_->sample_outline->VisibilityOn();
+    impl_->draw();
+}
+void SceneView::clear_region() {
+    impl_->sample_source.reset();
+    impl_->sample_outline->VisibilityOff();
+    impl_->draw();
 }
 QString SceneView::displayed_unit() const {
     return QString::fromStdString(std::string(field_unit(impl_->field)));

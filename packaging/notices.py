@@ -1,7 +1,9 @@
 """Preserve the upstream authors' notices and source identities for the distributed code."""
 import hashlib
 from pathlib import Path
+import re
 import shutil
+import subprocess
 
 
 # These upstream files are shipped with the packager. Hashes are of upstream LF text.
@@ -21,6 +23,47 @@ COMPILED = {
     "nlohmann_json": {"version": "3.12.0", "linkage": "header-only",
                       "source": "https://github.com/nlohmann/json", "revision": "55f93686c01528224f448c19128836e7df245f72"},
 }
+
+def compiled_inputs(cache, build, sdk):
+    """Identify the static library and header tree selected by this CMake build."""
+    def config_dir(key):
+        match = re.search(rf"^{key}:PATH=(.+)$", cache, re.MULTILINE)
+        return Path(match.group(1)) if match else Path()
+
+    mfem = config_dir("MFEM_DIR")
+    version = (mfem / "MFEMConfigVersion.cmake").read_text()
+    flags = (mfem / "MFEMConfig.cmake").read_text()
+    targets = (mfem / "MFEMTargets.cmake").read_text()
+    if ('set(PACKAGE_VERSION "4.10.0")' not in version or "set(MFEM_USE_DOUBLE ON)" not in flags
+            or "set(MFEM_USE_MPI OFF)" not in flags or "add_library(mfem STATIC IMPORTED)" not in targets):
+        raise ValueError("The release requires the pinned serial, binary64 static MFEM configuration")
+    location = re.search(r'IMPORTED_LOCATION_RELEASE "\$\{_IMPORT_PREFIX\}/([^"]+)"',
+                         (mfem / "MFEMTargets-release.cmake").read_text())
+    if not location:
+        raise ValueError("Missing compiled MFEM archive in its release target configuration")
+    library = mfem.parents[2] / location.group(1)
+    with library.open("rb") as f:
+        lib_digest = hashlib.file_digest(f, "sha256").hexdigest()
+    json_config = config_dir("nlohmann_json_DIR")
+    if json_config.is_dir() and (json_config / "nlohmann_jsonConfigVersion.cmake").is_file():
+        version = (json_config / "nlohmann_jsonConfigVersion.cmake").read_text()
+        if 'set(PACKAGE_VERSION "3.12.0")' not in version:
+            raise ValueError("The release requires nlohmann/json 3.12.0")
+        include = next(parent / "include/nlohmann" for parent in json_config.parents
+                       if (parent / "include/nlohmann/json.hpp").is_file())
+    else:
+        checkout = build / "_deps/nlohmann_json-src"
+        revision = subprocess.check_output(["git", "-C", checkout, "rev-parse", "HEAD"], text=True).strip()
+        if revision != COMPILED["nlohmann_json"]["revision"]:
+            raise ValueError("Unexpected fetched header-only source revision")
+        include = checkout / "include/nlohmann"
+    tree = hashlib.sha256()
+    for header in sorted(include.rglob("*.hpp")):
+        tree.update(header.relative_to(include).as_posix().encode() + b"\0")
+        tree.update(hashlib.sha256(header.read_bytes()).digest())
+    return {"mfem": {"static_library_sha256": lib_digest, "precision": "binary64", "parallel": False},
+            "nlohmann_json": {"header_tree_sha256": tree.hexdigest(),
+                              "supplied_by_locked_sdk": include.is_relative_to(sdk)}}
 
 
 def collect(records, sdk, root):

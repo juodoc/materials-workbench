@@ -259,6 +259,7 @@ workbench/
 │   └── worker_lifecycle_test.cpp
 ├── .clang-format
 ├── .clang-tidy
+├── .gitattributes
 ├── .gitignore
 ├── AGENTS.md
 ├── CMakeLists.txt
@@ -411,8 +412,8 @@ Root `apps/runner/`. The command-line executable supports unattended experiments
 |---|---|---|
 | `CMakeLists.txt` | workbench_runner | Builds the console executable against the shared session, model, storage and verification APIs it calls. Used in CI and benchmark runs. |
 | `main.cpp` | main | Parses arguments, selects run, replay or verify, and maps completion, invalid input, and benchmark failure to documented exit codes. |
-| `commands.hpp` | run_study, replay_study, verify_case | Declares the three CLI entry points and their input/output contracts. |
-| `commands.cpp` | run_study, replay_study, verify_case | Loads a frozen run or reference fixture, invokes the same session as the GUI, and writes numerical summaries plus run IDs. Verification uses the analysis comparison functions. |
+| `commands.hpp` | run_study, run_water, replay_study, verify_case | Declares the four CLI entry points and their input/output contracts. |
+| `commands.cpp` | run_study, run_water, replay_study, verify_case | Loads a frozen run or reference fixture, invokes the same session as the GUI, and writes numerical summaries plus run IDs. Verification uses the analysis comparison functions. |
 
 ### Reference cases and external data
 

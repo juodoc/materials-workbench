@@ -72,6 +72,12 @@ struct InstrumentPanel::Impl {
         return views.at(side->currentIndex())->snapshot();
     }
     void show_sample() {
+        for (auto* view : views) {
+            if (selected)
+                view->mark_region(selected->source, selected->region);
+            else
+                view->clear_region();
+        }
         if (!selected) {
             sample->setText("No sample saved in this view.");
             return;
@@ -310,6 +316,8 @@ void InstrumentPanel::select_region(const StepKey& k, const SampleRegion& r) {
         }
         p.selected_source = k;
         p.region = p.radius->value() ? p.cell_region(data->grid) : r;
+        for (auto* view : p.views)
+            view->mark_region(k, *p.region);
         p.feedback->setText("Region selected. Save to retain its measurement.");
         return;
     }

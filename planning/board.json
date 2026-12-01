@@ -3333,7 +3333,8 @@
         "README.md",
         "docs/product_design.md",
         "docs/architecture.md",
-        "docs/images/optical-comparison.png"
+        "docs/images/optical-comparison.png",
+        ".gitattributes"
       ],
       "prompt": "Document measured capabilities, limitations and the private release reference. Draft a concise résumé project entry using only demonstrated results.",
       "checks": [

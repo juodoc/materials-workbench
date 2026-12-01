@@ -279,6 +279,8 @@ struct ComparisonPanel::Impl {
                         else
                             s.worker->resume();
                     }
+                if (status)
+                    status(pause ? "Solver paused at an accepted step" : "Solver resumed");
             });
         });
         QObject::connect(slider, &QSlider::valueChanged, owner, [this](int v) {

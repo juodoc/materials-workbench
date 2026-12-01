@@ -1,10 +1,21 @@
 # C++ Mixing and Casting Workbench Design
 
-**Engineering design draft · November 30, 2026**
+**Engineering design and implemented model scope**
 
 This personal C++ simulation project is intended for a résumé entry. Its engineering contribution is a reproducible, instrumented comparison of virtual materials at industrial visual scale. A run starts with material selection and component weights, continues through mixing and transfer into a mold, and ends with measurements on the cast. Synchronized 3D views, instruments, and plots are the main interface. The mill workshop is a separate project.
 
 The material library represents fictional, nonreactive casting media. The quantitative claims concern component inventory, the motion of a nonreactive reference liquid, tracer distribution, occupied volume, optical transmission, and the elastic response of a virtual specimen. The application has no model for energetic reactions or propulsion performance. Vessel dimensions have physical units. Agreement with a small reference experiment establishes accuracy only for the quantity and conditions actually measured.
+
+## What each implemented property changes
+
+| Property | Where it enters the calculation | What a user can measure |
+|---|---|---|
+| Density | The optical inventory converts component mass to occupied volume. The fixed reference pair has equal densities. The Newtonian water fixture uses density when converting dynamic to kinematic viscosity. | The optical pair isolates composition at constant total mass and volume. The equipment view and saved samples identify the mass and occupied volume backing each reading. [Inventory checks](../planning/evidence/N03.md) |
+| Diffusivity | The optical transport operator advances a passive concentration field on the recorded grid under prescribed circulation. | The field, its spread and local samples evolve with time. Dedicated numerical cases check mixing and transport independently of the rendering. [Tracer checks](../planning/evidence/N02.md) |
+| Dynamic viscosity | The separate water fixture uses the assigned constant viscosity in its liquid-flow calculation. | Compare front histories and station arrivals. The numerical shear case passed its analytical check. The held-out release missed the agreed empirical limits. [Shear test](../planning/evidence/N04.md) · [Water measurement comparison](../planning/evidence/L06.md) |
+| Young’s modulus and Poisson ratio | The MFEM backend solves the specified small-strain boundary-value problem on the occupied specimen. It records the material revision, support, displacement and source step. | Signed reaction, axial stiffness, strain energy and the displayed deformation. Rigid translation and detached components have separate checks. [Mechanics cases](../planning/evidence/E03.md) · [Desktop load frame](../planning/evidence/U06.md) |
+
+The remaining sections preserve the design rationale. Measured capability and its limits are recorded per check on the [development board](development_board.md) and in the [integrated verification results](../planning/evidence/Q04.md).
 
 ## Comparing a production baseline with a development run
 

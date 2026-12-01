@@ -144,7 +144,7 @@ MainWindow::MainWindow(const std::filesystem::path& path, QWidget* parent, bool 
                 };
                 comparison_->open_pair(water("water-baseline", .001),
                                        water("water-development", .003));
-                set_status("Water channel · assigned 1 / 3 mPa·s");
+                set_status("Water channel · assigned 1 / 3 mPa·s · held-out arrival target missed");
             }
         } catch (const std::exception& e) {
             set_status(QString::fromUtf8(e.what()));

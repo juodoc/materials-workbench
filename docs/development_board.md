@@ -1715,8 +1715,8 @@ Stage exit: all cards in this group have verified acceptance evidence.
     Assignment: Document measured capabilities, limitations and the private release reference. Draft
     a concise résumé project entry using only demonstrated results.
     Write scope: README.md, docs/product_design.md, docs/architecture.md,
-    docs/images/optical-comparison.png. Record evidence in planning/evidence/Z02.md. Any shared
-    registration change belongs with Integration.
+    docs/images/optical-comparison.png, .gitattributes. Record evidence in planning/evidence/Z02.md.
+    Any shared registration change belongs with Integration.
     Acceptance checks:
     1. Every published numerical or performance statement points to test evidence and scope.
     2. The architecture and quick-start match the actual release.

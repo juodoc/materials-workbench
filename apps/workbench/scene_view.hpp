@@ -34,6 +34,8 @@ class SceneView final : public QWidget {
                                                                std::size_t radius = 0) const;
     using PickHandler = std::function<void(const model::StepKey&, const model::SampleRegion&)>;
     void on_pick(PickHandler handler);
+    void mark_region(const model::StepKey&, const model::SampleRegion&);
+    void clear_region();
     [[nodiscard]] QString displayed_unit() const;
 
   private:

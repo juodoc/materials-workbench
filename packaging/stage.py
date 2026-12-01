@@ -7,7 +7,7 @@ import shutil
 import tempfile
 import zipfile
 
-from notices import collect
+from notices import collect, compiled_inputs
 from runtime import copy_runtime, sha256
 
 
@@ -67,6 +67,8 @@ def main():
         for name in ("reference_cases.json", "comparison_study.json"):
             shutil.copyfile(root / "cases" / name, source / "cases" / name)
         deps = collect(providers, sdk, source / "notices")
+        for name, details in compiled_inputs(cache, build, sdk).items():
+            deps[name].update(details)
         write_json(source / "dependencies.json", deps)
         write_json(source / "runtime.json", {"binaries": runtime, "windows_imports": windows})
         shutil.copyfile(lock, source / "native-sdk.lock")

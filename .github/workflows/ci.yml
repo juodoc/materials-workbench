@@ -139,6 +139,9 @@ jobs:
     name: Clean Windows installation
     runs-on: windows-2022
     needs: build
+    # The external installation has independent evidence even if the Linux diagnostics fail.
+    # A missing Windows artifact still fails the download step and the whole workflow.
+    if: ${{ !cancelled() }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
