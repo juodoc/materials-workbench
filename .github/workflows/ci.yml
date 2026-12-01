@@ -1,0 +1,120 @@
+name: Workbench CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      exercise_failure:
+        description: Exercise the Linux failed-test and artifact path
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  MFEM_REV: d964264cdb9a13e94a201b6c236c7721e0c8765f
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows MSVC desktop
+            os: windows-2022
+            preset: desktop
+          - name: Linux Clang headless
+            os: ubuntu-24.04
+            preset: headless
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Select Windows MSVC x64
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+        with:
+          arch: x64
+      - name: Select Linux Clang 18
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y clang-18 clang-format-18 clang-tidy-18 libsqlite3-dev
+          clang++-18 --version
+          echo "CC=clang-18" >> "$GITHUB_ENV"
+          echo "CXX=clang++-18" >> "$GITHUB_ENV"
+          dpkg-query -W libsqlite3-dev
+      - name: Identify the compiler and dependency prefix
+        id: paths
+        run: |
+          $prefix = Join-Path $env:RUNNER_TEMP wb-mfem
+          "mfem=$prefix" >> $env:GITHUB_OUTPUT
+          $compiler = if ($IsWindows) { $env:VCToolsVersion } else { clang++-18 -dumpversion }
+          "compiler=$compiler" >> $env:GITHUB_OUTPUT
+          "CMAKE_PREFIX_PATH=$prefix" >> $env:GITHUB_ENV
+      - name: Restore serial double-precision MFEM
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: mfem-cache
+        with:
+          path: ${{ steps.paths.outputs.mfem }}
+          key: mfem-static-exceptions-v1-${{ matrix.os }}-${{ runner.arch }}-${{ steps.paths.outputs.compiler }}-${{ env.MFEM_REV }}
+      - name: Build pinned MFEM
+        if: steps.mfem-cache.outputs.cache-hit != 'true'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $src = Join-Path $env:RUNNER_TEMP mfem-src
+          $build = Join-Path $env:RUNNER_TEMP mfem-build
+          git init -q $src
+          git -C $src fetch --quiet --depth=1 https://github.com/mfem/mfem.git $env:MFEM_REV
+          git -C $src checkout -q --detach FETCH_HEAD
+          if ((git -C $src rev-parse HEAD) -ne $env:MFEM_REV) { throw 'Unexpected MFEM revision.' }
+          cmake -S $src -B $build -G Ninja '-DCMAKE_BUILD_TYPE=Release' "-DCMAKE_INSTALL_PREFIX=$env:CMAKE_PREFIX_PATH" '-DBUILD_SHARED_LIBS=OFF' '-DMFEM_PRECISION=double' '-DMFEM_USE_EXCEPTIONS=ON' '-DMFEM_USE_MPI=OFF' '-DMFEM_USE_METIS=OFF' '-DMFEM_ENABLE_TESTING=OFF' '-DMFEM_ENABLE_EXAMPLES=OFF' '-DMFEM_ENABLE_MINIAPPS=OFF'
+          cmake --build $build --target install --parallel 2
+      - name: Install the locked Windows Qt, VTK and SQLite SDK
+        if: runner.os == 'Windows'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $mamba = Join-Path $env:RUNNER_TEMP micromamba.exe
+          Invoke-WebRequest https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-0/micromamba-win-64.exe -OutFile $mamba
+          if ((Get-FileHash $mamba).Hash -ne 'f8b4284bd4eb1134122eaf93b3ea6c7be567e596de5829e1a6f478e34e41974a') { throw 'Micromamba SHA-256 mismatch.' }
+          $sdk = Join-Path $env:RUNNER_TEMP wb-sdk
+          $env:MAMBA_ROOT_PREFIX = Join-Path $env:RUNNER_TEMP wb-mamba
+          & $mamba create --no-rc --yes --prefix $sdk --file cmake/locks/win-64.explicit.txt
+          "CMAKE_PREFIX_PATH=$env:CMAKE_PREFIX_PATH;$sdk/Library" >> $env:GITHUB_ENV
+          "$sdk/Library/bin" >> $env:GITHUB_PATH
+          "QT_QPA_PLATFORM=offscreen" >> $env:GITHUB_ENV
+          "QT_PLUGIN_PATH=$sdk/Library/lib/qt6/plugins" >> $env:GITHUB_ENV
+      - name: Configure, build and run labeled tests
+        env:
+          PRESET: ${{ matrix.preset }}
+          EXERCISE_FAILURE: ${{ inputs.exercise_failure && runner.os == 'Linux' }}
+        run: |
+          ./.github/ci/run-tests.ps1 -Preset $env:PRESET -ExerciseFailure:($env:EXERCISE_FAILURE -eq 'true')
+      - name: Check first-party C++ formatting and headless diagnostics
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          git ls-files -z -- ':(glob)lib/**/*.cpp' ':(glob)lib/**/*.hpp' ':(glob)apps/**/*.cpp' ':(glob)apps/**/*.hpp' ':(glob)tests/**/*.cpp' ':(glob)tests/**/*.hpp' |
+            xargs -0 -r clang-format-18 --dry-run --Werror
+          if test -f out/build/headless/compile_commands.json; then
+            jq -j --arg root "$GITHUB_WORKSPACE/" '.[] | .file | select(startswith($root + "lib/") or startswith($root + "apps/") or startswith($root + "tests/")) | ., "\u0000"' out/build/headless/compile_commands.json |
+              xargs -0 -r -n1 clang-tidy-18 -p out/build/headless
+          fi
+      - name: Retain CTest results and toolchain fingerprints
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: results-${{ matrix.preset }}-${{ github.run_attempt }}
+          path: out/ci/${{ matrix.preset }}
+          if-no-files-found: warn
+          retention-days: 30

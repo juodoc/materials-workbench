@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "Assigned and measured records retained distinct origins and density uncertainty after a value copy.",
+    "source": "planning/evidence/M02.md"
+  },
+  {
+    "check": 2,
+    "observed": "24 centers, an interior face and the upper domain boundary passed the rotated-grid checks.",
+    "source": "planning/evidence/M02.md"
+  },
+  {
+    "check": 3,
+    "observed": "The typed viscosity, modulus, absorption, diffusivity, density and phase records passed their SI checks.",
+    "source": "planning/evidence/M02.md"
+  }
+]

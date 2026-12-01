@@ -23,7 +23,7 @@
     ],
     "D": [
       "Storage and input data",
-      "Schema, record codecs and field chunks can be researched in parallel. They share persistence_test.cpp for implementation, so serialize that write or give a read-only reviewer independent corruption fixtures."
+      "Schema, record codecs and field chunks have independent test targets. Their verified contracts meet in the study store transaction tests."
     ],
     "N": [
       "Nonreactive experiments and instrumentation",
@@ -622,14 +622,42 @@
         "Incompatible units are rejected.",
         "Equal step numbers in different runs have distinct evidence keys."
       ],
-      "state": "active",
-      "evidence": [],
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "The Release test passed twelve input-to-SI and SI-to-display comparisons against independent literals, including cubic and squared length conversions and an offset temperature.",
+          "source": "planning/evidence/M01.md"
+        },
+        {
+          "check": 2,
+          "observed": "MSVC rejected Mass::from(42.0, units::seconds) with C2664 and exit 1. The positive build also checked invalid mixed-dimension addition and implicit double conversions at compile time.",
+          "source": "planning/evidence/M01.md"
+        },
+        {
+          "check": 3,
+          "observed": "A Release test retrieved three distinct readings across two runs sharing one 64-bit step and a neighboring step. The unchanged executable exited 0 and a deliberate expectation mismatch exited 1.",
+          "source": "planning/evidence/M01.md"
+        }
+      ],
       "history": [
         {
           "at": "2026-12-01T05:33:27.151Z",
           "from": "queued",
           "to": "active",
           "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:38:11.549Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:38:11.637Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/M01.proofs.json"
         }
       ]
     },
@@ -643,7 +671,8 @@
       ],
       "writes": [
         "lib/model/include/wb/model/material.hpp",
-        "lib/model/include/wb/model/geometry.hpp"
+        "lib/model/include/wb/model/geometry.hpp",
+        "tests/geometry_test.cpp"
       ],
       "prompt": "Define provenance, state, temperature and uncertainty for materials and the mapping between grid cells and world-space regions.",
       "checks": [
@@ -651,8 +680,44 @@
         "Center and boundary coordinates round-trip under documented rules.",
         "All selected material properties retain their units and state."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "verified",
+      "evidence": [
+        {
+          "check": 1,
+          "observed": "Assigned and measured records retained distinct origins and density uncertainty after a value copy.",
+          "source": "planning/evidence/M02.md"
+        },
+        {
+          "check": 2,
+          "observed": "24 centers, an interior face and the upper domain boundary passed the rotated-grid checks.",
+          "source": "planning/evidence/M02.md"
+        },
+        {
+          "check": 3,
+          "observed": "The typed viscosity, modulus, absorption, diffusivity, density and phase records passed their SI checks.",
+          "source": "planning/evidence/M02.md"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-01T05:38:11.733Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        },
+        {
+          "at": "2026-12-01T05:39:00.027Z",
+          "from": "active",
+          "to": "review",
+          "reason": "review"
+        },
+        {
+          "at": "2026-12-01T05:39:00.123Z",
+          "from": "review",
+          "to": "verified",
+          "reason": "planning/evidence/M02.proofs.json"
+        }
+      ]
     },
     {
       "id": "M03",
@@ -673,8 +738,16 @@
         "Invalid, zero-total and nonfinite inputs are rejected.",
         "A fork preserves the original."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:38:11.827Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "M04",
@@ -711,7 +784,8 @@
         "lib/model/include/wb/model/snapshot.hpp",
         "lib/model/include/wb/model/instruments.hpp",
         "lib/model/include/wb/model/study.hpp",
-        "lib/model/include/wb/model/reference_case.hpp"
+        "lib/model/include/wb/model/reference_case.hpp",
+        "tests/records_test.cpp"
       ],
       "prompt": "Define immutable accepted data, restart envelopes, acquisition times and full-resolution sample evidence keyed to both source steps.",
       "checks": [
@@ -719,8 +793,16 @@
         "Snapshot and restart schemas identify distinct data.",
         "A frozen reading can retain an older acquisition time."
       ],
-      "state": "queued",
-      "evidence": []
+      "state": "active",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-01T05:39:00.211Z",
+          "from": "queued",
+          "to": "active",
+          "reason": "start"
+        }
+      ]
     },
     {
       "id": "M06",
@@ -759,7 +841,7 @@
       "writes": [
         "lib/storage/src/schema.cpp",
         "lib/storage/src/schema.hpp",
-        "tests/persistence_test.cpp"
+        "tests/schema_test.cpp"
       ],
       "prompt": "Define transactional schema creation, migration and stable foreign keys for studies and evidence.",
       "checks": [
@@ -782,7 +864,7 @@
       "writes": [
         "lib/storage/src/record_codec.cpp",
         "lib/storage/src/record_codec.hpp",
-        "tests/persistence_test.cpp"
+        "tests/record_codec_test.cpp"
       ],
       "prompt": "Round-trip small records and paired bookmarks with explicit units, identities and versions.",
       "checks": [
@@ -804,7 +886,7 @@
       "writes": [
         "lib/storage/src/field_chunks.cpp",
         "lib/storage/src/field_chunks.hpp",
-        "tests/persistence_test.cpp"
+        "tests/field_chunks_test.cpp"
       ],
       "prompt": "Encode full-precision fields and opaque restart payloads with bounds, shapes, types and checksums.",
       "checks": [

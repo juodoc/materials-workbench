@@ -1,0 +1,17 @@
+[
+  {
+    "check": 1,
+    "observed": "The Release test passed twelve input-to-SI and SI-to-display comparisons against independent literals, including cubic and squared length conversions and an offset temperature.",
+    "source": "planning/evidence/M01.md"
+  },
+  {
+    "check": 2,
+    "observed": "MSVC rejected Mass::from(42.0, units::seconds) with C2664 and exit 1. The positive build also checked invalid mixed-dimension addition and implicit double conversions at compile time.",
+    "source": "planning/evidence/M01.md"
+  },
+  {
+    "check": 3,
+    "observed": "A Release test retrieved three distinct readings across two runs sharing one 64-bit step and a neighboring step. The unchanged executable exited 0 and a deliberate expectation mismatch exited 1.",
+    "source": "planning/evidence/M01.md"
+  }
+]

@@ -2,7 +2,7 @@
 
 **Design for review · November 30, 2026**
 
-A developer should be able to trace a plotted value all the way back to a run, a material revision, and a solver step. The workbench accomplishes this with two C++ applications, five shared libraries, and a study format that can restore an observation after the application closes. The file catalog describes planned source ownership. Only the design is being delivered at this stage. [Workbench product and physics design](https://chatgpt.com/space/page_065aaa2ecc288191ada97f8d54c7a6d7)
+A developer should be able to trace a plotted value all the way back to a run, a material revision, and a solver step. The workbench accomplishes this with two C++ applications, five shared libraries, and a study format that can restore an observation after the application closes. The file catalog describes planned source ownership. See the development board for implementation progress and measured results. [Workbench product and physics design](https://chatgpt.com/space/page_065aaa2ecc288191ada97f8d54c7a6d7)
 
 ## Architecture overview
 
@@ -70,7 +70,7 @@ Choose file boundaries by responsibility. A new instrument belongs with the code
 
 ## Planned repository tree
 
-The root name `workbench/` is illustrative. The leaves below map the 105 planned product, build, and test files. The development board inventories the coordination files and evidence records alongside them. Build outputs, downloaded datasets, dependency sources, and user studies are generated or supplied separately. Open `docs/development_board.md` for the ordered prompt library, stage progress, tests and evidence. The command `node planning/board.mjs ready` computes the eligible cards and a file-disjoint assignment group.
+The root name `workbench/` is illustrative. The leaves below map the planned product, build, and test files. The development board inventories the coordination files and evidence records alongside them. Build outputs, downloaded datasets, dependency sources, and user studies are generated or supplied separately. Open `docs/development_board.md` for the ordered prompt library, stage progress, tests and evidence. The command `node planning/board.mjs ready` computes the eligible cards and a file-disjoint assignment group.
 
 ```text
 workbench/
@@ -198,6 +198,11 @@ workbench/
 │   ├── comparison_test.cpp
 │   ├── desktop_smoke_test.cpp
 │   ├── evidence_replay_test.cpp
+│   ├── geometry_test.cpp
+│   ├── records_test.cpp
+│   ├── schema_test.cpp
+│   ├── record_codec_test.cpp
+│   ├── field_chunks_test.cpp
 │   ├── flow_test.cpp
 │   ├── mechanics_test.cpp
 │   ├── performance_test.cpp
@@ -381,6 +386,11 @@ Root `tests/`. Each test file names the behavior it protects. Unit tests cover b
 |---|---|---|
 | `CMakeLists.txt` | CTest registrations | Builds headless tests by default and Qt desktop tests when enabled. Labels fast, numerical, integration, performance, and optional external-data runs. |
 | `batch_test.cpp` | Batch and run specification tests | Checks mass/ratio equivalence, zero and nonfinite inputs, unit changes, capacity, immutable forks, stable difference reports, and repeatable seeds. |
+| `geometry_test.cpp` | geometry test | Grid boundaries, spatial mappings and property provenance. |
+| `records_test.cpp` | records test | Paired bookmarks, restart envelopes and stale-reading timestamps. |
+| `schema_test.cpp` | schema test | Initial creation, historical migration, future formats and rollback. |
+| `record_codec_test.cpp` | record codec test | Manifest and bookmark round trips, missing metadata and incompatible versions. |
+| `field_chunks_test.cpp` | field chunks test | Shape, length, precision, endianness and corruption detection. |
 | `flow_test.cpp` | Liquid-flow verification | Checks shear response for two viscosities, time and mesh refinement, liquid-volume balance, and reproducibility. Compares held-out front measurements only when an identified dataset is supplied. |
 | `tracer_transfer_test.cpp` | Transport and inventory tests | Checks uniform fields, analytic scalar decay and pure transport, and per-component conservation through interrupted transfer, partial fills, and surplus. |
 | `scale_test.cpp` | Scale acquisition and fault tests | Exercises tare, rounding, reference masses, frozen timestamps and recovery. Verifies that instrument faults leave physical inventory intact. |
